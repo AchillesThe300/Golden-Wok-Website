@@ -4,6 +4,10 @@
 
 Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky.
 
+[![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
+![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
+![License: MIT](https://img.shields.io/badge/license-MIT-e6b325)
+
 [**Live site**](https://achillesthe300.github.io/Golden-Wok-Website/) · [Source code](https://github.com/AchillesThe300/Golden-Wok-Website)
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="preview.jpg" alt="Golden Wok website preview" width="720"></a>
@@ -18,6 +22,16 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 | **Phone** | (859) 266-0538 |
 | **Cuisines** | Szechuan, Hunan, Mandarin and New York style |
 | **Languages** | English, 中文 (Chinese), Español and Français |
+
+</div>
+
+<h2 align="center">Screenshots</h2>
+
+<div align="center">
+
+| Desktop | Mobile |
+|:---:|:---:|
+| <img src="preview.jpg" alt="Desktop view" width="480"> | <img src="screenshots/mobile.jpg" alt="Mobile view" width="220"> |
 
 </div>
 
@@ -69,3 +83,7 @@ Then visit http://localhost:8000.
 <h2 align="center">Deployment</h2>
 
 Pushes to `main` are published through GitHub Pages. The Jekyll workflow runs on every push and pull request to `main`.
+
+<h2 align="center">License</h2>
+
+This project is licensed under the MIT License; see [LICENSE](LICENSE). The restaurant's name, menu, recipes, photos, and branding belong to Golden Wok and are not covered by this license.
