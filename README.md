@@ -58,14 +58,14 @@ Checkout builds a complete order summary from the customer's selections. Custome
 | Frontend | HTML, CSS and vanilla JavaScript in one file, with no framework |
 | Typography | Playfair Display, Trebuchet MS and Noto Sans SC |
 | Hosting | GitHub Pages, built with Jekyll through GitHub Actions |
-| Chat backend | Cloudflare Worker calling the Anthropic API |
+| Chat backend | Cloudflare Worker calling an AI model API |
 
 <h2 align="center">Project structure</h2>
 
 | Path | Description |
 |---|---|
 | `index.html` | The complete site: markup, CSS and JavaScript in one self-contained file |
-| `worker/chat-worker.js` | Cloudflare Worker that relays chat messages to the Anthropic API |
+| `worker/chat-worker.js` | Cloudflare Worker that relays chat messages to an AI model API |
 | `preview.jpg`, `screenshots/` | Images used in this README |
 | `CHANGELOG.md` | Version history |
 | `LICENSE` | MIT license for the code |

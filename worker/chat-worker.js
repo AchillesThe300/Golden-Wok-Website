@@ -1,5 +1,5 @@
 // Golden Wok chat backend for Cloudflare Workers.
-// Keeps the Anthropic API key on the server. The website posts chat messages here.
+// Keeps the AI API key on the server. The website posts chat messages here.
 //
 // Secrets and settings (set in the Cloudflare dashboard or with wrangler):
 //   ANTHROPIC_API_KEY  (secret, required)
