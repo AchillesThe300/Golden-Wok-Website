@@ -22,6 +22,14 @@
 
 🌐 **[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** &nbsp;·&nbsp; 💻 **[View the source](https://github.com/AchillesThe300/Golden-Wok-Website)** &nbsp;·&nbsp; 📜 **[PolyForm license](LICENSE)**
 
+<br>
+
+[![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
+![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
+![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)
+
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="preview.jpg" alt="Golden Wok website preview" width="720"></a>
+
 </div>
 
 <div align="center">
