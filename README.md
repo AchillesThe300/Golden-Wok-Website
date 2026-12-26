@@ -974,9 +974,57 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   #visit .info-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
   #visit .card { text-align: center; }
   #visit .card h3 { text-align: center; }
+/* ===== Side edges: moving lanterns and gold motes ===== */
+  .edge { position: fixed; top: 0; bottom: 0; width: max(84px, calc((100vw - 1100px) / 2)); pointer-events: none; z-index: 0; overflow: hidden; }
+  .edge-l { left: 0; }
+  .edge-r { right: 0; }
+  .edge .lantern.edge-lantern { position: absolute; opacity: .9; }
+  .edge .mote {
+    position: absolute; top: -40px; width: 24px !important; height: 34px !important; border-radius: 4px;
+    background: linear-gradient(160deg, #d62a2f, #9a1216 70%);
+    box-shadow: inset 0 0 0 2px #e6b325, inset 0 0 0 4px rgba(249,222,122,.35), 0 4px 12px rgba(60,0,0,.35); opacity: .9;
+    animation: leafFall 13s linear infinite;
+  }
+  @keyframes leafFall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: .9; }
+    25% { transform: translate3d(48px, 25vh, 0) rotate(120deg); }
+    50% { transform: translate3d(-44px, 50vh, 0) rotate(240deg); }
+    75% { transform: translate3d(46px, 75vh, 0) rotate(360deg); }
+    90% { opacity: .9; }
+    100% { transform: translate3d(-30px, 112vh, 0) rotate(480deg); opacity: 0; }
+  }
+  .edge::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,243,196,.95) 0 2px, transparent 3px),
+      radial-gradient(circle, rgba(230,179,37,.85) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle, rgba(249,222,122,.8) 0 2.5px, transparent 3.5px);
+    background-size: 97px 151px, 131px 173px, 173px 219px;
+    background-position: 0 0, 40px 60px, 90px 20px;
+    animation: sparkDrift 22s linear infinite;
+    opacity: .9;
+  }
+  @keyframes sparkDrift { from { background-position: 0 0, 40px 60px, 90px 20px; } to { background-position: 0 -1510px, 40px -1560px, 90px -1420px; } }
+  @media (max-width: 900px) { .edge { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .edge .mote { animation: none; } .edge .lantern.edge-lantern { animation: none; } }
 </style>
 </head>
 <body>
+<div class="edge edge-l" aria-hidden="true">
+  <span class="mote" style="left:8px;animation-delay:-1s"></span>
+  <span class="mote" style="left:30px;animation-delay:-4s;width:5px;height:5px"></span>
+  <span class="mote" style="left:52px;animation-delay:-7s"></span>
+  <span class="mote" style="left:20px;animation-delay:-9s;width:7px;height:7px"></span>
+  <span class="mote" style="left:40px;animation-delay:-5.5s;width:4px;height:4px"></span>
+</div>
+<div class="edge edge-r" aria-hidden="true">
+  <span class="mote" style="right:8px;animation-delay:-2s"></span>
+  <span class="mote" style="right:30px;animation-delay:-6s;width:5px;height:5px"></span>
+  <span class="mote" style="right:52px;animation-delay:-3s"></span>
+  <span class="mote" style="right:20px;animation-delay:-8s;width:7px;height:7px"></span>
+  <span class="mote" style="right:40px;animation-delay:-4.5s;width:4px;height:4px"></span>
+</div>
 
 <header class="site">
   <div class="wrap">
