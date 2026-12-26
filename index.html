@@ -966,6 +966,27 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   @keyframes sparkDrift { from { background-position: 0 0, 40px 60px, 90px 20px; } to { background-position: 0 -1510px, 40px -1560px, 90px -1420px; } }
   @media (max-width: 900px) { .edge { display: none; } }
   @media (prefers-reduced-motion: reduce) { .edge .mote { animation: none; } .edge .lantern.edge-lantern { animation: none; } }
+/* ===== Header: keep Order Online on the same row ===== */
+  header.site .wrap { flex-wrap: nowrap; max-width: 1240px; gap: 12px; }
+  header.site nav a { margin-left: 12px; font-size: .8rem; letter-spacing: .5px; }
+  header.site .lang button { padding: 5px 10px; }
+  header.site .cart-btn { padding: 7px 12px; }
+  header.site .btn { padding: 10px 18px; white-space: nowrap; }
+  @media (max-width: 1100px) { header.site nav { display: none; } }
+  @media (max-width: 640px) { header.site .wrap { flex-wrap: wrap; } header.site nav { display: flex; } }
+/* ===== Consistent layout across phone, tablet, laptop and TV ===== */
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .hero h1 { font-size: clamp(3.2rem, 9vw, 7.4rem); }
+  .hero .actions .btn { min-width: 220px; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: clamp(3rem, 15vw, 4.2rem); }
+    .hero .actions { flex-direction: column; align-items: center; gap: 12px; }
+    .hero .actions .btn { min-width: 0; width: 80%; max-width: 300px; padding: 14px 20px; }
+    .chat-fab { bottom: 84px; right: 12px; padding: 12px 16px; font-size: .85rem; }
+    .chat-panel { bottom: 150px; right: 10px; }
+    .trust-row { margin-top: 0; }
+  }
+  @media (min-width: 1600px) { .wrap { max-width: 1240px; } }
 </style>
 </head>
 <body>
