@@ -29,13 +29,9 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 
 <div align="center">
 
-<div align="center">
-
 | Desktop | Mobile |
 |:---:|:---:|
 | <img src="preview.jpg" alt="Desktop view" width="480"> | <img src="screenshots/mobile.jpg" alt="Mobile view" width="220"> |
-
-</div>
 
 </div>
 
