@@ -1358,7 +1358,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
       <h3 style="margin-bottom:8px;" data-i18n="summary_ready">Order summary ready</h3>
       <p class="fine" id="copy-status"></p>
       <textarea class="order-text" id="order-text" readonly></textarea>
-      <p><a class="btn" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="open_pay">Open ordering page to pay</a></p>
+      <p><a class="btn" id="pay-link" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="open_pay">Open ordering page to pay</a></p>
     </div>
   </div>
 </div>
@@ -2281,6 +2281,17 @@ document.getElementById("checkout-form").addEventListener("submit", async e => {
   document.getElementById("order-text").value = text;
   document.getElementById("checkout-form").hidden = true;
   document.getElementById("thanks").classList.remove("hidden");
+  const status = document.getElementById("copy-status");
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = T("copied");
+  } catch (_) {
+    status.textContent = T("copy_manual");
+  }
+});
+
+document.getElementById("pay-link").addEventListener("click", async () => {
+  const text = document.getElementById("order-text").value;
   const status = document.getElementById("copy-status");
   try {
     await navigator.clipboard.writeText(text);
