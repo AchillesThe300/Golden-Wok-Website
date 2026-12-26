@@ -548,6 +548,53 @@
   @media (prefers-reduced-motion: reduce) { .menu-card h3, .order-band h2 { animation: none !important; } }
 
 
+/* ===== Hover: cards grow and tilt in 3D ===== */
+  .cuisine, .menu-card, .pillar, .zodiac-item, .card, .rev-card, .acc-card, .map-link, .gallery .tile, .faq details {
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .3s ease;
+    transform-origin: center center;
+  }
+  .cuisine:hover, .menu-card:hover, .pillar:hover, .zodiac-item:hover, .card:hover, .rev-card:hover, .acc-card:hover, .map-link:hover, .gallery .tile:hover {
+    transform: perspective(900px) translateY(-6px) scale(1.07) rotateX(5deg);
+  }
+  .pillar:hover { transform: perspective(900px) translateX(6px) scale(1.04) rotateY(-4deg); }
+  .btn:hover { transform: translateY(-2px) scale(1.06); }
+  @media (hover: none) {
+    .cuisine:hover, .menu-card:hover, .pillar:hover, .zodiac-item:hover, .card:hover, .rev-card:hover, .acc-card:hover, .map-link:hover, .gallery .tile:hover, .btn:hover { transform: none; }
+  }
+
+/* ===== Zodiac: years pop up on hover ===== */
+  .zodiac-item::after {
+    content: "Years: " attr(data-years) "\A" attr(data-desc); white-space: pre-line; position: absolute; left: 50%; top: 100%; z-index: 5;
+    transform: translate(-50%, 4px); width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px;
+    background: var(--red-dark); color: #fff7e6; font-family: "Trebuchet MS", Arial, sans-serif; font-size: .8rem; line-height: 1.4;
+    box-shadow: 0 10px 24px rgba(60,10,10,.3); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+  }
+  .zodiac-item:hover::after, .zodiac-item:focus-visible::after { opacity: 1; transform: translate(-50%, 10px); }
+  .zodiac-item { cursor: default; }
+  .zodiac-item:hover, .zodiac-item:focus-visible { z-index: 20; }
+
+/* ===== Headings: bold and red ===== */
+  h2, h3 { color: #b3171c !important; -webkit-text-fill-color: #b3171c !important; font-weight: 900 !important; background: none !important; animation: none !important; text-shadow: none; }
+  .rev-cn .section-title, .rev-cn h2, .rev-cn h3, .acc-new h3 { color: #f9de7a !important; -webkit-text-fill-color: #f9de7a !important; }
+  .order-band h2, .promo h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  .hero h1 { color: #fff !important; -webkit-text-fill-color: #fff !important; font-weight: 900 !important; }
+
+/* ===== AI chat widget ===== */
+  .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 70; border: 0; border-radius: 999px; padding: 14px 22px; background: linear-gradient(135deg, #b3171c, #7d0f13); color: #fff7e6; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; font-size: .95rem; letter-spacing: .5px; cursor: pointer; box-shadow: 0 12px 28px rgba(60,10,10,.35), inset 0 0 0 2px rgba(230,179,37,.6); }
+  .chat-fab:hover { transform: translateY(-2px) scale(1.04); }
+  .chat-panel { position: fixed; right: 20px; bottom: 84px; z-index: 70; width: min(370px, 92vw); height: 480px; display: flex; flex-direction: column; background: #fffaf2; border: 2px solid #e6b325; border-radius: 18px; box-shadow: 0 20px 50px rgba(60,10,10,.35); overflow: hidden; }
+  .chat-panel[hidden] { display: none; }
+  .chat-head { background: linear-gradient(135deg, #b3171c, #7d0f13); color: #f9de7a; padding: 14px 16px; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .chat-head button { background: none; border: 0; color: #fff7e6; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: .95rem; line-height: 1.45; white-space: pre-wrap; }
+  .chat-msg.bot { align-self: flex-start; background: #fff; border: 1px solid #ecdcc4; color: #2a1b12; }
+  .chat-msg.user { align-self: flex-end; background: #b3171c; color: #fff7e6; }
+  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #ecdcc4; background: #fff; }
+  .chat-form input { flex: 1; padding: 10px 12px; border: 1px solid #ecdcc4; border-radius: 999px; font: inherit; }
+  .chat-form input:focus { outline: none; border-color: #e6b325; box-shadow: 0 0 0 3px rgba(230,179,37,.25); }
+  .chat-form button { border: 0; border-radius: 999px; padding: 10px 18px; background: linear-gradient(135deg, #f9de7a, #e6b325); color: #2a1b12; font-weight: 800; cursor: pointer; font-family: "Trebuchet MS", Arial, sans-serif; }
+
 /* ===== Centered layout + language switcher + Chinese font ===== */
 section .wrap { text-align: center; }
 section .section-title { margin-left: auto; margin-right: auto; }
@@ -1846,6 +1893,110 @@ document.addEventListener('click', function (e) {
     if (m) m.scrollIntoView({ behavior: 'smooth' });
   }
 }, true);
+</script>
+<script>
+(function () {
+  var YEARS = {
+    Rat: '1960, 1972, 1984, 1996, 2008, 2020',
+    Ox: '1961, 1973, 1985, 1997, 2009, 2021',
+    Tiger: '1962, 1974, 1986, 1998, 2010, 2022',
+    Rabbit: '1963, 1975, 1987, 1999, 2011, 2023',
+    Dragon: '1964, 1976, 1988, 2000, 2012, 2024',
+    Snake: '1965, 1977, 1989, 2001, 2013, 2025',
+    Horse: '1966, 1978, 1990, 2002, 2014, 2026',
+    Goat: '1967, 1979, 1991, 2003, 2015, 2027',
+    Monkey: '1968, 1980, 1992, 2004, 2016, 2028',
+    Rooster: '1969, 1981, 1993, 2005, 2017, 2029',
+    Dog: '1970, 1982, 1994, 2006, 2018, 2030',
+    Pig: '1971, 1983, 1995, 2007, 2019, 2031'
+  };
+  var DESC = {
+    Rat: 'Clever, quick-witted and resourceful. First in the zodiac, linked to wealth and good beginnings.',
+    Ox: 'Diligent, dependable and patient. Rewards hard work, steady effort and honesty.',
+    Tiger: 'Brave, confident and energetic. Stands for courage, leadership and bold action.',
+    Rabbit: 'Gentle, kind and cautious. Associated with peace, harmony and good fortune.',
+    Dragon: 'Powerful, ambitious and charismatic. The most auspicious sign, tied to success and luck.',
+    Snake: 'Wise, graceful and intuitive. Stands for insight, reflection and quiet strength.',
+    Horse: 'Free-spirited, energetic and independent. 2026 favors movement, drive and new paths.',
+    Goat: 'Calm, creative and compassionate. 2027 brings a gentler year of art, harmony and care.',
+    Monkey: 'Playful, curious and inventive. Known for quick thinking and clever problem-solving.',
+    Rooster: 'Observant, hardworking and confident. Values honesty, precision and taking pride in your work.',
+    Dog: 'Loyal, honest and fair. Represents friendship, trust and protecting those you love.',
+    Pig: 'Generous, sincere and compassionate. A sign of abundance, comfort and good fortune.'
+  };
+  document.querySelectorAll('.zodiac-item').forEach(function (el) {
+    var n = el.querySelector('.en');
+    if (!n) return;
+    var y = YEARS[n.textContent.trim()];
+    if (y) el.setAttribute('data-years', y);
+    el.setAttribute('tabindex', '0');
+    var d = DESC[n.textContent.trim()];
+    if (d) el.setAttribute('data-desc', d);
+  });
+})();
+</script>
+<button class="chat-fab" id="chat-fab" type="button">Ask Golden Wok</button>
+<div class="chat-panel" id="chat-panel" hidden>
+  <div class="chat-head"><span>Golden Wok Assistant</span><button type="button" id="chat-close" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chat-log"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="Ask about our menu, hours or delivery" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script>
+(function () {
+  // Set this to your Cloudflare Worker URL after deploying (see worker/chat-worker.js).
+  var ENDPOINT = 'https://golden-wok-chat.david-juni-works.workers.dev/chat';
+  var fab = document.getElementById('chat-fab');
+  var panel = document.getElementById('chat-panel');
+  var log = document.getElementById('chat-log');
+  var form = document.getElementById('chat-form');
+  var input = document.getElementById('chat-input');
+  var history = [];
+  var greeted = false;
+
+  function add(role, text) {
+    var d = document.createElement('div');
+    d.className = 'chat-msg ' + role;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function open() {
+    panel.hidden = false;
+    if (!greeted) {
+      greeted = true;
+      add('bot', 'Hi! Ask me about our menu, hours, delivery, or how to order. For anything else, call (859) 266-0538.');
+    }
+    input.focus();
+  }
+  fab.addEventListener('click', function () { panel.hidden ? open() : (panel.hidden = true); });
+  document.getElementById('chat-close').addEventListener('click', function () { panel.hidden = true; });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    add('user', text);
+    history.push({ role: 'user', content: text });
+    var pending = add('bot', '...');
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: history.slice(-12) })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      var reply = (j && j.reply) ? j.reply : 'Sorry, I could not answer that. Please call (859) 266-0538.';
+      pending.textContent = reply;
+      history.push({ role: 'assistant', content: reply });
+    }).catch(function () {
+      pending.textContent = 'Sorry, the assistant is unavailable right now. Please call (859) 266-0538.';
+      history.pop();
+    });
+  });
+})();
 </script>
 </body>
 </html>
