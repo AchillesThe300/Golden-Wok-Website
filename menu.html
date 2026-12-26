@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu | Golden Wok</title>
+<meta name="description" content="Golden Wok Chinese Restaurant in Lexington, KY. Szechuan, Hunan, Mandarin and NY-style dishes, cooked to order. Pickup and delivery. English, 中文, Español.">
+<meta property="og:title" content="Golden Wok | Lexington, KY">
+<meta property="og:description" content="Szechuan, Hunan, Mandarin and New York style Chinese food, cooked to order. Order pickup or delivery.">
+<meta property="og:type" content="restaurant">
+<meta name="theme-color" content="#b3171c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Golden Wok",
+  "servesCuisine": ["Chinese", "Szechuan", "Hunan", "Mandarin"],
+  "telephone": "+1-859-266-0538",
+  "address": { "@type": "PostalAddress", "streetAddress": "3101 Richmond Road, Suite 302", "addressLocality": "Lexington", "addressRegion": "KY", "postalCode": "40509", "addressCountry": "US" },
+  "hasMenu": "https://www.goldenwoklexington.com/menu",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "11:00", "closes": "21:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "22:00" }
+  ],
+  "acceptsReservations": false
+}
+</script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="edge edge-l" aria-hidden="true">
+  <span class="mote" style="left:8px;animation-delay:-1s"></span>
+  <span class="mote" style="left:30px;animation-delay:-4s;width:5px;height:5px"></span>
+  <span class="mote" style="left:52px;animation-delay:-7s"></span>
+  <span class="mote" style="left:20px;animation-delay:-9s;width:7px;height:7px"></span>
+  <span class="mote" style="left:40px;animation-delay:-5.5s;width:4px;height:4px"></span>
+</div>
+<div class="edge edge-r" aria-hidden="true">
+  <span class="mote" style="right:8px;animation-delay:-2s"></span>
+  <span class="mote" style="right:30px;animation-delay:-6s;width:5px;height:5px"></span>
+  <span class="mote" style="right:52px;animation-delay:-3s"></span>
+  <span class="mote" style="right:20px;animation-delay:-8s;width:7px;height:7px"></span>
+  <span class="mote" style="right:40px;animation-delay:-4.5s;width:4px;height:4px"></span>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">GOLDEN <span>WOK</span></a>
+    <nav>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="menu.html" data-i18n="nav_menu">Menu</a>
+      <a href="order.html">Order</a>
+      <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
+      <a href="visit.html" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+    <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
+    <a class="btn" href="menu.html" data-i18n="order_online">Order Online</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="alt" id="favorites">
+  <div class="wrap">
+        <h2 class="section-title">Start here</h2>
+    <p class="lead">A few dishes guests come back for. Tap any card to see it on the menu.</p>
+    <div class="fav-grid">
+      <a class="fav-card" href="menu.html"><span class="fav-badge">Popular</span><h3>Sweet &amp; Sour Chicken</h3><p>Crispy chicken in a bright, tangy sauce.</p><span class="fav-price">from $7.85</span></a>
+      <a class="fav-card" href="menu.html"><span class="fav-badge">Popular</span><h3>General Tso's Chicken</h3><p>Crispy chicken with a lightly sweet, spicy glaze.</p><span class="fav-price">$12.85</span></a>
+      <a class="fav-card" href="menu.html"><span class="fav-badge">Popular</span><h3>Kung Po Chicken</h3><p>Peanuts, chili and a little heat, stir-fried.</p><span class="fav-price">$11.85</span></a>
+      <a class="fav-card" href="menu.html"><span class="fav-badge">Popular</span><h3>House Special Fried Rice</h3><p>A satisfying favorite for the whole table.</p><span class="fav-price">from $7.65</span></a>
+    </div>
+  </div>
+</section>
+<section id="menu">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="menu_title">Our Menu</h2>
+    <p class="lead" data-i18n="menu_lead">Prices are as listed on our online menu. Items marked (+) are priced with rice. The restaurant confirms the final total.</p>
+    <div class="menu-tabs" role="tablist">
+      <button class="active" data-tab="all" data-i18n="tab_all">All</button>
+      <button data-tab="starters" data-i18n="tab_starters">Appetizers &amp; Soups</button>
+      <button data-tab="rice" data-i18n="tab_rice">Rice &amp; Noodles</button>
+      <button data-tab="entrees" data-i18n="tab_entrees">Entrées</button>
+      <button data-tab="specialties" data-i18n="tab_specialties">Chef's Specialties</button>
+      <button data-tab="combos" data-i18n="tab_combos">Combinations</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <p class="menu-foot" data-i18n="menu_foot">Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.</p>
+  </div>
+</section>
+
+</main>
+<div class="overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="panel">
+    <button class="close" type="button" data-close="cart-modal" aria-label="Close">&times;</button>
+    <h2 id="cart-title" data-i18n="cart_title">Your order</h2>
+    <div id="cart-lines"></div>
+    <div class="totals" id="cart-totals"></div>
+    <p class="fine" id="cart-empty-note"></p>
+    <p style="margin-top:16px"><button class="btn" id="go-checkout" type="button" data-i18n="checkout">Checkout</button></p>
+  </div>
+</div>
+
+<!-- Checkout -->
+<div class="overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="panel">
+    <button class="close" type="button" data-close="checkout-modal" aria-label="Close">&times;</button>
+    <div class="co-seal" aria-hidden="true">结</div>
+    <h2 id="checkout-title" data-i18n="checkout">Checkout</h2>
+    <form id="checkout-form" novalidate>
+      <div class="form-row">
+        <span class="label" data-i18n="how">How would you like it?</span>
+        <div class="radio-row">
+          <label><input type="radio" name="fulfil" value="pickup" checked><span data-i18n="pickup_opt">Pickup (about 20 min)</span></label>
+          <label><input type="radio" name="fulfil" value="delivery"><span data-i18n="delivery_opt">Delivery (about 45 min)</span></label>
+        </div>
+      </div>
+      <div class="form-row"><label for="f-name" data-i18n="f_name">Name</label><input id="f-name" autocomplete="name"></div>
+      <div class="form-row"><label for="f-phone" data-i18n="f_phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+      <div class="form-row hidden" id="addr-row"><label for="f-addr" data-i18n="f_addr">Delivery address</label><input id="f-addr" autocomplete="street-address"></div>
+      <div class="form-row">
+        <label for="f-time" data-i18n="f_when">When</label>
+        <select id="f-time">
+          <option value="asap" data-i18n="when_asap">As soon as possible</option>
+          <option value="30" data-i18n="when_30">In 30 minutes</option>
+          <option value="60" data-i18n="when_60">In 1 hour</option>
+        </select>
+      </div>
+      <div class="form-row"><label for="f-notes" data-i18n="f_notes">Special instructions (optional)</label><textarea id="f-notes" rows="2" maxlength="100"></textarea></div>
+      <div class="form-row">
+        <span class="label" data-i18n="tip_title">Tip your team</span>
+        <div class="radio-row tip-row">
+          <label><input type="radio" name="tip" value="10"><span>10%</span></label>
+          <label><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label><input type="radio" name="tip" value="20" checked><span>20%</span> <small class="rec-small" data-i18n="tip_rec">Recommended</small></label>
+          <label><input type="radio" name="tip" value="25"><span>25%</span></label>
+          <label><input type="radio" name="tip" value="custom"><span data-i18n="tip_custom">Custom</span></label>
+        </div>
+      </div>
+      <div class="form-row hidden" id="tip-custom-row"><label for="tip-custom" data-i18n="tip_amount">Tip</label><input id="tip-custom" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="form-row payment-section">
+        <span class="label">Payment</span>
+        <div class="radio-row pay-row">
+          <label><input type="radio" name="paym" value="online" checked><span>Pay online</span><small>Secure card checkout</small></label>
+          <label><input type="radio" name="paym" value="in-person"><span>Pay at pickup or delivery</span><small>Card or cash</small></label>
+        </div>
+      </div>
+      <div class="totals" id="checkout-totals"></div>
+      <p class="form-error" id="form-error"></p>
+      <p class="fine" data-i18n="pay_note">Payment is completed on the restaurant's secure online ordering page. This page does not collect card details. Tax is added at payment.</p>
+      <p><button class="btn" type="submit" id="pay-btn" data-i18n="continue_pay">Continue to payment</button></p>
+    </form>
+    <div id="thanks" class="hidden">
+      <h3 style="margin-bottom:8px;" data-i18n="summary_ready">Order summary ready</h3>
+      <p class="fine" id="copy-status"></p>
+      <textarea class="order-text" id="order-text" readonly></textarea>
+      <p><a class="btn" id="pay-link" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="open_pay">Open ordering page to pay</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="continue-wrap"><a class="btn continue" href="visit.html">Continue to Visit &rarr;</a></div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="brand">GOLDEN <span>WOK</span></div>
+        <div>3101 Richmond Road, Suite 302<br>Lexington, KY 40509</div>
+        <div><a href="tel:+18592660538">(859) 266-0538</a></div>
+         <div class="foot-hours" data-i18n="f_hrs">Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon</div>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="menu.html" data-i18n="nav_menu">Menu</a>
+        <a href="visit.html" data-i18n="f_hours">Hours</a>
+        <a href="visit.html" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+        <a href="https://www.goldenwoklexington.com/coupons" target="_blank" rel="noopener" data-i18n="deals_btn">See coupons</a>
+         <a href="visit.html#reviews" data-i18n="rev_eyebrow">Reviews</a>
+      </div>
+    </div>
+    <div class="foot-base">&copy; <span id="year"></span> Golden Wok. <span data-i18n="rights">All rights reserved.</span></div>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:+18592660538" data-i18n="m_call">Call (859) 266-0538</a>
+  <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="m_order">Order online</a>
+</nav>
+
+<button class="chat-fab" id="chat-fab" type="button">Ask Golden Wok</button>
+<div class="chat-panel" id="chat-panel" hidden>
+  <div class="chat-head"><span>Golden Wok Assistant</span><button type="button" id="chat-close" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chat-log"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="Ask about our menu, hours or delivery" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script src="js/site.js"></script>
+</body>
+</html>
