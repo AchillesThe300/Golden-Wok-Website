@@ -1044,7 +1044,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   .menu-tabs::-webkit-scrollbar { display: none; }
   .menu-tabs button { flex: 0 0 auto; font-size: 1rem; padding: 10px 16px; }
 }
-.hero .orbit3d, .hero .spark, .hero .lantern { animation-duration: 40s !important; }
+.hero .orbit3d, .hero .spark { animation-duration: 40s !important; }
 
 /* Checkout on phones: tip choices wrap into tidy rows instead of scrolling sideways */
 @media (max-width: 640px) {
@@ -1053,3 +1053,11 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   #checkout-modal .radio-row.tip-row label:last-child:nth-child(5) { grid-column: 2 / span 1; }
   #checkout-modal .panel { padding: 28px 18px 22px; }
 }
+
+/* Lanterns: a clear, visible swing (overrides the calmer hero timing) */
+@keyframes lanternSwing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.lantern, .hero .lantern { animation: lanternSwing 4.5s ease-in-out infinite !important; }
+.lantern.l2 { animation-delay: -2s !important; }
+.lantern.l3 { animation-delay: -4s !important; }
+.lantern.l4 { animation-delay: -1s !important; }
+.lantern.l5 { animation-delay: -3.5s !important; }
