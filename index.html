@@ -760,8 +760,11 @@ body { background-color: #f8ecd6; background-image: url("data:image/svg+xml,%3Cs
   #checkout-modal .totals > div > span:last-child { font-weight: 700; color: var(--ink); }
   #checkout-modal .totals .grand { border: 0; margin: 8px -18px 0; padding: 14px 18px; background: linear-gradient(135deg, #b3171c, #7d0f13); color: #f9de7a; font-size: 1.2rem; }
   #checkout-modal .totals .grand > span:last-child { color: #fff7e6; }
-  .payment-section .pay-row label { flex-direction: column; gap: 2px; }
-  .payment-section .pay-row small { font-family: Georgia, serif; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .payment-section { margin-top: 6px; }
+  .payment-section .pay-row label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; }
+  .payment-section .pay-row input { margin: 0; }
+  .payment-section .pay-row span { display: block; line-height: 1.2; }
+  .payment-section .pay-row small { display: block; font-family: Georgia, serif; font-weight: 400; color: var(--muted); font-size: .8rem; line-height: 1.2; }
   #checkout-modal .btn { min-width: 220px; }
   #checkout-modal .fine { text-align: center; }
 
