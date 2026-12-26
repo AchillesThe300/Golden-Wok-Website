@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Golden Wok | Chinese Restaurant | Lexington, KY</title>
+<title>Golden Wok - Website Preview</title>
 <meta name="description" content="Golden Wok Chinese Restaurant in Lexington, KY. Szechuan, Hunan, Mandarin and NY-style dishes, cooked to order. Pickup and delivery. English, 中文, Español.">
 <meta property="og:title" content="Golden Wok | Lexington, KY">
 <meta property="og:description" content="Szechuan, Hunan, Mandarin and New York style Chinese food, cooked to order. Order pickup or delivery.">
@@ -130,7 +130,8 @@
     font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; font-size: .92rem;
   }
   .menu-tabs button.active, .menu-tabs button:hover { background: var(--red); border-color: var(--red); color: #fff; }
-  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .menu-grid { display: block; columns: 330px; column-gap: 18px; }
+  .menu-grid .menu-card { display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid; vertical-align: top; }
   .menu-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
   .menu-card h3 { font-size: 1.1rem; color: var(--red-dark); border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 8px; }
   .menu-card .note { font-size: .88rem; color: var(--muted); margin: -2px 0 10px; font-style: italic; }
@@ -164,6 +165,17 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
   footer a { color: var(--gold); }
   footer .brand { color: #fff; }
+  footer .wrap { display: block; text-align: left; }
+  footer .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
+  footer .foot-col { display: flex; flex-direction: column; gap: 6px; }
+  footer .foot-links a { color: #f3e6d0; text-decoration: none; }
+  footer .foot-links a:hover { color: var(--gold); }
+  footer .foot-hours { font-size: .9rem; color: #cbb9a4; }
+   footer .foot-base { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(230,179,37,.2); font-size: .85rem; text-align: center; }
+  @media (max-width: 640px) {
+    footer .foot-grid { grid-template-columns: 1fr 1fr; }
+    footer .foot-col:first-child { grid-column: 1 / -1; align-items: center; text-align: center; }
+  }
 
   /* Cart & checkout */
   .add-btn { background: var(--red); color: #fff; border: 0; border-radius: 999px; width: 32px; height: 32px; font-size: 1.2rem; font-weight: 700; cursor: pointer; margin-left: 10px; flex-shrink: 0; }
@@ -201,7 +213,7 @@
     nav { width: 100%; display: flex; justify-content: center; flex-wrap: wrap; }
     nav a { margin: 6px 10px; font-size: .82rem; }
     header.site .btn { display: none; }
-    .menu-grid { grid-template-columns: 1fr; }
+    .menu-grid { columns: 1; }
     .cuisines { grid-template-columns: 1fr 1fr; }
     .hero { padding: 80px 20px 90px; }
   }
@@ -253,7 +265,7 @@
       radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .08) 1px, transparent 0) 0 0 / 22px 22px,
       linear-gradient(160deg, #c51d22 0%, #7d0f13 65%, #4a090c 100%);
     overflow: hidden; isolation: isolate;
-    padding: 130px 20px 140px;
+    padding: 100px 20px 110px;
   }
   .hero::before, .hero::after {
     content: ""; position: absolute; z-index: -1; border-radius: 50%;
@@ -264,7 +276,7 @@
   @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -24px) scale(1.08); } }
 
   .hero .seal {
-    width: 110px; height: 110px; margin-bottom: 22px;
+    width: 96px; height: 96px; margin-bottom: 18px;
     background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), rgba(0,0,0,.15));
     border: 2px solid var(--gold); box-shadow: 0 0 0 8px rgba(230,179,37,.12), 0 0 40px rgba(230,179,37,.35);
     font-size: 2.4rem; color: #f9de7a; font-family: "Playfair Display", serif;
@@ -282,13 +294,13 @@
   }
   .hero .kicker::after { transform: scaleX(-1); }
   .hero h1 {
-    font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 1.02;
+    font-size: clamp(3rem, 7.5vw, 5.6rem); font-weight: 800; line-height: 1.02; letter-spacing: -.01em;
     background: linear-gradient(90deg, #fff 0%, #f9de7a 25%, #fff 50%, #f9de7a 75%, #fff 100%);
     background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shine 7s linear infinite; text-shadow: 0 10px 40px rgba(0,0,0,.25);
+    animation: shine 7s linear infinite; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25));
   }
   @keyframes shine { to { background-position: 250% center; } }
-  .hero p { font-size: 1.2rem; font-style: italic; opacity: .9; }
+  .hero p { font-size: 1.2rem; font-style: italic; opacity: .95; max-width: 620px; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
 
   .open-pill {
     display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 24px;
@@ -496,6 +508,45 @@
   }
   @media (max-width: 640px) { .lantern.l3 { display: none; } .lantern { width: 42px; height: 56px; } }
 
+  /* ===== Hero polish: gilt inset frame, seal halo, sheen ===== */
+  .hero { border-bottom: 1px solid rgba(230,179,37,.5); box-shadow: inset 0 0 0 10px rgba(125,15,19,.25), inset 0 0 0 11px rgba(230,179,37,.35); }
+  .hero .seal::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1px dashed rgba(249,222,122,.55); }
+  .hero .seal { position: relative; }
+  .open-pill { border-color: rgba(230,179,37,.6); box-shadow: 0 0 22px rgba(230,179,37,.18); }
+  .hero .actions .btn { box-shadow: 0 10px 28px rgba(230,179,37,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+  .hero .actions .btn.ghost { box-shadow: inset 0 0 0 1px rgba(249,222,122,.5); }
+  .hero h1::after { content: ""; display: block; width: 150px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #f9de7a, transparent); box-shadow: 0 0 14px rgba(249,222,122,.7); }
+  .hero .kicker, .hero .open-pill, .hero p, .hero .actions { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .kicker { animation-delay: .1s; }
+  .hero .open-pill { animation-delay: .25s; }
+  .hero p { animation-delay: .4s; }
+  .hero .actions { animation-delay: .55s; }
+  @media (max-width: 640px) { .hero { box-shadow: inset 0 0 0 6px rgba(125,15,19,.25), inset 0 0 0 7px rgba(230,179,37,.35); } }
+
+  /* ===== Fancy pass: gilt frames, foil accents ===== */
+  .menu-card, .card, .cuisine, .menu-card:hover, .cuisine:hover {
+    box-shadow: inset 0 0 0 4px #fffaf2, inset 0 0 0 5px rgba(230,179,37,.4), 0 14px 36px rgba(60,30,10,.1);
+  }
+  .menu-card:hover, .cuisine:hover { box-shadow: inset 0 0 0 4px #fffaf2, inset 0 0 0 5px rgba(230,179,37,.6), 0 26px 50px rgba(125,15,19,.2); }
+  .menu-card h3 {
+    background: linear-gradient(90deg, #7d0f13, #b3171c 45%, #e6b325 55%, #7d0f13);
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: foil 9s linear infinite;
+  }
+  .promo {
+    border: 1px solid rgba(230,179,37,.5);
+    box-shadow: inset 0 0 0 6px rgba(125,15,19,.35), inset 0 0 0 7px rgba(230,179,37,.5), 0 18px 44px rgba(125,15,19,.3);
+  }
+  .order-band { border-top: 1px solid rgba(230,179,37,.5); border-bottom: 1px solid rgba(230,179,37,.5); }
+  .order-band h2 {
+    background: linear-gradient(100deg, #fff 0%, #ffe9a8 40%, #e6b325 50%, #fff 75%);
+    background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: foil 9s linear infinite;
+  }
+  .faq details[open] { border-color: rgba(230,179,37,.6); box-shadow: 0 10px 26px rgba(125,15,19,.1); }
+  .hero .kicker { color: #f9de7a; }
+  @media (prefers-reduced-motion: reduce) { .menu-card h3, .order-band h2 { animation: none !important; } }
+
 
 /* ===== Centered layout + language switcher + Chinese font ===== */
 section .wrap { text-align: center; }
@@ -504,7 +555,8 @@ section .section-title::after { margin-left: auto; margin-right: auto; }
 section .lead { margin-left: auto; margin-right: auto; }
 section .eyebrow { justify-content: center; }
 .menu-tabs { justify-content: center; }
-.menu-grid, .menu-card, .menu-card h3, .item, .menu-card .note { text-align: left; }
+.menu-grid, .menu-card, .item { text-align: left; }
+.menu-card h3, .menu-card .note { text-align: center; }
 .menu-foot { text-align: center; }
 .faq { margin: 0 auto; text-align: left; }
 .faq details, .faq summary { text-align: left; }
@@ -526,7 +578,35 @@ footer .wrap { justify-content: center; text-align: center; }
 .hero h1, .hero p { text-align: center; }
 table.hours { text-align: center; }
 table.hours td:last-child { text-align: right; }
-.hero .actions .btn { margin: 0 4px; }
+.hero .actions .btn { margin: 0 4px; padding: 15px 34px; font-size: 1.05rem; }
+.cn-strip { background: var(--red-dark); color: #f9de7a; text-align: center; padding: 16px 20px; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 1.05rem; letter-spacing: 6px; border-bottom: 1px solid rgba(230,179,37,.5); box-shadow: inset 0 0 0 4px rgba(230,179,37,.12); }
+.cn-strip i { font-style: normal; color: #e6b325; margin: 0 10px; letter-spacing: 0; }
+@media (max-width: 640px) { .cn-strip { letter-spacing: 2px; font-size: .95rem; } .cn-strip i { margin: 0 6px; } }
+  @media (max-width: 640px) {
+    .hero { padding: 88px 20px 96px; }
+    .hero .seal { width: 88px; height: 88px; font-size: 2rem; margin-bottom: 16px; }
+  }
+
+.rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 34px auto 0; max-width: 1000px; }
+  .rev-card { display: block; text-decoration: none; color: var(--ink); text-align: center; background: linear-gradient(160deg, #fff, #fff6e0); border: 1px solid rgba(230,179,37,.3); border-radius: 16px; padding: 30px 24px; box-shadow: 0 12px 30px rgba(125,15,19,.1); transition: transform .3s ease, box-shadow .3s ease; }
+  .rev-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(125,15,19,.18); }
+  .rev-card .glyph { width: 64px; height: 64px; line-height: 64px; margin: 0 auto 14px; border-radius: 50%; background: linear-gradient(135deg, #f9de7a, #e6b325, #c8921a); color: #7d0f13; font-size: 1.5rem; font-weight: 800; font-family: "Playfair Display", serif; box-shadow: 0 6px 16px rgba(230,179,37,.4); }
+  .rev-card h3 { font-size: 1.2rem; color: var(--red-dark); margin-bottom: 8px; }
+  .rev-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .rev-card .go { display: inline-block; margin-top: 16px; color: var(--red); font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: .5px; }
+  @media (max-width: 900px) { .rev-grid { grid-template-columns: 1fr; max-width: 460px; } }
+
+.rev-cn { background: radial-gradient(900px 400px at 50% 0%, rgba(255,214,120,.2), transparent 60%), linear-gradient(180deg, #8f1419 0%, #5e0c10 100%); color: #fff7e6; }
+  .rev-cn .eyebrow { color: #f9de7a; }
+  .rev-cn .eyebrow::before { background: #f9de7a; }
+  .rev-cn .section-title { background: none; color: #f9de7a; animation: none; text-shadow: 0 4px 18px rgba(0,0,0,.3); }
+  .rev-cn .section-title::after { background: #e6b325; }
+  .rev-cn .lead { color: #f1dcc0; }
+  .cn-mark { color: #f9de7a; font-family: "Noto Sans SC", "PingFang SC", sans-serif; margin-left: 12px; letter-spacing: 4px; }
+  .cn-line { font-family: "Noto Sans SC", "PingFang SC", sans-serif; color: #e6b325; letter-spacing: 8px; font-size: 1rem; margin: 18px 0 0; }
+  .rev-cn .rev-card { background: linear-gradient(160deg, #fffaf0, #fbe9c4); border: 2px solid #e6b325; }
+  .rev-cn .rev-card .go { color: #b3171c; }
+  .seal { background: #b3171c !important; color: #f9de7a !important; border-radius: 10px !important; font-family: "Noto Sans SC", "PingFang SC", sans-serif !important; font-size: 1.7rem !important; box-shadow: inset 0 0 0 2px #e6b325, 0 6px 16px rgba(120,10,12,.35) !important; }
 
 .lang { display: inline-flex; gap: 4px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px; }
 .lang button {
@@ -582,6 +662,8 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     <a class="btn ghost" href="#menu" data-i18n="hero_menu">View Menu</a>
   </div>
 </div>
+
+<div class="cn-strip" aria-hidden="true"><span>金镬中餐</span><i>·</i><span>现点现做</span><i>·</i><span>四川</span><i>·</i><span>湖南</span><i>·</i><span>官府</span><i>·</i><span>纽约风味</span></div>
 
 <section id="about">
   <div class="wrap about-grid">
@@ -668,17 +750,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
-<section class="alt" id="deals">
-  <div class="wrap">
-    <div class="promo">
-      <div>
-        <h2 data-i18n="deals_title">Coupons &amp; specials</h2>
-        <p data-i18n="deals_p">Check our current coupons before you order and save on your next pickup or delivery.</p>
-      </div>
-      <a class="btn" href="https://www.goldenwoklexington.com/coupons" target="_blank" rel="noopener" data-i18n="deals_btn">See coupons</a>
-    </div>
-  </div>
-</section>
 
 <section id="catering">
   <div class="wrap">
@@ -716,6 +787,35 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
+<section class="rev-cn" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow"><span data-i18n="rev_eyebrow">Reviews</span><span class="cn-mark">口碑</span></div>
+    <h2 class="section-title" data-i18n="rev_title">Tell us how we did</h2>
+    <p class="lead" data-i18n="rev_p">Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.</p>
+    <p class="cn-line" aria-hidden="true">好评如潮 · 口口相传</p>
+    <div class="rev-grid">
+      <a class="rev-card" href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Wok+3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener">
+        <div class="glyph seal">好</div>
+        <h3 data-i18n="rev_card1_t">Google reviews</h3>
+        <p data-i18n="rev_card1_p">See what guests say on Google Maps and share your own experience.</p>
+        <span class="go" data-i18n="rev_go">Read more →</span>
+      </a>
+      <a class="rev-card" href="https://www.yelp.com/search?find_desc=Golden+Wok&amp;find_loc=Lexington%2C+KY" target="_blank" rel="noopener">
+        <div class="glyph seal">赞</div>
+        <h3 data-i18n="rev_card2_t">Yelp reviews</h3>
+        <p data-i18n="rev_card2_p">Read reviews and browse photos from our diners on Yelp.</p>
+        <span class="go" data-i18n="rev_go">Read more →</span>
+      </a>
+      <a class="rev-card" href="#contact">
+        <div class="glyph seal">言</div>
+        <h3 data-i18n="rev_card3_t">Tell us directly</h3>
+        <p data-i18n="rev_card3_p">Have feedback or an idea? Call us at (859) 266-0538 and we will listen.</p>
+        <span class="go" data-i18n="rev_go2">Get in touch →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="eyebrow" data-i18n="con_eyebrow">Get In Touch</div>
@@ -729,11 +829,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
-<div class="order-band">
-  <h2 data-i18n="band_title">Hungry? We're cooking it fresh.</h2>
-  <p data-i18n="band_p">Pickup or delivery, straight from our wok to your door.</p>
-  <a class="btn" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="band_btn">Start Your Order</a>
-</div>
 
 </main>
 
@@ -790,15 +885,26 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="brand">GOLDEN <span>WOK</span></div>
-      <div>3101 Richmond Road, Suite 302, Lexington, KY 40509</div>
-      <div>(859) 266-0538</div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="brand">GOLDEN <span>WOK</span></div>
+        <div>3101 Richmond Road, Suite 302<br>Lexington, KY 40509</div>
+        <div><a href="tel:+18592660538">(859) 266-0538</a></div>
+         <div class="foot-hours" data-i18n="f_hrs">Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon</div>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="#menu" data-i18n="nav_menu">Menu</a>
+        <a href="#visit" data-i18n="f_hours">Hours</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+        <a href="https://www.goldenwoklexington.com/coupons" target="_blank" rel="noopener" data-i18n="deals_btn">See coupons</a>
+         <a href="#reviews" data-i18n="rev_eyebrow">Reviews</a>
+      </div>
     </div>
-    <div>
-      <a href="#menu" data-i18n="nav_menu">Menu</a> &nbsp;·&nbsp; <a href="#visit" data-i18n="f_hours">Hours</a> &nbsp;·&nbsp; <a href="#contact" data-i18n="nav_contact">Contact</a>
-    </div>
-    <div>&copy; <span id="year"></span> Golden Wok. <span data-i18n="rights">All rights reserved.</span></div>
+    <div class="foot-base">&copy; <span id="year"></span> Golden Wok. <span data-i18n="rights">All rights reserved.</span></div>
   </div>
 </footer>
 
@@ -869,6 +975,7 @@ const I18N = {
     copy_manual: "Copy the summary below, then open the ordering page to pay.",
     err_name: "Please enter your name.", err_phone: "Please enter a valid phone number.", err_addr: "Please enter a delivery address.",
     err_min: "Delivery minimum is {min}. Add {more} more, or choose pickup.",
+    f_hrs: "Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon", rev_eyebrow: "Reviews", rev_title: "Tell us how we did", rev_p: "Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.", rev_google: "Read or write reviews on Google", rev_yelp: "Review us on Yelp", rev_card1_t: "Google reviews", rev_card1_p: "See what guests say on Google Maps and share your own experience.", rev_card2_t: "Yelp reviews", rev_card2_p: "Read reviews and browse photos from our diners on Yelp.", rev_card3_t: "Tell us directly", rev_card3_p: "Have feedback or an idea? Call us at (859) 266-0538 and we will listen.", rev_go: "Read more →", rev_go2: "Get in touch →",
     rights: "All rights reserved.", m_call: "Call (859) 266-0538", m_order: "Order online",
   },
   zh: {
@@ -930,6 +1037,7 @@ const I18N = {
     copy_manual: "请复制下方摘要，然后打开点餐页面付款。",
     err_name: "请输入姓名。", err_phone: "请输入有效的电话号码。", err_addr: "请输入外送地址。",
     err_min: "外送最低消费为 {min}，还需 {more}，或选择自取。",
+    f_hrs: "周二至周四、周日 11:00–21:30 · 周五至周六 11:00–22:00 · 周一休息", rev_eyebrow: "顾客评价", rev_title: "您的评价很重要", rev_p: "您的反馈帮助我们让每一道菜都保持最佳风味。欢迎阅读其他顾客的评价，或分享您的体验。", rev_google: "在 Google 上阅读或撰写评价", rev_yelp: "在 Yelp 上评价我们", rev_card1_t: "Google 评价", rev_card1_p: "在 Google 地图上查看顾客评价，分享您的用餐体验。", rev_card2_t: "Yelp 评价", rev_card2_p: "在 Yelp 上阅读评价并浏览顾客照片。", rev_card3_t: "直接告诉我们", rev_card3_p: "有任何建议或想法？欢迎致电 (859) 266-0538，我们期待您的反馈。", rev_go: "查看更多 →", rev_go2: "联系我们 →",
     rights: "版权所有。", m_call: "致电 (859) 266-0538", m_order: "网上点餐",
   },
   es: {
@@ -991,6 +1099,7 @@ const I18N = {
     copy_manual: "Copie el resumen de abajo y luego abra la página de pedidos para pagar.",
     err_name: "Por favor ingrese su nombre.", err_phone: "Ingrese un número de teléfono válido.", err_addr: "Ingrese una dirección de entrega.",
     err_min: "El pedido mínimo para entrega es {min}. Agregue {more} más o elija recogida.",
+    f_hrs: "Mar–Jue y Dom 11:00–21:30 · Vie–Sáb 11:00–22:00 · Lun cerrado", rev_eyebrow: "Reseñas", rev_title: "Cuéntenos cómo le fue", rev_p: "Sus comentarios nos ayudan a mantener cada platillo en su mejor punto. Lea lo que dicen otros o comparta su experiencia.", rev_google: "Leer o escribir reseñas en Google", rev_yelp: "Déjenos una reseña en Yelp", rev_card1_t: "Reseñas en Google", rev_card1_p: "Lea lo que dicen nuestros clientes en Google Maps y comparta su experiencia.", rev_card2_t: "Reseñas en Yelp", rev_card2_p: "Lea opiniones y fotos de nuestros clientes en Yelp.", rev_card3_t: "Dígannos directamente", rev_card3_p: "¿Tiene comentarios o ideas? Llámenos al (859) 266-0538; queremos escucharle.", rev_go: "Ver más →", rev_go2: "Contáctenos →",
     rights: "Todos los derechos reservados.", m_call: "Llamar al (859) 266-0538", m_order: "Pedir en línea",
   }
 };
@@ -1284,7 +1393,10 @@ function renderMenu() {
   grid.innerHTML = "";
   ITEMS.length = 0;
   TABS[CURRENT_TAB].forEach(key => {
-    MENU[key].forEach(section => {
+    MENU[key].flatMap(section => {
+      const MAX = 10, n = Math.ceil(section.items.length / MAX), size = Math.ceil(section.items.length / n);
+      return Array.from({ length: n }, (_, k) => ({ ...section, note: k ? null : section.note, items: section.items.slice(k * size, (k + 1) * size) }));
+    }).forEach(section => {
       const card = document.createElement("div");
       card.className = "menu-card";
       let html = `<h3>${T(section.title)}</h3>`;
