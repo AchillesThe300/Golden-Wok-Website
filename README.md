@@ -60,6 +60,23 @@ Checkout builds a complete order summary from the customer's selections. Custome
 | Hosting | GitHub Pages, built with Jekyll through GitHub Actions |
 | Chat backend | Cloudflare Worker calling an AI model API |
 
+<h2 align="center">Deploying the chat worker</h2>
+
+The AI chat assistant runs through a Cloudflare Worker so that the API key never reaches the browser. To deploy it:
+
+1. Create a Worker in the Cloudflare dashboard and paste in the contents of `worker/chat-worker.js`, or deploy with Wrangler.
+2. Add these settings under the Worker's Variables and Secrets:
+
+| Name | Required | Purpose |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes (secret) | API key for the model provider |
+| `ALLOWED_ORIGIN` | No | Website origin allowed to call the Worker, for example `https://achillesthe300.github.io`. If unset, any origin is allowed. |
+| `MODEL` | No | Model name. Defaults to `claude-haiku-5-5`. |
+
+3. Update the Worker URL in `index.html` so the chat widget points to your deployment.
+
+Never commit API keys to the repository.
+
 <h2 align="center">Project structure</h2>
 
 | Path | Description |
