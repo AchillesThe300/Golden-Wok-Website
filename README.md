@@ -51,13 +51,24 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 
 Checkout builds a complete order summary from the customer's selections. Customers can then open the restaurant's ordering page to pay, or choose to pay at pickup or delivery. This site does not collect or store card details.
 
+<h2 align="center">Technology</h2>
+
+| Area | Implementation |
+|---|---|
+| Frontend | HTML, CSS and vanilla JavaScript in one file, with no framework |
+| Typography | Playfair Display, Trebuchet MS and Noto Sans SC |
+| Hosting | GitHub Pages, built with Jekyll through GitHub Actions |
+| Chat backend | Cloudflare Worker calling the Anthropic API |
+
 <h2 align="center">Project structure</h2>
 
 | Path | Description |
 |---|---|
 | `index.html` | The complete site: markup, CSS and JavaScript in one self-contained file |
 | `worker/chat-worker.js` | Cloudflare Worker that relays chat messages to the Anthropic API |
-| `preview.jpg` | Preview image used in this README |
+| `preview.jpg`, `screenshots/` | Images used in this README |
+| `CHANGELOG.md` | Version history |
+| `LICENSE` | MIT license for the code |
 | `.github/workflows/jekyll-docker.yml` | GitHub Actions workflow that builds the site on each push to `main` |
 
 <h2 align="center">Local development</h2>

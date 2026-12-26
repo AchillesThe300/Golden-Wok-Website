@@ -1,0 +1,16 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling
+node_modules/
+.env
+.env.*
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# Local drafts (not part of the site)
+Golden-Wok-Letter.md
