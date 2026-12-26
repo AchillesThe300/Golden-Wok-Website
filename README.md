@@ -87,6 +87,8 @@ Never commit API keys to the repository.
 | `CHANGELOG.md` | Version history |
 | `LICENSE` | MIT license for the code |
 | `.github/workflows/jekyll-docker.yml` | GitHub Actions workflow that builds the site on each push to `main` |
+| `.github/workflows/codeql.yml` | CodeQL security scan of the JavaScript on each push, pull request and weekly |
+| `.github/dependabot.yml` | Weekly updates for the GitHub Actions used in this repo |
 
 <h2 align="center">Local development</h2>
 
