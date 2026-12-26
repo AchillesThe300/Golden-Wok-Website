@@ -649,6 +649,84 @@ table.hours td:last-child { text-align: right; }
   .rev-cn .rev-card .go { color: #b3171c; }
   .seal { background: #b3171c !important; color: #f9de7a !important; border-radius: 10px !important; font-family: "Noto Sans SC", "PingFang SC", sans-serif !important; font-size: 1.7rem !important; box-shadow: inset 0 0 0 2px #e6b325, 0 6px 16px rgba(120,10,12,.35) !important; }
 
+body { background-color: #f8ecd6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M4 42V4h36v36H10V12h24v24H16V18h12' fill='none' stroke='%23b3171c' stroke-opacity='.10' stroke-width='1.3'/%3E%3C/svg%3E"), radial-gradient(circle at 15% 10%, rgba(230,179,37,.16), transparent 45%), radial-gradient(circle at 85% 90%, rgba(179,23,28,.08), transparent 50%); background-attachment: fixed; }
+  section.alt { background-color: #f5e2bd; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M4 42V4h36v36H10V12h24v24H16V18h12' fill='none' stroke='%23b3171c' stroke-opacity='.13' stroke-width='1.3'/%3E%3C/svg%3E"), linear-gradient(180deg, #f7e6c4 0%, #fbeccf 100%); }
+
+.zodiac-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 30px auto 0; max-width: 1000px; }
+  .zodiac-item { background: linear-gradient(160deg, #fff, #fff6e0); border: 1px solid rgba(230,179,37,.35); border-radius: 14px; padding: 18px 8px 14px; box-shadow: 0 10px 26px rgba(125,15,19,.08); text-align: center; transition: transform .3s ease, box-shadow .3s ease; position: relative; }
+  .zodiac-item:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(125,15,19,.16); }
+  .zodiac-item .cn { font-family: "Noto Sans SC", "PingFang SC", sans-serif; font-size: 2.2rem; font-weight: 700; color: #b3171c; line-height: 1.15; }
+  .zodiac-item .en { font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; color: var(--ink); font-size: .92rem; margin-top: 6px; }
+  .zodiac-item .badge { display: inline-block; margin-top: 8px; font-family: "Trebuchet MS", Arial, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; background: #f3e3bd; color: var(--red-dark); }
+  .zodiac-item.current { background: linear-gradient(160deg, #c51d22, #7d0f13); border-color: #e6b325; }
+  .zodiac-item.current .cn { color: #f9de7a; }
+  .zodiac-item.current .en { color: #fff7e6; }
+  .zodiac-item.current .badge { background: #e6b325; color: var(--ink); }
+  .zodiac-item.next { border: 2px solid #e6b325; }
+  @media (max-width: 900px) { .zodiac-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 640px) { .zodiac-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .zodiac-item .cn { font-size: 1.8rem; } }
+
+.tip-card { max-width: 560px; margin: 30px auto 0; text-align: center; }
+  .tip-label { display: block; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; margin-bottom: 8px; }
+  .tip-input { width: 100%; max-width: 260px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1.2rem; text-align: center; }
+  .tip-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 20px; }
+  .tip-btn { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 14px 8px; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--ink); cursor: pointer; transition: all .2s ease; }
+  .tip-btn:hover { border-color: var(--gold); }
+  .tip-btn.active { background: linear-gradient(135deg, #f9de7a, #e6b325); border-color: #e6b325; box-shadow: 0 8px 18px rgba(230,179,37,.35); }
+  .tip-btn.rec { border-color: #b3171c; }
+  .rec-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #b3171c; color: #fff; font-size: .66rem; letter-spacing: 1px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; text-transform: uppercase; }
+  .tip-out { display: grid; gap: 8px; border-top: 2px solid var(--gold); padding-top: 14px; }
+  .tip-out > div { display: flex; justify-content: space-between; font-family: "Trebuchet MS", Arial, sans-serif; }
+  .tip-out strong { color: var(--red-dark); font-size: 1.15rem; }
+  @media (max-width: 640px) { .tip-options { grid-template-columns: repeat(2, 1fr); } }
+
+#checkout-modal { align-items: center; }
+  #checkout-modal .panel { max-width: 600px; text-align: center; padding: 34px 30px 28px; border-radius: 20px; background: linear-gradient(170deg, #fffdf7 0%, #fdf0d5 100%); border: 2px solid #e6b325; box-shadow: 0 0 0 6px rgba(230,179,37,.15), 0 24px 60px rgba(60,10,10,.35); overflow: hidden; }
+  #checkout-modal .panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, #7d0f13, #e6b325, #b3171c, #e6b325, #7d0f13); }
+  #checkout-modal .panel h2 { color: #7d0f13; font-size: 1.8rem; margin-bottom: 18px; }
+  #checkout-modal .co-seal { width: 60px; height: 60px; line-height: 60px; margin: 6px auto 10px; border-radius: 12px; background: #b3171c; color: #f9de7a; font-family: "Noto Sans SC", "PingFang SC", sans-serif; font-size: 1.6rem; font-weight: 700; box-shadow: inset 0 0 0 2px #e6b325, 0 8px 18px rgba(120,10,12,.35); transform: rotate(-4deg); }
+  #checkout-modal .panel .close { color: #7d0f13; }
+  #checkout-modal .form-row > label, #checkout-modal .form-row > .label { text-align: center; }
+  #checkout-modal .form-row input, #checkout-modal .form-row select, #checkout-modal .form-row textarea { text-align: center; }
+  #checkout-modal .radio-row { justify-content: center; }
+  #checkout-modal .radio-row label { flex: 1; max-width: 240px; }
+  #checkout-modal .totals { max-width: 380px; margin: 14px auto 0; text-align: left; }
+  #checkout-modal .totals .grand { border-top-color: #e6b325; }
+  #checkout-modal .btn { min-width: 220px; }
+  #checkout-modal .fine { text-align: center; }
+
+#checkout-modal select#f-time { color: var(--ink); background-color: #fff; text-align: center; text-align-last: center; font-size: 1rem; cursor: pointer; -webkit-appearance: menulist; appearance: auto; }
+  #checkout-modal select#f-time option { color: var(--ink); background: #fff; }
+
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 900px; margin: 30px auto 0; }
+  .login-card { max-width: 440px; margin: 30px auto 0; background: linear-gradient(170deg, #fffdf7, #fdf0d5); border: 2px solid #e6b325; border-radius: 18px; padding: 34px 28px; box-shadow: 0 14px 34px rgba(125,15,19,.12); text-align: center; }
+  .login-card .login-note { color: var(--muted); margin: 0 0 22px; }
+  .login-card .login-btn { min-width: 220px; }
+  .login-card .fine { margin-top: 18px; }
+  .acc-card { background: linear-gradient(170deg, #fffdf7, #fdf0d5); border: 2px solid #e6b325; border-radius: 18px; padding: 30px 26px; text-align: center; box-shadow: 0 14px 34px rgba(125,15,19,.12); }
+  .acc-card h3 { font-size: 1.4rem; color: #7d0f13; margin-bottom: 8px; }
+  .acc-card p { color: var(--muted); margin: 0 0 18px; }
+  .acc-list { list-style: none; padding: 0; margin: 0 0 22px; text-align: center; color: var(--ink); }
+  .acc-list li { padding: 8px 0; border-bottom: 1px dotted var(--line); }
+  .acc-list li::before { content: "\2726"; color: #b3171c; margin-right: 8px; }
+  .acc-new { background: linear-gradient(170deg, #8f1419, #5e0c10); color: #fff7e6; }
+  .acc-new h3 { color: #f9de7a; }
+  .acc-new .acc-list { color: #fff7e6; }
+  .acc-new .acc-list li { border-color: rgba(230,179,37,.4); }
+  .acc-new .acc-list li::before { color: #f9de7a; }
+  @media (max-width: 700px) { .acc-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 1180px) {
+    header.site .wrap { gap: 12px; }
+    nav a { margin-left: 12px; font-size: .82rem; letter-spacing: .5px; }
+    .cart-btn { padding: 7px 12px; }
+    header.site .btn { padding: 10px 18px; }
+  }
+  .map-link { display: flex; align-items: center; justify-content: center; gap: 16px; background: #fff; border: 1px solid rgba(230,179,37,.35); border-radius: 14px; padding: 26px; text-decoration: none; color: var(--ink); font-family: "Trebuchet MS", Arial, sans-serif; box-shadow: 0 10px 26px rgba(60,30,10,.08); transition: transform .25s ease, box-shadow .25s ease; }
+  .map-link:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(60,30,10,.14); }
+  .map-link strong { display: block; color: var(--red-dark); font-size: 1.1rem; }
+  .map-link .map-pin { font-size: 2rem; }
+
 .lang { display: inline-flex; gap: 4px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px; }
 .lang button {
   border: 0; background: transparent; color: #fff; cursor: pointer; font-weight: 700; font-size: .8rem;
@@ -722,6 +800,28 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
+<section id="zodiac">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="zod_eyebrow">Chinese zodiac</div>
+    <h2 class="section-title" data-i18n="zod_title">Year of the Horse</h2>
+    <p class="lead" data-i18n="zod_p">2026 is the Year of the Horse. Lunar New Year 2027 begins the Year of the Goat.</p>
+    <div class="zodiac-grid">
+      <div class="zodiac-item"><div class="cn">鼠</div><div class="en">Rat</div></div>
+      <div class="zodiac-item"><div class="cn">牛</div><div class="en">Ox</div></div>
+      <div class="zodiac-item"><div class="cn">虎</div><div class="en">Tiger</div></div>
+      <div class="zodiac-item"><div class="cn">兔</div><div class="en">Rabbit</div></div>
+      <div class="zodiac-item"><div class="cn">龙</div><div class="en">Dragon</div></div>
+      <div class="zodiac-item"><div class="cn">蛇</div><div class="en">Snake</div></div>
+      <div class="zodiac-item current"><div class="cn">马</div><div class="en">Horse</div><span class="badge">2026</span></div>
+      <div class="zodiac-item next"><div class="cn">羊</div><div class="en">Goat</div><span class="badge">2027</span></div>
+      <div class="zodiac-item"><div class="cn">猴</div><div class="en">Monkey</div></div>
+      <div class="zodiac-item"><div class="cn">鸡</div><div class="en">Rooster</div></div>
+      <div class="zodiac-item"><div class="cn">狗</div><div class="en">Dog</div></div>
+      <div class="zodiac-item"><div class="cn">猪</div><div class="en">Pig</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
     <div class="eyebrow" data-i18n="cu_eyebrow">What We Serve</div>
@@ -784,10 +884,10 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     <div class="eyebrow" data-i18n="find_eyebrow">Find us</div>
     <h2 class="section-title" data-i18n="find_title">Our location</h2>
     <p class="lead">3101 Richmond Road, Suite 302, Lexington, KY 40509</p>
-    <div class="map-wrap">
-      <iframe title="Map to Golden Wok" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=3101+Richmond+Road+Suite+302+Lexington+KY+40509&amp;output=embed"></iframe>
-    </div>
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener">
+      <span class="map-pin" aria-hidden="true">📍</span>
+      <span><strong>3101 Richmond Road, Suite 302</strong><span data-i18n="directions">Get Directions</span> →</span>
+    </a>
   </div>
 </section>
 
@@ -857,6 +957,31 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
+<section class="alt" id="account">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="acc_eyebrow">Your account</div>
+    <h2 class="section-title" data-i18n="acc_title">Log in or create an account</h2>
+    <p class="lead" data-i18n="acc_p">Save your details for faster ordering.</p>
+    <div class="acc-grid">
+      <div class="acc-card">
+        <h3 data-i18n="acc_login_t">Returning customer?</h3>
+        <p data-i18n="acc_login_p">Log in to see your saved details.</p>
+        <a class="btn" href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="acc_login_btn">Log in</a>
+        <p class="fine"><a href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="login_forgot">Forgot password?</a></p>
+      </div>
+      <div class="acc-card acc-new">
+        <h3 data-i18n="acc_new_t">First time here?</h3>
+        <ul class="acc-list">
+          <li data-i18n="acc_b1">Save your addresses for faster checkout</li>
+          <li data-i18n="acc_b2">See your past orders</li>
+          <li data-i18n="acc_b3">Get exclusive deals and coupons</li>
+        </ul>
+        <a class="btn" href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="acc_btn">Create account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="eyebrow" data-i18n="con_eyebrow">Get In Touch</div>
@@ -889,6 +1014,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 <div class="overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
   <div class="panel">
     <button class="close" type="button" data-close="checkout-modal" aria-label="Close">&times;</button>
+    <div class="co-seal" aria-hidden="true">结</div>
     <h2 id="checkout-title" data-i18n="checkout">Checkout</h2>
     <form id="checkout-form" novalidate>
       <div class="form-row">
@@ -910,6 +1036,17 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
         </select>
       </div>
       <div class="form-row"><label for="f-notes" data-i18n="f_notes">Special instructions (optional)</label><textarea id="f-notes" rows="2" maxlength="100"></textarea></div>
+      <div class="form-row">
+        <span class="label" data-i18n="tip_title">Tip your team</span>
+        <div class="radio-row tip-row">
+          <label><input type="radio" name="tip" value="10"><span>10%</span></label>
+          <label><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label><input type="radio" name="tip" value="20" checked><span>20%</span> <small class="rec-small" data-i18n="tip_rec">Recommended</small></label>
+          <label><input type="radio" name="tip" value="25"><span>25%</span></label>
+          <label><input type="radio" name="tip" value="custom"><span data-i18n="tip_custom">Custom</span></label>
+        </div>
+      </div>
+      <div class="form-row hidden" id="tip-custom-row"><label for="tip-custom" data-i18n="tip_amount">Tip</label><input id="tip-custom" type="number" min="0" step="0.01" placeholder="0.00"></div>
       <div class="totals" id="checkout-totals"></div>
       <p class="form-error" id="form-error"></p>
       <p class="fine" data-i18n="pay_note">Payment is completed on the restaurant's secure online ordering page. This page does not collect card details. Tax is added at payment.</p>
@@ -1017,6 +1154,11 @@ const I18N = {
     err_name: "Please enter your name.", err_phone: "Please enter a valid phone number.", err_addr: "Please enter a delivery address.",
     err_min: "Delivery minimum is {min}. Add {more} more, or choose pickup.",
     f_hrs: "Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon", rev_eyebrow: "Reviews", rev_title: "Tell us how we did", rev_p: "Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.", rev_google: "Read or write reviews on Google", rev_yelp: "Review us on Yelp", rev_card1_t: "Google reviews", rev_card1_p: "See what guests say on Google Maps and share your own experience.", rev_card2_t: "Yelp reviews", rev_card2_p: "Read reviews and browse photos from our diners on Yelp.", rev_card3_t: "Tell us directly", rev_card3_p: "Have feedback or an idea? Call us at (859) 266-0538 and we will listen.", rev_go: "Read more →", rev_go2: "Get in touch →",
+    zod_eyebrow: "Chinese zodiac", zod_title: "Year of the Horse", zod_p: "2026 is the Year of the Horse. Lunar New Year 2027 begins the Year of the Goat.",
+    tip_eyebrow: "Tipping", tip_title: "Tip your team", tip_p: "Pick a percentage and enter your subtotal to see the amount.", tip_bill: "Subtotal (before tax)", tip_rec: "Recommended", tip_amount: "Tip", tip_total: "Total", tip_note: "Add your tip on our secure ordering page when you check out.",
+    tip_custom: "Custom",
+    acc_eyebrow: "Your account", acc_title: "Log in or create an account", acc_p: "Save your details for faster ordering.", acc_login_t: "Returning customer?", acc_login_p: "Log in to see your saved details.", acc_login_btn: "Log in", acc_new_t: "First time here?", acc_b1: "Save your addresses for faster checkout", acc_b2: "See your past orders", acc_b3: "Get exclusive deals and coupons", acc_btn: "Create account",
+    login_eyebrow: "Member login", login_title: "Login", login_p: "Sign in to save your details and see past orders.", login_note: "You'll sign in securely on our account page.", login_btn: "Sign in", login_forgot: "Forgot password?",
     rights: "All rights reserved.", m_call: "Call (859) 266-0538", m_order: "Order online",
   },
   zh: {
@@ -1079,6 +1221,11 @@ const I18N = {
     err_name: "请输入姓名。", err_phone: "请输入有效的电话号码。", err_addr: "请输入外送地址。",
     err_min: "外送最低消费为 {min}，还需 {more}，或选择自取。",
     f_hrs: "周二至周四、周日 11:00–21:30 · 周五至周六 11:00–22:00 · 周一休息", rev_eyebrow: "顾客评价", rev_title: "您的评价很重要", rev_p: "您的反馈帮助我们让每一道菜都保持最佳风味。欢迎阅读其他顾客的评价，或分享您的体验。", rev_google: "在 Google 上阅读或撰写评价", rev_yelp: "在 Yelp 上评价我们", rev_card1_t: "Google 评价", rev_card1_p: "在 Google 地图上查看顾客评价，分享您的用餐体验。", rev_card2_t: "Yelp 评价", rev_card2_p: "在 Yelp 上阅读评价并浏览顾客照片。", rev_card3_t: "直接告诉我们", rev_card3_p: "有任何建议或想法？欢迎致电 (859) 266-0538，我们期待您的反馈。", rev_go: "查看更多 →", rev_go2: "联系我们 →",
+    zod_eyebrow: "生肖", zod_title: "马年大吉", zod_p: "2026 年是丙午马年。 2027 年农历新年开启羊年。",
+    tip_eyebrow: "小费", tip_title: "感谢您的小费", tip_p: "选择百分比并输入小计金额，即可查看小费数额。", tip_bill: "小计（不含税）", tip_rec: "推荐", tip_amount: "小费", tip_total: "合计", tip_note: "请在安全的网上点餐页面结账时添加小费。",
+    tip_custom: "自定义",
+    acc_eyebrow: "我的账户", acc_title: "登录或创建账户", acc_p: "保存您的信息，下单更快捷。", acc_login_t: "老顾客？", acc_login_p: "登录以查看已保存的信息。", acc_login_btn: "登录", acc_new_t: "首次光临？", acc_b1: "保存地址，结账更快", acc_b2: "查看历史订单", acc_b3: "获取专属优惠与优惠券", acc_btn: "创建账户",
+    login_eyebrow: "会员登录", login_title: "登录", login_p: "登录以保存您的信息并查看历史订单。", login_note: "将在我们的安全账户页面完成登录。", login_btn: "登录", login_forgot: "忘记密码？",
     rights: "版权所有。", m_call: "致电 (859) 266-0538", m_order: "网上点餐",
   },
   es: {
@@ -1141,6 +1288,11 @@ const I18N = {
     err_name: "Por favor ingrese su nombre.", err_phone: "Ingrese un número de teléfono válido.", err_addr: "Ingrese una dirección de entrega.",
     err_min: "El pedido mínimo para entrega es {min}. Agregue {more} más o elija recogida.",
     f_hrs: "Mar–Jue y Dom 11:00–21:30 · Vie–Sáb 11:00–22:00 · Lun cerrado", rev_eyebrow: "Reseñas", rev_title: "Cuéntenos cómo le fue", rev_p: "Sus comentarios nos ayudan a mantener cada platillo en su mejor punto. Lea lo que dicen otros o comparta su experiencia.", rev_google: "Leer o escribir reseñas en Google", rev_yelp: "Déjenos una reseña en Yelp", rev_card1_t: "Reseñas en Google", rev_card1_p: "Lea lo que dicen nuestros clientes en Google Maps y comparta su experiencia.", rev_card2_t: "Reseñas en Yelp", rev_card2_p: "Lea opiniones y fotos de nuestros clientes en Yelp.", rev_card3_t: "Dígannos directamente", rev_card3_p: "¿Tiene comentarios o ideas? Llámenos al (859) 266-0538; queremos escucharle.", rev_go: "Ver más →", rev_go2: "Contáctenos →",
+    zod_eyebrow: "Zodiaco chino", zod_title: "Año del Caballo", zod_p: "2026 es el Año del Caballo. El Año Nuevo Lunar 2027 da inicio al Año de la Cabra.",
+    tip_eyebrow: "Propina", tip_title: "Agradezca a su equipo", tip_p: "Elija un porcentaje e ingrese el subtotal para ver el monto.", tip_bill: "Subtotal (antes de impuestos)", tip_rec: "Recomendado", tip_amount: "Propina", tip_total: "Total", tip_note: "Agregue su propina en nuestra página segura de pedidos al pagar.",
+    tip_custom: "Otro",
+    acc_eyebrow: "Su cuenta", acc_title: "Inicie sesión o cree una cuenta", acc_p: "Guarde sus datos para pedir más rápido.", acc_login_t: "¿Ya es cliente?", acc_login_p: "Inicie sesión para ver sus datos guardados.", acc_login_btn: "Iniciar sesión", acc_new_t: "¿Primera vez aquí?", acc_b1: "Guarde sus direcciones para pagar más rápido", acc_b2: "Vea sus pedidos anteriores", acc_b3: "Reciba ofertas y cupones exclusivos", acc_btn: "Crear cuenta",
+    login_eyebrow: "Inicio de sesión", login_title: "Iniciar sesión", login_p: "Inicie sesión para guardar sus datos y ver pedidos anteriores.", login_note: "Iniciará sesión de forma segura en nuestra página de cuenta.", login_btn: "Iniciar sesión", login_forgot: "¿Olvidó su contraseña?",
     rights: "Todos los derechos reservados.", m_call: "Llamar al (859) 266-0538", m_order: "Pedir en línea",
   }
 };
@@ -1631,6 +1783,106 @@ setInterval(() => { computeOpen(); renderOpen(); }, 60000);
 // Language strings only: the 3D/tilt and reveal effects are not touched here.
 applyLang();
 
+</script>
+<script>
+(function () {
+  var TIP_PCT = 20;
+  function tipAmount() { return subtotal() * TIP_PCT / 100; }
+  updateCheckoutTotals = function () {
+    var delivery = fulfilment() === "delivery";
+    document.getElementById("addr-row").classList.toggle("hidden", !delivery);
+    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = tipAmount();
+    document.getElementById("checkout-totals").innerHTML =
+      '<div><span>' + T("subtotal") + '</span><span>' + money(sub) + '</span></div>' +
+      (fee ? '<div><span>' + T("delivery_fee") + '</span><span>' + money(fee) + '</span></div>' : '') +
+      '<div><span>' + T("tip_amount") + ' (' + TIP_PCT + '%)</span><span>' + money(tip) + '</span></div>' +
+      '<div class="grand"><span>' + T("est_total") + '</span><span>' + money(sub + fee + tip) + '</span></div>';
+  };
+  orderText = function () {
+    var delivery = fulfilment() === "delivery";
+    var timeSel = document.getElementById("f-time");
+    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = tipAmount();
+    var lines = ["GOLDEN WOK ORDER", "Type: " + (delivery ? "Delivery" : "Pickup"), "Name: " + field("f-name"), "Phone: " + field("f-phone")];
+    if (delivery) lines.push("Address: " + field("f-addr"));
+    lines.push("When: " + ({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value], "", "Items:");
+    CART.forEach(function (c) { lines.push("- " + c.qty + " x " + c.name + (c.plus ? " (+)" : "") + " @ " + money(c.price) + " = " + money(c.price * c.qty)); });
+    lines.push("", "Subtotal: " + money(sub));
+    if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
+    lines.push("Tip (" + TIP_PCT + "%): " + money(tip));
+    lines.push("Estimated total (before tax): " + money(sub + fee + tip));
+    var notes = field("f-notes");
+    if (notes) lines.push("Notes: " + notes);
+    return lines.join("\n");
+  };
+  document.querySelectorAll('input[name="tip"]').forEach(function (r) {
+    r.addEventListener('change', function () { TIP_PCT = Number(r.value); updateCheckoutTotals(); });
+  });
+  document.querySelectorAll('input[name="fulfil"]').forEach(function (r) {
+    r.addEventListener('change', updateCheckoutTotals);
+  });
+})();
+</script>
+<script>
+(function () {
+  var TIP_STATE = { mode: 'pct', pct: 20 };
+  function currentTip() {
+    if (TIP_STATE.mode === 'custom') return Math.max(0, parseFloat(document.getElementById('tip-custom').value) || 0);
+    return subtotal() * TIP_STATE.pct / 100;
+  }
+  function tipLabel() { return TIP_STATE.mode === 'custom' ? '' : ' (' + TIP_STATE.pct + '%)'; }
+  updateCheckoutTotals = function () {
+    var delivery = fulfilment() === "delivery";
+    document.getElementById("addr-row").classList.toggle("hidden", !delivery);
+    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = currentTip();
+    document.getElementById("checkout-totals").innerHTML =
+      '<div><span>' + T("subtotal") + '</span><span>' + money(sub) + '</span></div>' +
+      (fee ? '<div><span>' + T("delivery_fee") + '</span><span>' + money(fee) + '</span></div>' : '') +
+      '<div><span>' + T("tip_amount") + tipLabel() + '</span><span>' + money(tip) + '</span></div>' +
+      '<div class="grand"><span>' + T("est_total") + '</span><span>' + money(sub + fee + tip) + '</span></div>';
+  };
+  orderText = function () {
+    var delivery = fulfilment() === "delivery";
+    var timeSel = document.getElementById("f-time");
+    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = currentTip();
+    var lines = ["GOLDEN WOK ORDER", "Type: " + (delivery ? "Delivery" : "Pickup"), "Name: " + field("f-name"), "Phone: " + field("f-phone")];
+    if (delivery) lines.push("Address: " + field("f-addr"));
+    lines.push("When: " + ({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value], "", "Items:");
+    CART.forEach(function (c) { lines.push("- " + c.qty + " x " + c.name + (c.plus ? " (+)" : "") + " @ " + money(c.price) + " = " + money(c.price * c.qty)); });
+    lines.push("", "Subtotal: " + money(sub));
+    if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
+    lines.push("Tip" + (TIP_STATE.mode === 'custom' ? ' (custom)' : ' (' + TIP_STATE.pct + '%)') + ": " + money(tip));
+    lines.push("Estimated total (before tax): " + money(sub + fee + tip));
+    var notes = field("f-notes");
+    if (notes) lines.push("Notes: " + notes);
+    return lines.join("\n");
+  };
+  document.querySelectorAll('input[name="tip"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var isCustom = r.value === 'custom';
+      TIP_STATE.mode = isCustom ? 'custom' : 'pct';
+      if (!isCustom) TIP_STATE.pct = Number(r.value);
+      document.getElementById('tip-custom-row').classList.toggle('hidden', !isCustom);
+      updateCheckoutTotals();
+    });
+  });
+  document.getElementById('tip-custom').addEventListener('input', updateCheckoutTotals);
+})();
+</script>
+<script>
+(function () {
+  function orderNow(e) {
+    if (e) e.preventDefault();
+    if (CART.length) {
+      openModal('checkout-modal');
+      updateCheckoutTotals();
+    } else {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  document.querySelectorAll('a[href^="https://www.goldenwoklexington.com/menu"]').forEach(function (a) {
+    a.addEventListener('click', orderNow);
+  });
+})();
 </script>
 </body>
 </html>
