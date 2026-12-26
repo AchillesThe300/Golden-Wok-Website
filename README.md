@@ -21,7 +21,7 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 
 </div>
 
-## Features
+<h2 align="center">Features</h2>
 
 - Hero section with live open/closed status (Eastern Time)
 - About section and cuisine overview
@@ -33,11 +33,11 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 - AI chat assistant for questions about hours, menu and ordering
 - Lunar New Year countdown and fortune cookie
 
-## Ordering and payment
+<h2 align="center">Ordering and payment</h2>
 
 Checkout builds a complete order summary from the customer's selections. Customers can then open the restaurant's ordering page to pay, or choose to pay at pickup or delivery. This site does not collect or store card details.
 
-## Project structure
+<h2 align="center">Project structure</h2>
 
 | Path | Description |
 |---|---|
@@ -46,7 +46,7 @@ Checkout builds a complete order summary from the customer's selections. Custome
 | `preview.jpg` | Preview image used in this README |
 | `.github/workflows/jekyll-docker.yml` | GitHub Actions workflow that builds the site on each push to `main` |
 
-## Local development
+<h2 align="center">Local development</h2>
 
 No build step is required. Open `index.html` in a browser, or serve the folder with any static file server, for example:
 
@@ -56,7 +56,7 @@ python3 -m http.server 8000
 
 Then visit http://localhost:8000.
 
-## Maintenance
+<h2 align="center">Maintenance</h2>
 
 | Content | Where to edit |
 |---|---|
@@ -66,6 +66,6 @@ Then visit http://localhost:8000.
 | Hours | `HOURS` array in the script and the JSON-LD block in `<head>`. Keep both in sync. |
 | Gallery images | Replace the placeholder tiles with real photos |
 
-## Deployment
+<h2 align="center">Deployment</h2>
 
 Pushes to `main` are published through GitHub Pages. The Jekyll workflow runs on every push and pull request to `main`.
