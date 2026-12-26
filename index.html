@@ -572,6 +572,10 @@
   .zodiac-item:hover::after, .zodiac-item:focus-visible::after { opacity: 1; transform: translate(-50%, 10px); }
   .zodiac-item { cursor: default; }
   .zodiac-item:hover, .zodiac-item:focus-visible { z-index: 20; }
+  @media (hover: none), (max-width: 640px) {
+    .zodiac-item:hover { transform: none; box-shadow: 0 10px 26px rgba(125,15,19,.08); z-index: auto; }
+    .zodiac-item:hover::after, .zodiac-item:focus-visible::after { opacity: 0; }
+  }
 
 /* ===== Headings: bold and red ===== */
   h2, h3 { color: #b3171c !important; -webkit-text-fill-color: #b3171c !important; font-weight: 900 !important; background: none !important; animation: none !important; text-shadow: none; }
