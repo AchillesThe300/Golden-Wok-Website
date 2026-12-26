@@ -574,7 +574,7 @@
   .zodiac-item:hover, .zodiac-item:focus-visible { z-index: 20; }
   @media (hover: none), (max-width: 640px) {
     .zodiac-item:hover { transform: none; box-shadow: 0 10px 26px rgba(125,15,19,.08); z-index: auto; }
-    .zodiac-item:hover::after, .zodiac-item:focus-visible::after { opacity: 0; }
+    .zodiac-item::after, .zodiac-item:hover::after, .zodiac-item:focus-visible::after { display: none; }
   }
 
 /* ===== Headings: bold and red ===== */
