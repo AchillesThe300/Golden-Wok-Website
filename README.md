@@ -39,6 +39,7 @@ The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kent
 
 <div align="center">
 
+- Five pages: Home, About, Menu, Visit and Order, with Continue buttons between them
 - Live open or closed status, based on Eastern Time
 - A menu with category tabs and an add-to-cart button
 - Checkout for pickup or delivery, with a tip option
@@ -78,11 +79,12 @@ Then open http://localhost:8000 in your browser.
 
 | To change | Edit this |
 |---|---|
-| Menu items and prices | The `MENU` object in the script |
-| Item names in other languages | The `NAME` object in the script |
-| Text in each language | The `I18N` object (`en`, `zh`, `es`) |
-| Opening hours | The `HOURS` array and the JSON-LD block in `<head>`. Change both. |
-| Gallery photos | Replace the placeholder tiles with real photos |
+| Menu items and prices | The `MENU` object in `js/site.js` |
+| Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
+| Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
+| Opening hours | The `HOURS` array in `js/site.js` and the JSON-LD block in `<head>` of each page. Change both. |
+| Page layout and colors | `css/site.css` and the page's `.html` file |
+| Gallery photos | Replace the placeholder tiles on `visit.html` with real photos |
 
 </div>
 
@@ -101,7 +103,7 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 | `ALLOWED_ORIGIN` | No | The only website allowed to use the Worker, such as `https://achillesthe300.github.io`. If you leave it out, any website can use it. |
 | `MODEL` | No | The model name. The default is `claude-haiku-5-5`. |
 
-3. Update the Worker's URL in `index.html` so the chat box connects to your Worker.
+3. Update the `ENDPOINT` address in `js/site.js` so the chat box connects to your Worker.
 
 Never put API keys in the repository.
 
@@ -113,7 +115,9 @@ Never put API keys in the repository.
 
 | File or folder | What it is |
 |---|---|
-| `index.html` | The whole website: layout, styles and scripts in one file |
+| `index.html`, `about.html`, `menu.html`, `visit.html`, `order.html` | The five pages of the website |
+| `css/site.css` | The styles shared by all pages |
+| `js/site.js` | The menu, language, cart, hours, checkout and chat scripts shared by all pages |
 | `worker/chat-worker.js` | The Worker that sends chat messages to the AI |
 | `preview.jpg`, `screenshots/` | Images for this README |
 | `CHANGELOG.md` | A list of changes by version |
