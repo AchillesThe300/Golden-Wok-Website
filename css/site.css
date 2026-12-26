@@ -985,3 +985,24 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 /* Continue buttons between pages */
 .continue-wrap { text-align: center; padding: 50px 20px 10px; background: var(--paper); }
 .continue { font-size: 1.05rem; padding: 14px 34px; }
+
+/* About page: centered layout */
+.about-page section { text-align: center; }
+.about-page .about-grid { grid-template-columns: 1fr; justify-items: center; }
+.about-page .about-grid p { max-width: 720px; margin-left: auto; margin-right: auto; }
+.about-page .pillars { justify-items: center; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 960px; margin: 0 auto; }
+.about-page .pillar { text-align: center; }
+.about-page .pillar::before { left: 50%; top: 0; transform: translateX(-50%); width: 60px; height: 4px; }
+.about-page .lead, .about-page .eyebrow { margin-left: auto; margin-right: auto; }
+.about-page .eyebrow { justify-content: center; }
+.about-page .eyebrow::before { display: none; }
+.about-page .cuisines { justify-items: center; }
+
+/* About page polish: equal-height zodiac cards and a clearer rhythm */
+.about-page .zodiac-grid { grid-auto-rows: 1fr; align-items: stretch; }
+.about-page .zodiac-item { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 190px; }
+.about-page .zodiac-item .badge { margin-top: auto; min-height: 22px; line-height: 16px; }
+.about-page .zodiac-item:not(:has(.badge)) .en { margin-top: 6px; }
+.about-page section { padding-top: 84px; padding-bottom: 84px; }
+.about-page .cuisine { display: flex; flex-direction: column; align-items: center; }
+.about-page .cuisine p { max-width: 220px; }
