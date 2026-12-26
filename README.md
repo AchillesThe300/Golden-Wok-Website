@@ -6,7 +6,7 @@ The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kent
 
 [![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
 ![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
-![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-b3171c)
+![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)
 
 **[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** · [View the source code](https://github.com/AchillesThe300/Golden-Wok-Website)
 
@@ -136,6 +136,6 @@ Every push to `main` is published to GitHub Pages automatically.
 
 <div align="center">
 
-All rights reserved. The code is public so people can view it, but copying, modifying or commercial use needs written permission. See [LICENSE](LICENSE) for details. The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and may not be used without permission.
+The code is licensed under the PolyForm Noncommercial License 1.0.0, which allows viewing, copying and changing it for noncommercial purposes only. Business use needs permission from the author. See [LICENSE](LICENSE). The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and are not part of this license.
 
 </div>
