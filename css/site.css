@@ -1006,3 +1006,14 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 .about-page section { padding-top: 84px; padding-bottom: 84px; }
 .about-page .cuisine { display: flex; flex-direction: column; align-items: center; }
 .about-page .cuisine p { max-width: 220px; }
+
+/* Home page polish: keep the hero text readable and centered */
+.hero .orbit3d { opacity: .22; }
+.hero .coin { z-index: 0; }
+.hero .seal, .hero .kicker, .hero .open-pill, .hero h1, .hero p, .hero .actions { position: relative; z-index: 2; }
+.hero .kicker { display: block; margin: 0 auto; }
+.hero .open-pill { display: inline-flex; margin: 14px auto 0; }
+.hero .kicker + .open-pill { margin-top: 14px; }
+.hero .actions { margin-top: 6px; }
+.trust-row { justify-items: center; }
+.trust-row > div { text-align: center; }
