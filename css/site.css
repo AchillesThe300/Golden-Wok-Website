@@ -981,3 +981,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     .trust-row { margin-top: 0; }
   }
   @media (min-width: 1600px) { .wrap { max-width: 1240px; } }
+
+/* Continue buttons between pages */
+.continue-wrap { text-align: center; padding: 50px 20px 10px; background: var(--paper); }
+.continue { font-size: 1.05rem; padding: 14px 34px; }
