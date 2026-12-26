@@ -63,15 +63,16 @@
 
 <div align="center">
 
-- 📄 Five pages: Home, About, Menu, Visit and Order, with Continue buttons between them
-- 🕒 Live open or closed status, based on Eastern Time
-- 🥡 A menu with category tabs and an add-to-cart button
-- 🛒 Checkout for pickup or delivery, with a tip option
-- 📍 Hours, location and directions
-- 🗺️ A map, a photo gallery and answers to common questions
-- ⭐ Links to reviews on Google and Yelp
-- 💬 An AI chat assistant for questions about hours, the menu and ordering
-- 🎉 A Lunar New Year countdown and a fortune cookie
+| | |
+|:---|:---|
+| 📄 **Five pages** | Home, About, Menu, Visit and Order, with Continue buttons between them |
+| 🕒 **Live status** | Open or closed right now, based on Eastern Time |
+| 🥡 **Menu** | Category tabs and an add-to-cart button on every item |
+| 🛒 **Checkout** | Pickup or delivery, with a tip option |
+| 📍 **Visit** | Hours, location, directions, a map and a photo gallery |
+| ⭐ **Reviews** | Links to Google and Yelp |
+| 💬 **Chat assistant** | Answers questions about hours, the menu and ordering |
+| 🎉 **Lunar New Year** | A live countdown and a fortune cookie |
 
 </div>
 
