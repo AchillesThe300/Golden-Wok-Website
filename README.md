@@ -2,13 +2,13 @@
 
 # Golden Wok Website
 
-Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky.
+The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky.
 
 [![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
 ![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
 ![License: MIT](https://img.shields.io/badge/license-MIT-e6b325)
 
-[**Live site**](https://achillesthe300.github.io/Golden-Wok-Website/) · [Source code](https://github.com/AchillesThe300/Golden-Wok-Website)
+**[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** · [View the source code](https://github.com/AchillesThe300/Golden-Wok-Website)
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="preview.jpg" alt="Golden Wok website preview" width="720"></a>
 
@@ -21,7 +21,7 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 | **Address** | 3101 Richmond Road, Suite 302, Lexington, KY 40509 |
 | **Phone** | (859) 266-0538 |
 | **Cuisines** | Szechuan, Hunan, Mandarin and New York style |
-| **Languages** | English, 中文 (Chinese), Español and Français |
+| **Languages** | English, 中文, Español and Français |
 
 </div>
 
@@ -35,106 +35,92 @@ Official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky
 
 </div>
 
-<h2 align="center">Features</h2>
+<h2 align="center">What the site includes</h2>
 
 <div align="center">
 
-- Hero section with live open/closed status (Eastern Time)
-- About section and cuisine overview
-- Full menu with category tabs and an add-to-cart flow
-- Checkout for pickup or delivery, with a tip selector and payment options
+- Live open or closed status, based on Eastern Time
+- A menu with category tabs and an add-to-cart button
+- Checkout for pickup or delivery, with a tip option
 - Hours, location and directions
-- Map, gallery and frequently asked questions
-- Reviews section linking to Google and Yelp
-- AI chat assistant for questions about hours, menu and ordering
-- Lunar New Year countdown and fortune cookie
+- A map, a photo gallery and answers to common questions
+- Links to reviews on Google and Yelp
+- An AI chat assistant for questions about hours, the menu and ordering
+- A Lunar New Year countdown and a fortune cookie
 
 </div>
 
-<h2 align="center">Ordering and payment</h2>
+<h2 align="center">How ordering works</h2>
 
 <div align="center">
 
-Checkout builds a complete order summary from the customer's selections. Customers can then open the restaurant's ordering page to pay, or choose to pay at pickup or delivery. This site does not collect or store card details.
+Checkout builds the order summary from what the customer chose. The customer can then open the restaurant's ordering page to pay, or pay when they pick up or receive the order. The website does not collect or store card details.
 
 </div>
 
-<h2 align="center">Technology</h2>
+<h2 align="center">Quick start</h2>
 
 <div align="center">
 
-| Area | Implementation |
-|---|---|
-| Frontend | HTML, CSS and vanilla JavaScript in one file, with no framework |
-| Typography | Playfair Display, Trebuchet MS and Noto Sans SC |
-| Hosting | GitHub Pages, built with Jekyll through GitHub Actions |
-| Chat backend | Cloudflare Worker calling an AI model API |
-
-</div>
-
-<h2 align="center">Deploying the chat worker</h2>
-
-<div align="center">
-
-The AI chat assistant runs through a Cloudflare Worker so that the API key never reaches the browser. To deploy it:
-
-1. Create a Worker in the Cloudflare dashboard and paste in the contents of `worker/chat-worker.js`, or deploy with Wrangler.
-2. Add these settings under the Worker's Variables and Secrets:
-
-| Name | Required | Purpose |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | Yes (secret) | API key for the model provider |
-| `ALLOWED_ORIGIN` | No | Website origin allowed to call the Worker, for example `https://achillesthe300.github.io`. If unset, any origin is allowed. |
-| `MODEL` | No | Model name. Defaults to `claude-haiku-5-5`. |
-
-3. Update the Worker URL in `index.html` so the chat widget points to your deployment.
-
-Never commit API keys to the repository.
-
-</div>
-
-<h2 align="center">Project structure</h2>
-
-<div align="center">
-
-| Path | Description |
-|---|---|
-| `index.html` | The complete site: markup, CSS and JavaScript in one self-contained file |
-| `worker/chat-worker.js` | Cloudflare Worker that relays chat messages to an AI model API |
-| `preview.jpg`, `screenshots/` | Images used in this README |
-| `CHANGELOG.md` | Version history |
-| `LICENSE` | MIT license for the code |
-| `.github/workflows/jekyll-docker.yml` | GitHub Actions workflow that builds the site on each push to `main` |
-| `.github/workflows/codeql.yml` | CodeQL security scan of the JavaScript on each push, pull request and weekly |
-| `.github/dependabot.yml` | Weekly updates for the GitHub Actions used in this repo |
-
-</div>
-
-<h2 align="center">Local development</h2>
-
-<div align="center">
-
-No build step is required. Open `index.html` in a browser, or serve the folder with any static file server, for example:
+No build step is needed. To preview the site on your computer, run this in the project folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Then open http://localhost:8000 in your browser.
 
 </div>
 
-<h2 align="center">Maintenance</h2>
+<h2 align="center">Making changes</h2>
 
 <div align="center">
 
-| Content | Where to edit |
+| To change | Edit this |
 |---|---|
-| Menu items and prices | `MENU` object in the script |
-| Item name translations | `NAME` object in the script |
-| Interface translations | `I18N` object (`en`, `zh`, `es` entries) |
-| Hours | `HOURS` array in the script and the JSON-LD block in `<head>`. Keep both in sync. |
-| Gallery images | Replace the placeholder tiles with real photos |
+| Menu items and prices | The `MENU` object in the script |
+| Item names in other languages | The `NAME` object in the script |
+| Text in each language | The `I18N` object (`en`, `zh`, `es`) |
+| Opening hours | The `HOURS` array and the JSON-LD block in `<head>`. Change both. |
+| Gallery photos | Replace the placeholder tiles with real photos |
+
+</div>
+
+<h2 align="center">Setting up the chat assistant</h2>
+
+<div align="center">
+
+The chat assistant runs on a Cloudflare Worker, which keeps the API key off the website. To set it up:
+
+1. Create a Worker in the Cloudflare dashboard and paste in `worker/chat-worker.js`, or deploy it with Wrangler.
+2. Add these settings under the Worker's Variables and Secrets:
+
+| Name | Required | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes (keep it secret) | Your API key for the AI model |
+| `ALLOWED_ORIGIN` | No | The only website allowed to use the Worker, such as `https://achillesthe300.github.io`. If you leave it out, any website can use it. |
+| `MODEL` | No | The model name. The default is `claude-haiku-5-5`. |
+
+3. Update the Worker's URL in `index.html` so the chat box connects to your Worker.
+
+Never put API keys in the repository.
+
+</div>
+
+<h2 align="center">Project files</h2>
+
+<div align="center">
+
+| File or folder | What it is |
+|---|---|
+| `index.html` | The whole website: layout, styles and scripts in one file |
+| `worker/chat-worker.js` | The Worker that sends chat messages to the AI |
+| `preview.jpg`, `screenshots/` | Images for this README |
+| `CHANGELOG.md` | A list of changes by version |
+| `LICENSE` | The MIT license for the code |
+| `SECURITY.md` | How to report a security problem |
+| `.github/workflows/` | Automated checks: the site build and the CodeQL security scan |
+| `.github/dependabot.yml` | Weekly updates for the tools the build uses |
 
 </div>
 
@@ -142,7 +128,7 @@ Then visit http://localhost:8000.
 
 <div align="center">
 
-Pushes to `main` are published through GitHub Pages. The Jekyll workflow runs on every push and pull request to `main`.
+Every push to `main` is published to GitHub Pages automatically.
 
 </div>
 
@@ -150,6 +136,6 @@ Pushes to `main` are published through GitHub Pages. The Jekyll workflow runs on
 
 <div align="center">
 
-This project is licensed under the MIT License; see [LICENSE](LICENSE). The restaurant's name, menu, recipes, photos, and branding belong to Golden Wok and are not covered by this license.
+The code is available under the MIT License. See [LICENSE](LICENSE) for details. The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and are not covered by this license.
 
 </div>
