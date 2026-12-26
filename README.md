@@ -28,7 +28,7 @@
 ![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
 ![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="preview.jpg" alt="Golden Wok website preview" width="720"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/preview.jpg" alt="Golden Wok website preview" width="720"></a>
 
 </div>
 
@@ -52,7 +52,7 @@
 
 | 🖥️ Desktop | 📱 Mobile |
 |:---:|:---:|
-| <img src="preview.jpg" alt="Desktop view" width="480"> | <img src="screenshots/mobile.jpg" alt="Mobile view" width="220"> |
+| <img src="images/preview.jpg" alt="Desktop view" width="480"> | <img src="images/mobile.jpg" alt="Mobile view" width="220"> |
 
 </div>
 
@@ -159,10 +159,10 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 | 🎨 `css/site.css` | The styles shared by all pages |
 | ⚙️ `js/site.js` | The menu, language, cart, hours, checkout and chat scripts shared by all pages |
 | 🤖 `worker/chat-worker.js` | The Worker that sends chat messages to the AI |
-| 🖼️ `preview.jpg`, `screenshots/` | Images for this README |
-| 🗒️ `CHANGELOG.md` | A list of changes by version |
+| 🖼️ `images/` | Screenshots and preview images for this README |
+| 🗒️ `docs/CHANGELOG.md` | A list of changes by version |
 | 📜 `LICENSE` | The license terms for the code |
-| 🛡️ `SECURITY.md` | How to report a security problem |
+| 🛡️ `docs/SECURITY.md` | How to report a security problem |
 | 🔄 `.github/workflows/` | Automated checks: the site build and the CodeQL security scan |
 | 🤝 `.github/dependabot.yml` | Weekly updates for the tools the build uses |
 
