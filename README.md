@@ -1,5 +1,9 @@
 # Golden Wok Website
 
+**Live site:** https://achillesthe300.github.io/Golden-Wok-Website/
+
+![Golden Wok website preview](preview.jpg)
+
 Website for Golden Wok, a Chinese restaurant at 3101 Richmond Road, Suite 302, Lexington, KY 40509.
 
 - Phone: (859) 266-0538
