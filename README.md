@@ -753,7 +753,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#menu" data-i18n="nav_menu">Menu</a>
       <a href="#visit" data-i18n="nav_hours">Hours &amp; Location</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="#visit" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
@@ -761,7 +761,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
       <button type="button" data-lang="es">ES</button>
     </div>
     <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
-    <a class="btn" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="order_online">Order Online</a>
+    <a class="btn" href="#menu" data-i18n="order_online">Order Online</a>
   </div>
 </header>
 
@@ -777,7 +777,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   <h1>Golden Wok</h1>
   <p data-i18n="hero_sub">Traditional Chinese cooking, handcrafted to order in our open kitchen. Szechuan, Hunan, Mandarin and New York style.</p>
   <div class="actions">
-    <a class="btn" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="hero_order">Order Pickup or Delivery</a>
+    <a class="btn" href="#menu" data-i18n="hero_order">Order Pickup or Delivery</a>
     <a class="btn ghost" href="#menu" data-i18n="hero_menu">View Menu</a>
   </div>
 </div>
@@ -947,7 +947,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
         <p data-i18n="rev_card2_p">Read reviews and browse photos from our diners on Yelp.</p>
         <span class="go" data-i18n="rev_go">Read more →</span>
       </a>
-      <a class="rev-card" href="#contact">
+      <a class="rev-card" href="#visit">
         <div class="glyph seal">言</div>
         <h3 data-i18n="rev_card3_t">Tell us directly</h3>
         <p data-i18n="rev_card3_p">Have feedback or an idea? Call us at (859) 266-0538 and we will listen.</p>
@@ -982,18 +982,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="con_eyebrow">Get In Touch</div>
-    <h2 class="section-title" data-i18n="con_title">Ready to order?</h2>
-    <p class="lead" data-i18n="con_p">Order online for pickup or delivery, or call us directly and we'll take care of you.</p>
-    <p>
-      <a class="btn" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
-      &nbsp;
-      <a class="btn ghost" href="tel:+18592660538" data-i18n="con_call">Call (859) 266-0538</a>
-    </p>
-  </div>
-</section>
 
 
 </main>
@@ -1883,6 +1871,22 @@ applyLang();
     a.addEventListener('click', orderNow);
   });
 })();
+</script>
+<script>
+// Order Online buttons never leave the page: capture-phase handler runs before any other click handling.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="goldenwoklexington.com/menu"]');
+  if (!a) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (typeof CART !== 'undefined' && CART.length && typeof openModal === 'function') {
+    openModal('checkout-modal');
+    if (typeof updateCheckoutTotals === 'function') updateCheckoutTotals();
+  } else {
+    var m = document.getElementById('menu');
+    if (m) m.scrollIntoView({ behavior: 'smooth' });
+  }
+}, true);
 </script>
 </body>
 </html>
