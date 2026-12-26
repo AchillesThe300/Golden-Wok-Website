@@ -36,40 +36,49 @@
 
 | | |
 |:---:|:---:|
-| **Address** | 3101 Richmond Road, Suite 302, Lexington, KY 40509 |
-| **Phone** | (859) 266-0538 |
-| **Cuisines** | Szechuan, Hunan, Mandarin and New York style |
-| **Languages** | English, 中文, Español and Français |
+| 📍 **Address** | 3101 Richmond Road, Suite 302, Lexington, KY 40509 |
+| 📞 **Phone** | (859) 266-0538 |
+| 🥢 **Cuisines** | Szechuan, Hunan, Mandarin and New York style |
+| 🌏 **Languages** | English, 中文, Español and Français |
 
 </div>
 
-<h2 align="center">Screenshots</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">📸 &nbsp; Screenshots &nbsp; 📸</h2>
 
 <div align="center">
 
-| Desktop | Mobile |
+| 🖥️ Desktop | 📱 Mobile |
 |:---:|:---:|
 | <img src="preview.jpg" alt="Desktop view" width="480"> | <img src="screenshots/mobile.jpg" alt="Mobile view" width="220"> |
 
 </div>
 
-<h2 align="center">What the site includes</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">🏮 &nbsp; What the Site Includes &nbsp; 🏮</h2>
 
 <div align="center">
 
-- Five pages: Home, About, Menu, Visit and Order, with Continue buttons between them
-- Live open or closed status, based on Eastern Time
-- A menu with category tabs and an add-to-cart button
-- Checkout for pickup or delivery, with a tip option
-- Hours, location and directions
-- A map, a photo gallery and answers to common questions
-- Links to reviews on Google and Yelp
-- An AI chat assistant for questions about hours, the menu and ordering
-- A Lunar New Year countdown and a fortune cookie
+- 📄 Five pages: Home, About, Menu, Visit and Order, with Continue buttons between them
+- 🕒 Live open or closed status, based on Eastern Time
+- 🥡 A menu with category tabs and an add-to-cart button
+- 🛒 Checkout for pickup or delivery, with a tip option
+- 📍 Hours, location and directions
+- 🗺️ A map, a photo gallery and answers to common questions
+- ⭐ Links to reviews on Google and Yelp
+- 💬 An AI chat assistant for questions about hours, the menu and ordering
+- 🎉 A Lunar New Year countdown and a fortune cookie
 
 </div>
 
-<h2 align="center">How ordering works</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">🥡 &nbsp; How Ordering Works &nbsp; 🥡</h2>
 
 <div align="center">
 
@@ -77,7 +86,10 @@ Checkout builds the order summary from what the customer chose. The customer can
 
 </div>
 
-<h2 align="center">Quick start</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">🚀 &nbsp; Quick Start &nbsp; 🚀</h2>
 
 <div align="center">
 
@@ -91,11 +103,14 @@ Then open http://localhost:8000 in your browser.
 
 </div>
 
-<h2 align="center">Making changes</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">🛠️ &nbsp; Making Changes &nbsp; 🛠️</h2>
 
 <div align="center">
 
-| To change | Edit this |
+| ✏️ To change | 📄 Edit this |
 |---|---|
 | Menu items and prices | The `MENU` object in `js/site.js` |
 | Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
@@ -106,7 +121,10 @@ Then open http://localhost:8000 in your browser.
 
 </div>
 
-<h2 align="center">Setting up the chat assistant</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">💬 &nbsp; Setting Up the Chat Assistant &nbsp; 💬</h2>
 
 <div align="center">
 
@@ -115,7 +133,7 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 1. Create a Worker in the Cloudflare dashboard and paste in `worker/chat-worker.js`, or deploy it with Wrangler.
 2. Add these settings under the Worker's Variables and Secrets:
 
-| Name | Required | What it does |
+| 🔑 Name | ✅ Required | 📋 What it does |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Yes (keep it secret) | Your API key for the AI model |
 | `ALLOWED_ORIGIN` | No | The only website allowed to use the Worker, such as `https://achillesthe300.github.io`. If you leave it out, any website can use it. |
@@ -127,11 +145,14 @@ Never put API keys in the repository.
 
 </div>
 
-<h2 align="center">Project files</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">📁 &nbsp; Project Files &nbsp; 📁</h2>
 
 <div align="center">
 
-| File or folder | What it is |
+| 📂 File or folder | 📝 What it is |
 |---|---|
 | `index.html`, `about.html`, `menu.html`, `visit.html`, `order.html` | The five pages of the website |
 | `css/site.css` | The styles shared by all pages |
@@ -146,7 +167,10 @@ Never put API keys in the repository.
 
 </div>
 
-<h2 align="center">Deployment</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">🌐 &nbsp; Deployment &nbsp; 🌐</h2>
 
 <div align="center">
 
@@ -154,7 +178,10 @@ Every push to `main` is published to GitHub Pages automatically.
 
 </div>
 
-<h2 align="center">License</h2>
+
+<div align="center">✦ ✦ ✦</div>
+
+<h2 align="center">📜 &nbsp; License &nbsp; 📜</h2>
 
 <div align="center">
 
