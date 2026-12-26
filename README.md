@@ -6,7 +6,7 @@ The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kent
 
 [![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
 ![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
-![License: MIT](https://img.shields.io/badge/license-MIT-e6b325)
+![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-b3171c)
 
 **[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** · [View the source code](https://github.com/AchillesThe300/Golden-Wok-Website)
 
@@ -117,7 +117,7 @@ Never put API keys in the repository.
 | `worker/chat-worker.js` | The Worker that sends chat messages to the AI |
 | `preview.jpg`, `screenshots/` | Images for this README |
 | `CHANGELOG.md` | A list of changes by version |
-| `LICENSE` | The MIT license for the code |
+| `LICENSE` | The license terms for the code |
 | `SECURITY.md` | How to report a security problem |
 | `.github/workflows/` | Automated checks: the site build and the CodeQL security scan |
 | `.github/dependabot.yml` | Weekly updates for the tools the build uses |
@@ -136,6 +136,6 @@ Every push to `main` is published to GitHub Pages automatically.
 
 <div align="center">
 
-The code is available under the MIT License. See [LICENSE](LICENSE) for details. The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and are not covered by this license.
+All rights reserved. The code is public so people can view it, but copying, modifying or commercial use needs written permission. See [LICENSE](LICENSE) for details. The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and may not be used without permission.
 
 </div>
