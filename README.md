@@ -1016,7 +1016,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   header.site .btn { padding: 10px 18px; white-space: nowrap; }
   @media (max-width: 1100px) { header.site nav { display: none; } }
   @media (max-width: 640px) { header.site .wrap { flex-wrap: wrap; } header.site nav { display: flex; } }
-  @media (min-width: 1101px) { header.site .wrap { flex-wrap: nowrap !important; max-width: 1400px; } header.site .btn { flex-shrink: 0; } }
+  @media (min-width: 1101px) { header.site .wrap { flex-wrap: nowrap !important; max-width: 1400px; justify-content: center; gap: 26px; } header.site .btn { flex-shrink: 0; } }
 /* ===== Consistent layout across phone, tablet, laptop and TV ===== */
   html, body { overflow-x: hidden; max-width: 100%; }
   .hero h1 { font-size: clamp(3.2rem, 9vw, 7.4rem); }
