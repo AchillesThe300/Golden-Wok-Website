@@ -131,7 +131,7 @@ python3 -m http.server 8000
 
 The chat assistant runs on a Cloudflare Worker, which keeps the API key off the website. To set it up:
 
-1️⃣ Create a Worker in the Cloudflare dashboard and paste in `worker/chat-worker.js`, or deploy it with Wrangler.
+1️⃣ Create a Worker in the Cloudflare dashboard and paste in `backend/chat-worker.js`, or deploy it with Wrangler.
 2️⃣ Add these settings under the Worker's Variables and Secrets:
 
 | 🔑 Name | ✅ Required | 📋 What it does |
@@ -158,7 +158,7 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 | 🏠 `index.html`, `about.html`, `menu.html`, `visit.html`, `order.html` | The five pages of the website |
 | 🎨 `css/site.css` | The styles shared by all pages |
 | ⚙️ `js/site.js` | The menu, language, cart, hours, checkout and chat scripts shared by all pages |
-| 🤖 `worker/chat-worker.js` | The Worker that sends chat messages to the AI |
+| 🤖 `backend/chat-worker.js` | The Worker that sends chat messages to the AI |
 | 🖼️ `images/` | Screenshots and preview images for this README |
 | 🗒️ `docs/CHANGELOG.md` | A list of changes by version |
 | 📜 `LICENSE` | The license terms for the code |

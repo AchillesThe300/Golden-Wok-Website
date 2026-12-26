@@ -1064,7 +1064,7 @@ document.addEventListener('click', function (e) {
   });
 })();
 (function () {
-  // Set this to your Cloudflare Worker URL after deploying (see worker/chat-worker.js).
+  // Set this to your Cloudflare Worker URL after deploying (see backend/chat-worker.js).
   var ENDPOINT = 'https://golden-wok-chat.david-juni-works.workers.dev/chat';
   var fab = document.getElementById('chat-fab');
   var panel = document.getElementById('chat-panel');
