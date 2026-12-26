@@ -804,6 +804,134 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   header.site .wrap { justify-content: center; }
   .lang { order: 5; }
 }
+/* ===== Hero polish: cleaner spacing, countdown card ===== */
+  .hero { padding: 90px 20px 100px; }
+  .hero .lantern.l3 { display: none; }
+  .hero .lantern { opacity: .75; }
+  .hero h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); }
+  .hero p { font-size: 1.2rem; max-width: 600px; }
+  .hero .actions .btn { min-width: 220px; }
+  .hero .lny-wrap {
+    margin: 46px auto 0 !important; max-width: 780px; padding: 28px 34px; gap: 40px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(249,222,122,.45); border-radius: 24px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 22px 46px rgba(0,0,0,.28);
+  }
+  .hero .lny-cn { font-size: 1.5rem; letter-spacing: 8px; }
+  .hero .lny-text { font-size: 1.4rem; font-weight: 700; }
+  .hero #lny-days { font-size: 4.2rem; }
+  .hero .lny-sub { opacity: .8; font-size: .9rem; }
+  .hero .cookie-btn svg { width: 160px; height: auto; }
+  .hero .cookie-label { font-size: .75rem; }
+  .hero .paper { max-width: 360px; }
+  @media (max-width: 640px) { .hero .lny-wrap { padding: 22px 18px; } }
+/* ===== Hero background action: drifting sparkles and moving light ===== */
+  .hero .spark {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle, #fff3c4 0%, #e6b325 55%, transparent 72%);
+    box-shadow: 0 0 12px rgba(249,222,122,.9);
+    opacity: 0; animation: twinkle 4s ease-in-out infinite, drift 14s ease-in-out infinite;
+  }
+  .hero .spark.s1 { left: 12%; top: 30%; animation-delay: 0s, -3s; }
+  .hero .spark.s2 { left: 86%; top: 22%; width: 6px; height: 6px; animation-delay: -1s, -6s; }
+  .hero .spark.s3 { left: 24%; top: 74%; width: 6px; height: 6px; animation-delay: -2s, -9s; }
+  .hero .spark.s4 { left: 72%; top: 80%; animation-delay: -3s, -2s; }
+  .hero .spark.s5 { left: 50%; top: 14%; width: 5px; height: 5px; animation-delay: -1.5s, -5s; }
+  .hero .spark.s6 { left: 94%; top: 62%; width: 7px; height: 7px; animation-delay: -2.5s, -8s; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: .95; } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -28px); } }
+  .hero::before { animation: float 12s ease-in-out infinite, glowMove 9s ease-in-out infinite alternate; }
+  @keyframes glowMove { from { left: -120px; } to { left: 60px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .spark { animation: none; opacity: .5; }
+    .hero::before { animation: none; }
+  }
+/* ===== 3D: rotating gold coin ring behind the hero ===== */
+  .hero { perspective: 1200px; }
+  .hero .kicker, .hero h1, .hero p, .hero .actions, .hero .open-pill, .hero .seal, .hero .lny-wrap { position: relative; z-index: 1; }
+  .orbit3d {
+    position: absolute; left: 50%; top: 42%; width: 0; height: 0; z-index: 0; pointer-events: none;
+    transform-style: preserve-3d; animation: spin3d 22s linear infinite;
+  }
+  .coin {
+    position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Noto Sans SC", "PingFang SC", serif; font-size: 1.6rem; font-weight: 700; color: #7d0f13;
+    background: radial-gradient(circle at 30% 30%, #fff3c4, #e6b325 55%, #b8860b);
+    box-shadow: inset 0 0 0 3px rgba(125,15,19,.35), 0 0 22px rgba(249,222,122,.6);
+    transform: rotateY(var(--a)) translateZ(260px); opacity: .6;
+  }
+  @keyframes spin3d { from { transform: rotateX(-12deg) rotateY(0deg); } to { transform: rotateX(-12deg) rotateY(360deg); } }
+  @media (max-width: 640px) { .coin { transform: rotateY(var(--a)) translateZ(150px); width: 52px; height: 52px; left: -26px; top: -26px; font-size: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { .orbit3d { animation: none; } }
+/* ===== Hero title: gold accent on Wok ===== */
+  .hero h1 .wok {
+    color: #f9de7a !important; -webkit-text-fill-color: #f9de7a !important;
+    background: none !important; -webkit-background-clip: border-box; background-clip: border-box;
+    text-shadow: 0 6px 30px rgba(249,222,122,.45), 0 0 2px rgba(125,15,19,.4);
+  }
+/* ===== Hero: more lanterns, richer 3D coins ===== */
+  .lantern.l4 { left: 30%; top: 8%; width: 38px; height: 50px; animation-delay: -1s; opacity: .85; }
+  .lantern.l5 { right: 30%; bottom: 9%; width: 30px; height: 42px; animation-delay: -3.5s; opacity: .8; }
+  .coin {
+    width: 76px; height: 76px; left: -38px; top: -38px; font-size: 1.8rem; opacity: .75;
+    box-shadow: inset 0 0 0 3px rgba(125,15,19,.35), inset -6px -8px 14px rgba(120,60,0,.35), 0 0 28px rgba(249,222,122,.7);
+  }
+  .orbit3d { animation-duration: 26s; }
+  @media (max-width: 640px) { .lantern.l4, .lantern.l5 { display: none; } .coin { width: 56px; height: 56px; left: -28px; top: -28px; } }
+/* ===== Hero: cursor interaction ===== */
+  .hero .lantern, .hero .spark, .orbit3d { transition: translate .35s ease-out; }
+  .hero:hover .orbit3d { animation-duration: 12s; }
+/* ===== Hero coins: constant bobbing and spinning ===== */
+  .coin { animation: coinBob 3.2s ease-in-out infinite, coinSpin 7s linear infinite; }
+  .coin:nth-child(2n) { animation-duration: 4.1s, 9s; animation-delay: -1s, -2s; }
+  .coin:nth-child(3n) { animation-duration: 2.6s, 6s; animation-delay: -0.5s, -3s; }
+  @keyframes coinBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+  @keyframes coinSpin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
+/* ===== Fortune cookie: glow, wobble, nicer fortune card ===== */
+  .hero .cookie-btn { position: relative; isolation: isolate; }
+  .hero .cookie-btn::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px;
+    border-radius: 50%; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, rgba(249,222,122,.5), transparent 65%);
+    animation: cookieGlow 2.8s ease-in-out infinite;
+  }
+  .hero .lny-cookie { perspective: 900px; }
+  .hero .cookie-btn svg { animation: cookieWobble 3.5s ease-in-out infinite, cookie3d 7s ease-in-out infinite; transform-style: preserve-3d; }
+  @keyframes cookie3d {
+    0%, 100% { transform: perspective(700px) rotateX(16deg) rotateY(-22deg); }
+    50% { transform: perspective(700px) rotateX(-12deg) rotateY(22deg); }
+  }
+  @keyframes cookieGlow { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.1); } }
+  @keyframes cookieWobble { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+  .hero .cookie-label {
+    display: inline-block; margin-top: 10px; padding: 7px 16px; border-radius: 999px;
+    background: rgba(0,0,0,.28); border: 1px solid rgba(249,222,122,.5); color: #f9de7a;
+  }
+  .hero .paper {
+    border: 2px solid #e6b325; outline: 1px dashed rgba(230,179,37,.7); outline-offset: 5px; border-radius: 14px;
+    padding: 20px 26px; max-width: 380px;
+    box-shadow: 0 18px 36px rgba(0,0,0,.3), inset 0 0 0 4px rgba(255,241,207,.6);
+  }
+  .hero .fortune-text { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.22rem; line-height: 1.5; color: #7d0f13; }
+  @media (prefers-reduced-motion: reduce) { .hero .cookie-btn::before, .hero .cookie-btn svg { animation: none; } }
+/* ===== Hero: bolder ===== */
+  .hero {
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(255,205,90,.42), transparent 62%),
+      radial-gradient(700px 420px at 100% 110%, rgba(255,190,60,.3), transparent 60%),
+      linear-gradient(170deg, #e0242a 0%, #9a1216 52%, #3d0709 100%);
+  }
+  .hero .kicker { font-size: 1rem; letter-spacing: 6px; font-weight: 700; color: #ffe38a; }
+  .hero h1 { font-size: clamp(3.8rem, 10vw, 7.4rem); font-weight: 900; letter-spacing: -.02em; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  .hero p { font-size: 1.32rem; font-weight: 600; opacity: 1; }
+  .open-pill { padding: 10px 22px; font-size: 1rem; background: rgba(0,0,0,.28); border-color: rgba(249,222,122,.7); }
+  .hero .actions .btn { padding: 18px 42px; font-size: 1.15rem; font-weight: 800; }
+  .hero .actions .btn.ghost { border-width: 2px; }
+/* ===== Hours: centered single card ===== */
+  #visit .info-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+  #visit .card { text-align: center; }
+  #visit .card h3 { text-align: center; }
 </style>
 </head>
 <body>
@@ -834,10 +962,26 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   <span class="lantern l1" aria-hidden="true"></span>
   <span class="lantern l2" aria-hidden="true"></span>
   <span class="lantern l3" aria-hidden="true"></span>
+  <span class="lantern l4" aria-hidden="true"></span>
+  <span class="lantern l5" aria-hidden="true"></span>
+  <span class="spark s1" aria-hidden="true"></span>
+  <span class="spark s2" aria-hidden="true"></span>
+  <span class="spark s3" aria-hidden="true"></span>
+  <span class="spark s4" aria-hidden="true"></span>
+  <span class="spark s5" aria-hidden="true"></span>
+  <span class="spark s6" aria-hidden="true"></span>
+  <div class="orbit3d" aria-hidden="true">
+    <span class="coin" style="--a:0deg">金</span>
+    <span class="coin" style="--a:60deg">福</span>
+    <span class="coin" style="--a:120deg">寿</span>
+    <span class="coin" style="--a:180deg">嘉</span>
+    <span class="coin" style="--a:240deg">迎</span>
+    <span class="coin" style="--a:300deg">春</span>
+  </div>
   <div class="seal"><span>金</span></div>
   <div class="kicker" data-i18n="kicker">Lexington, Kentucky</div>
   <div class="open-pill" id="open-pill"><span class="dot"></span><span id="open-text"></span></div>
-  <h1>Golden Wok</h1>
+  <h1>Golden <span class="wok">Wok</span></h1>
   <p data-i18n="hero_sub">Traditional Chinese cooking, handcrafted to order in our open kitchen. Szechuan, Hunan, Mandarin and New York style.</p>
   <div class="actions">
     <a class="btn" href="#menu" data-i18n="hero_order">Order Pickup or Delivery</a>
@@ -876,7 +1020,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 <section id="about">
   <div class="wrap about-grid">
     <div>
-      <div class="eyebrow" data-i18n="about_eyebrow">Our Story</div>
       <h2 class="section-title" data-i18n="about_title">Fresh food, cooked to order</h2>
       <p data-i18n="about_p1">Welcome to Golden Wok, a traditional Chinese restaurant serving Lexington. Every dish is prepared to order in our immaculate, open kitchen, using only the finest and freshest ingredients.</p>
       <p data-i18n="about_p2">We preserve the best time-honored cooking traditions while offering a fresh, flavorful alternative for today's connoisseur. You'll always discover more than you expect.</p>
@@ -888,7 +1031,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section id="zodiac">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="zod_eyebrow">Chinese zodiac</div>
     <h2 class="section-title" data-i18n="zod_title">Year of the Horse</h2>
     <p class="lead" data-i18n="zod_p">2026 is the Year of the Horse. Lunar New Year 2027 begins the Year of the Goat.</p>
     <div class="zodiac-grid">
@@ -910,7 +1052,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="alt">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="cu_eyebrow">What We Serve</div>
     <h2 class="section-title" data-i18n="cu_title">Our cuisines</h2>
     <p class="lead" data-i18n="cu_lead">From bold, numbing Szechuan heat to the gentle, savory sauces of Mandarin cooking, there is something for every palate.</p>
     <div class="cuisines">
@@ -924,8 +1065,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="alt" id="favorites">
   <div class="wrap">
-    <div class="eyebrow">Customer favorites</div>
-    <h2 class="section-title">Start here</h2>
+        <h2 class="section-title">Start here</h2>
     <p class="lead">A few dishes guests come back for. Tap any card to see it on the menu.</p>
     <div class="fav-grid">
       <a class="fav-card" href="#menu"><span class="fav-badge">Popular</span><h3>Sweet &amp; Sour Chicken</h3><p>Crispy chicken in a bright, tangy sauce.</p><span class="fav-price">from $7.85</span></a>
@@ -938,8 +1078,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section id="menu">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="menu_eyebrow">Menu</div>
-    <h2 class="section-title" data-i18n="menu_title">Our menu</h2>
+    <h2 class="section-title" data-i18n="menu_title">Our Menu</h2>
     <p class="lead" data-i18n="menu_lead">Prices are as listed on our online menu. Items marked (+) are priced with rice. The restaurant confirms the final total.</p>
     <div class="menu-tabs" role="tablist">
       <button class="active" data-tab="all" data-i18n="tab_all">All</button>
@@ -956,7 +1095,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="how" id="how">
   <div class="wrap">
-    <div class="eyebrow">How it works</div>
     <h2 class="section-title">Order in three steps</h2>
     <div class="how-grid">
       <div><span class="num">1</span><h3>Pick your dishes</h3><p>Browse the menu and tap + to add each item to your order.</p></div>
@@ -968,32 +1106,22 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="alt" id="visit">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="visit_eyebrow">Visit Us</div>
-    <h2 class="section-title" data-i18n="visit_title">Hours &amp; location</h2>
+    <h2 class="section-title" data-i18n="visit_title">Hours</h2>
     <div class="info-grid">
       <div class="card">
         <h3 data-i18n="hours_title">Hours</h3>
         <table class="hours" id="hours"></table>
         <p class="fine" data-i18n="hours_fine">Pickup and delivery hours are the same. Hours may change on holidays.</p>
       </div>
-      <div class="card">
-        <h3 data-i18n="loc_title">Find us</h3>
-        <div class="contact-line"><span class="ico">@</span><span>3101 Richmond Road, Suite 302<br>Lexington, KY 40509</span></div>
-        <div class="contact-line"><span class="ico">&#9742;</span><span><a href="tel:+18592660538">(859) 266-0538</a></span></div>
-        <p style="margin-top:18px;">
-          <span class="svc" data-i18n="svc_dine">Dine-in</span><span class="svc" data-i18n="svc_pickup">Pickup</span><span class="svc" data-i18n="svc_delivery">Delivery (within 4 miles)</span>
-        </p>
-        <p style="margin-top:18px;">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
-        </p>
-      </div>
     </div>
   </div>
 </section>
 
+
+
+
 <section id="find">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="find_eyebrow">Find us</div>
     <h2 class="section-title" data-i18n="find_title">Our location</h2>
     <p class="lead">3101 Richmond Road, Suite 302, Lexington, KY 40509</p>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener">
@@ -1003,18 +1131,8 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
-
-<section id="catering">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="cat_eyebrow">Groups &amp; events</div>
-    <h2 class="section-title" data-i18n="cat_title">Feeding a crowd?</h2>
-    <p class="lead" data-i18n="cat_p">Planning a family dinner, office lunch or party? Call us at (859) 266-0538 to talk through large orders before you come in.</p>
-  </div>
-</section>
-
 <section class="alt" id="gallery">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="gal_eyebrow">Gallery</div>
     <h2 class="section-title" data-i18n="gal_title">A look inside</h2>
     <div class="gallery">
       <div class="tile" data-i18n="tile1">Dish photo</div>
@@ -1028,7 +1146,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section id="faq">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="faq_eyebrow">Questions</div>
     <h2 class="section-title" data-i18n="faq_title">Frequently asked</h2>
     <div class="faq">
       <details open><summary data-i18n="q1">Do you deliver?</summary><p data-i18n="a1">Yes. Delivery is available within 4 miles for a $3 fee, with a $15 minimum order. Pickup is also available.</p></details>
@@ -1042,7 +1159,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="rev-cn" id="reviews">
   <div class="wrap">
-    <div class="eyebrow"><span data-i18n="rev_eyebrow">Reviews</span><span class="cn-mark">口碑</span></div>
     <h2 class="section-title" data-i18n="rev_title">Tell us how we did</h2>
     <p class="lead" data-i18n="rev_p">Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.</p>
     <p class="cn-line" aria-hidden="true">好评如潮 · 口口相传</p>
@@ -1071,7 +1187,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 
 <section class="alt" id="account">
   <div class="wrap">
-    <div class="eyebrow" data-i18n="acc_eyebrow">Your account</div>
     <h2 class="section-title" data-i18n="acc_title">Log in or create an account</h2>
     <p class="lead" data-i18n="acc_p">Save your details for faster ordering.</p>
     <div class="acc-grid">
@@ -1213,7 +1328,7 @@ const I18N = {
     cu2_t: "Hunan", cu2_p: "Fiery, savory dishes with a smoky edge.",
     cu3_t: "Mandarin", cu3_p: "Delicate sauces and balanced, classic cooking.",
     cu4_t: "New York Style", cu4_p: "Crowd favorites: egg rolls, lo mein and sweet and sour.",
-    menu_eyebrow: "Menu", menu_title: "Our menu",
+    menu_title: "Our Menu",
     menu_lead: "Prices are as listed on our online menu. Items marked (+) are priced with rice. The restaurant confirms the final total.",
     tab_all: "All", tab_starters: "Appetizers & Soups", tab_rice: "Rice & Noodles", tab_entrees: "Entrées", tab_specialties: "Chef's Specialties", tab_combos: "Combinations",
     menu_foot: "Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.",
@@ -1221,7 +1336,7 @@ const I18N = {
     sec_chicken: "Chicken", sec_pork: "Pork", sec_beef: "Beef", sec_seafood: "Seafood", sec_chef: "Chef's Specialties", sec_combo: "Combination Platters",
     note_soups: "Soups with noodles are available.", note_chow: "Served with dry noodles and white rice.", note_lo: "Soft noodles.",
     note_rice: "Served with white rice.", note_combo: "Served with egg roll and fried rice.",
-    visit_eyebrow: "Visit Us", visit_title: "Hours & location", hours_title: "Hours",
+    visit_eyebrow: "Visit Us", visit_title: "Hours", hours_title: "Hours",
     hours_fine: "Pickup and delivery hours are the same. Hours may change on holidays.",
     loc_title: "Find us", svc_dine: "Dine-in", svc_pickup: "Pickup", svc_delivery: "Delivery (within 4 miles)", directions: "Get Directions",
     closed: "Closed", day_mon: "Monday", day_tue: "Tuesday", day_wed: "Wednesday", day_thu: "Thursday", day_fri: "Friday", day_sat: "Saturday", day_sun: "Sunday",
@@ -2360,6 +2475,32 @@ document.addEventListener('click', function (e) {
     out.style.animation = 'none';
     void out.offsetWidth;
     out.style.animation = '';
+  });
+})();
+</script>
+<script>
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero || !window.matchMedia('(hover: hover)').matches) return;
+  var orbit = hero.querySelector('.orbit3d');
+  var items = hero.querySelectorAll('.lantern, .spark');
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    if (orbit) orbit.style.translate = (x * 60) + 'px ' + (y * 40) + 'px';
+    items.forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      var dx = (b.left + b.width / 2) - e.clientX;
+      var dy = (b.top + b.height / 2) - e.clientY;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var push = Math.max(0, 160 - d) * 0.45;
+      el.style.translate = (dx / d * push) + 'px ' + (dy / d * push) + 'px';
+    });
+  });
+  hero.addEventListener('pointerleave', function () {
+    if (orbit) orbit.style.translate = '0px 0px';
+    items.forEach(function (el) { el.style.translate = '0px 0px'; });
   });
 })();
 </script>
