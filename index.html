@@ -595,6 +595,62 @@
   .chat-form input:focus { outline: none; border-color: #e6b325; box-shadow: 0 0 0 3px rgba(230,179,37,.25); }
   .chat-form button { border: 0; border-radius: 999px; padding: 10px 18px; background: linear-gradient(135deg, #f9de7a, #e6b325); color: #2a1b12; font-weight: 800; cursor: pointer; font-family: "Trebuchet MS", Arial, sans-serif; }
 
+/* ===== Lunar New Year countdown + fortune cookie ===== */
+  .lny { background: radial-gradient(700px 300px at 20% 0%, rgba(249,222,122,.25), transparent 60%), linear-gradient(135deg, #b3171c, #5e0c10); color: #fff7e6; padding: 44px 0; text-align: center; border-top: 1px solid rgba(230,179,37,.5); border-bottom: 1px solid rgba(230,179,37,.5); }
+  .lny-wrap { display: flex; gap: 36px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .lny-cn { font-family: "Noto Sans SC", "PingFang SC", sans-serif; font-size: 1.8rem; color: #f9de7a; letter-spacing: 8px; }
+  .lny-text { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: 800; margin-top: 6px; }
+  #lny-days { color: #f9de7a; font-size: 2.8rem; font-weight: 900; margin-right: 4px; }
+  .lny-sub { opacity: .85; font-family: "Trebuchet MS", Arial, sans-serif; letter-spacing: 1px; font-size: .95rem; margin-top: 4px; }
+  .cookie { background: linear-gradient(135deg, #f9de7a, #e6b325); color: #2a1b12; border: 0; border-radius: 999px; padding: 14px 26px; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.25); transition: transform .25s ease; }
+  .cookie:hover { transform: translateY(-2px) scale(1.05) rotate(-2deg); }
+  .fortune-text { margin: 14px auto 0; max-width: 380px; min-height: 1.6em; font-style: italic; font-size: 1.1rem; color: #f9de7a; animation: rise .6s ease both; }
+  @media (max-width: 640px) { .lny-wrap { flex-direction: column; gap: 22px; } #lny-days { font-size: 2.2rem; } }
+
+/* ===== Trust row, favorites, how-to-order, readability ===== */
+  .lead, .fine, .menu-foot, .about-grid p { color: #4d3a2e; }
+  .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1000px; margin: -28px auto 0; position: relative; z-index: 2; padding: 0 20px; }
+  .trust-row > div { background: #fff; border: 1px solid rgba(230,179,37,.4); border-radius: 14px; padding: 16px 18px; text-align: center; box-shadow: 0 10px 26px rgba(60,10,10,.12); }
+  .trust-row strong { display: block; font-family: "Trebuchet MS", Arial, sans-serif; color: #b3171c; font-size: 1rem; }
+  .trust-row span { font-size: .9rem; color: #4d3a2e; }
+  .fav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .fav-card { display: block; background: #fff; border: 1px solid rgba(230,179,37,.35); border-radius: 16px; padding: 26px 20px; text-decoration: none; color: #2a1b12; text-align: center; box-shadow: 0 12px 30px rgba(125,15,19,.08); transition: transform .3s ease, box-shadow .3s ease; }
+  .fav-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(125,15,19,.16); }
+  .fav-card h3 { font-size: 1.1rem; color: #7d0f13; margin: 12px 0 6px; }
+  .fav-card p { margin: 0; color: #4d3a2e; font-size: .92rem; }
+  .fav-price { display: block; margin-top: 12px; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; color: #b3171c; }
+  .fav-badge { display: inline-block; background: #e6b325; color: #2a1b12; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .how { background: #fff7e6; text-align: center; }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+  .how-grid .num { display: inline-flex; width: 52px; height: 52px; border-radius: 50%; align-items: center; justify-content: center; background: linear-gradient(135deg, #f9de7a, #e6b325); color: #7d0f13; font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.4rem; margin-bottom: 10px; }
+  .how-grid h3 { font-size: 1.1rem; color: #7d0f13; margin-bottom: 6px; }
+  .how-grid p { margin: 0; color: #4d3a2e; }
+  @media (max-width: 900px) { .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .trust-row, .how-grid, .fav-grid { grid-template-columns: 1fr; } }
+
+/* ===== Countdown and fortune cookie, redesigned ===== */
+  .lny { box-shadow: inset 0 0 0 10px rgba(125,15,19,.35), inset 0 0 0 11px rgba(230,179,37,.45); }
+  .lny-cn { font-size: 2.2rem; letter-spacing: 10px; }
+  .lny-text { font-size: 1.9rem; }
+  #lny-days { font-size: 5rem; line-height: 1; background: linear-gradient(180deg, #fff3c4, #e6b325 70%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+  .lny-cookie { text-align: center; }
+  .cookie-btn { display: block; margin: 0 auto; background: none; border: 0; padding: 0; cursor: pointer; }
+  .cookie-btn svg { filter: drop-shadow(0 16px 24px rgba(0,0,0,.4)); transition: transform .35s ease; }
+  .cookie-btn:hover svg { transform: rotate(-4deg) scale(1.05); }
+  .cookie-label { display: block; margin-top: 8px; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #f9de7a; font-size: .8rem; }
+  .half { transform-box: fill-box; transform-origin: center; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .lny-cookie.cracked .half.l { transform: translate(-18px, -14px) rotate(-18deg); }
+  .lny-cookie.cracked .half.r { transform: translate(18px, -14px) rotate(18deg); }
+  .paper { display: none; margin: 14px auto 0; max-width: 340px; background: linear-gradient(#fffdf5, #fff1cf); border: 2px solid #e6b325; border-radius: 10px; padding: 16px 20px; box-shadow: 0 16px 30px rgba(0,0,0,.28); }
+  .lny-cookie.cracked .paper { display: block; animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .paper .fortune-text { color: #7d0f13; margin: 0; font-size: 1.1rem; animation: none; }
+
+/* ===== About: centered single column ===== */
+  .about-grid { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; text-align: center; }
+  .about-grid .eyebrow { justify-content: center; }
+  .about-grid .eyebrow::before { display: none; }
+  .about-grid .section-title::after { margin-left: auto; margin-right: auto; }
+
 /* ===== Centered layout + language switcher + Chinese font ===== */
 section .wrap { text-align: center; }
 section .section-title { margin-left: auto; margin-right: auto; }
@@ -765,6 +821,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="zh">中文</button>
       <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="fr">FR</button>
     </div>
     <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
     <a class="btn" href="#menu" data-i18n="order_online">Order Online</a>
@@ -786,6 +843,32 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     <a class="btn" href="#menu" data-i18n="hero_order">Order Pickup or Delivery</a>
     <a class="btn ghost" href="#menu" data-i18n="hero_menu">View Menu</a>
   </div>
+  <div class="lny-wrap" id="lny" aria-label="Lunar New Year" style="margin-top:48px">
+    <div>
+      <div class="lny-cn" aria-hidden="true">农历新年</div>
+      <div class="lny-text"><span id="lny-days">--</span>days until Lunar New Year 2027</div>
+      <div class="lny-sub">February 6, 2027 · Year of the Goat</div>
+    </div>
+    <div>
+      <div class="lny-cookie" id="lny-cookie">
+        <button class="cookie-btn" id="cookie" type="button" aria-label="Crack a fortune cookie">
+          <svg viewBox="0 0 200 120" width="190" height="114" aria-hidden="true">
+            <path class="half l" d="M100 14 C48 14 8 46 8 80 C8 102 42 110 100 110 Z" fill="#e6b325" stroke="#7d0f13" stroke-width="3"/>
+            <path class="half r" d="M100 14 C152 14 192 46 192 80 C192 102 158 110 100 110 Z" fill="#f9de7a" stroke="#7d0f13" stroke-width="3"/>
+            <path d="M52 64 Q100 42 148 64" fill="none" stroke="#b3171c" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/>
+          </svg>
+          <span class="cookie-label">Tap to crack</span>
+        </button>
+        <div class="paper"><p class="fortune-text" id="fortune-text" aria-live="polite"></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-row">
+  <div><strong>Cooked to order</strong><span>Made fresh when you order it</span></div>
+  <div><strong>Open kitchen</strong><span>Watch the wok from the counter</span></div>
+  <div><strong>Pickup ~20 min</strong><span>Delivery about 45 minutes</span></div>
 </div>
 
 <div class="cn-strip" aria-hidden="true"><span>金镬中餐</span><i>·</i><span>现点现做</span><i>·</i><span>四川</span><i>·</i><span>湖南</span><i>·</i><span>官府</span><i>·</i><span>纽约风味</span></div>
@@ -799,9 +882,6 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
       <p data-i18n="about_p2">We preserve the best time-honored cooking traditions while offering a fresh, flavorful alternative for today's connoisseur. You'll always discover more than you expect.</p>
     </div>
     <div class="pillars">
-      <div class="pillar tilt"><h3 data-i18n="p1_t">Cooked to order</h3><p data-i18n="p1_p">Nothing sits under a heat lamp. Each plate is made when you order it.</p></div>
-      <div class="pillar tilt"><h3 data-i18n="p2_t">Open kitchen</h3><p data-i18n="p2_p">Clean, immaculate and transparent, from the wok to your table.</p></div>
-      <div class="pillar tilt"><h3 data-i18n="p3_t">Four regional styles</h3><p data-i18n="p3_p">Szechuan, Hunan, Mandarin and New York style under one roof.</p></div>
     </div>
   </div>
 </section>
@@ -842,6 +922,20 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   </div>
 </section>
 
+<section class="alt" id="favorites">
+  <div class="wrap">
+    <div class="eyebrow">Customer favorites</div>
+    <h2 class="section-title">Start here</h2>
+    <p class="lead">A few dishes guests come back for. Tap any card to see it on the menu.</p>
+    <div class="fav-grid">
+      <a class="fav-card" href="#menu"><span class="fav-badge">Popular</span><h3>Sweet &amp; Sour Chicken</h3><p>Crispy chicken in a bright, tangy sauce.</p><span class="fav-price">from $7.85</span></a>
+      <a class="fav-card" href="#menu"><span class="fav-badge">Popular</span><h3>General Tso's Chicken</h3><p>Crispy chicken with a lightly sweet, spicy glaze.</p><span class="fav-price">$12.85</span></a>
+      <a class="fav-card" href="#menu"><span class="fav-badge">Popular</span><h3>Kung Po Chicken</h3><p>Peanuts, chili and a little heat, stir-fried.</p><span class="fav-price">$11.85</span></a>
+      <a class="fav-card" href="#menu"><span class="fav-badge">Popular</span><h3>House Special Fried Rice</h3><p>A satisfying favorite for the whole table.</p><span class="fav-price">from $7.65</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="menu">
   <div class="wrap">
     <div class="eyebrow" data-i18n="menu_eyebrow">Menu</div>
@@ -857,6 +951,18 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     </div>
     <div class="menu-grid" id="menu-grid"></div>
     <p class="menu-foot" data-i18n="menu_foot">Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="section-title">Order in three steps</h2>
+    <div class="how-grid">
+      <div><span class="num">1</span><h3>Pick your dishes</h3><p>Browse the menu and tap + to add each item to your order.</p></div>
+      <div><span class="num">2</span><h3>Choose pickup or delivery</h3><p>Pickup takes about 20 minutes. Delivery takes about 45 minutes.</p></div>
+      <div><span class="num">3</span><h3>Pay securely</h3><p>Finish on our secure online ordering page. Tax is added at payment.</p></div>
+    </div>
   </div>
 </section>
 
@@ -1288,7 +1394,222 @@ const I18N = {
     acc_eyebrow: "Su cuenta", acc_title: "Inicie sesión o cree una cuenta", acc_p: "Guarde sus datos para pedir más rápido.", acc_login_t: "¿Ya es cliente?", acc_login_p: "Inicie sesión para ver sus datos guardados.", acc_login_btn: "Iniciar sesión", acc_new_t: "¿Primera vez aquí?", acc_b1: "Guarde sus direcciones para pagar más rápido", acc_b2: "Vea sus pedidos anteriores", acc_b3: "Reciba ofertas y cupones exclusivos", acc_btn: "Crear cuenta",
     login_eyebrow: "Inicio de sesión", login_title: "Iniciar sesión", login_p: "Inicie sesión para guardar sus datos y ver pedidos anteriores.", login_note: "Iniciará sesión de forma segura en nuestra página de cuenta.", login_btn: "Iniciar sesión", login_forgot: "¿Olvidó su contraseña?",
     rights: "Todos los derechos reservados.", m_call: "Llamar al (859) 266-0538", m_order: "Pedir en línea",
+  },
+  fr: {
+    nav_about: "À propos", nav_menu: "Menu", nav_hours: "Horaires et adresse", nav_contact: "Contact", f_hours: "Horaires",
+    cart: "Panier", order_online: "Commander en ligne", kicker: "Lexington, Kentucky",
+    hero_sub: "Cuisine chinoise traditionnelle, préparée à la commande dans notre cuisine ouverte. Styles Szechuan, Hunan, Mandarin et new-yorkais.",
+    hero_order: "Commander à emporter ou en livraison", hero_menu: "Voir le menu",
+    open_now: "Ouvert maintenant · jusqu'à {t}", closed_today: "Fermé aujourd'hui · ouverture mardi à 11 h", closed_now: "Fermé maintenant · ouverture à 11 h",
+    t_930: "21 h 30", t_10: "22 h",
+    about_eyebrow: "Notre histoire", about_title: "Des plats frais, préparés à la commande",
+    about_p1: "Bienvenue chez Golden Wok, un restaurant chinois traditionnel à Lexington. Chaque plat est préparé à la commande dans notre cuisine ouverte et impeccable, avec des ingrédients des meilleures qualités et les plus frais.",
+    about_p2: "Nous perpétuons les meilleures traditions culinaires ancestrales et proposons une alternative fraîche et savoureuse pour les gourmets d'aujourd'hui. Vous découvrirez toujours plus que vous n'espériez.",
+    p1_t: "Préparé à la commande", p1_p: "Rien ne reste sous une lampe chauffante. Chaque assiette est préparée quand vous la commandez.",
+    p2_t: "Cuisine ouverte", p2_p: "Propre, impeccable et transparente, du wok à votre table.",
+    p3_t: "Quatre styles régionaux", p3_p: "Szechuan, Hunan, Mandarin et new-yorkais sous un même toit.",
+    cu_eyebrow: "Ce que nous servons", cu_title: "Nos cuisines",
+    cu_lead: "Du piquant audacieux du Szechuan aux sauces douces de la cuisine mandarine, il y en a pour tous les goûts.",
+    cu1_t: "Szechuan", cu1_p: "Épices audacieuses et saveurs relevées au piment.",
+    cu2_t: "Hunan", cu2_p: "Plats épicés et savoureux, avec une touche fumée.",
+    cu3_t: "Mandarin", cu3_p: "Sauces délicates et cuisine classique équilibrée.",
+    cu4_t: "Style new-yorkais", cu4_p: "Les favoris : rouleaux de printemps, lo mein et aigre-doux.",
+    menu_eyebrow: "Menu", menu_title: "Notre menu",
+    menu_lead: "Les prix sont ceux de notre menu en ligne. Les plats marqués (+) comprennent le riz à prix majoré. Le restaurant confirme le total final.",
+    tab_all: "Tout", tab_starters: "Entrées et soupes", tab_rice: "Riz et nouilles", tab_entrees: "Plats principaux", tab_specialties: "Spécialités du chef", tab_combos: "Combinaisons",
+    menu_foot: "À emporter : environ 20 minutes. Livraison : environ 45 minutes. Frais de livraison 3 $ dans un rayon de 4 milles, commande minimum 15 $.",
+    sec_appetizers: "Entrées", sec_soups: "Soupes", sec_fried: "Riz frit", sec_chow: "Chow mein", sec_lo: "Lo mein", sec_mei: "Mei fun sauté", sec_egg: "Omelette foo young",
+    sec_chicken: "Poulet", sec_pork: "Porc", sec_beef: "Bœuf", sec_seafood: "Fruits de mer", sec_chef: "Spécialités du chef", sec_combo: "Plats combinés",
+    note_soups: "Servies avec des nouilles sur demande.", note_chow: "Servi avec des nouilles sèches et du riz blanc.", note_lo: "Nouilles molles.",
+    note_rice: "Servi avec du riz blanc.", note_combo: "Servi avec un rouleau de printemps et du riz frit.",
+    visit_eyebrow: "Visitez-nous", visit_title: "Horaires et adresse", hours_title: "Horaires",
+    hours_fine: "Les horaires pour la commande à emporter et la livraison sont identiques. Ils peuvent changer les jours fériés.",
+    loc_title: "Nous trouver", svc_dine: "Sur place", svc_pickup: "À emporter", svc_delivery: "Livraison (dans un rayon de 4 milles)", directions: "Itinéraire",
+    closed: "Fermé", day_mon: "Lundi", day_tue: "Mardi", day_wed: "Mercredi", day_thu: "Jeudi", day_fri: "Vendredi", day_sat: "Samedi", day_sun: "Dimanche",
+    find_eyebrow: "Nous trouver", find_title: "Notre adresse",
+    deals_title: "Coupons et promotions", deals_p: "Consultez nos coupons en cours avant de commander et économisez sur votre prochaine commande.", deals_btn: "Voir les coupons",
+    cat_eyebrow: "Groupes et événements", cat_title: "Vous nourrissez une foule ?",
+    cat_p: "Dîner de famille, déjeuner de bureau ou fête ? Appelez-nous au (859) 266-0538 pour organiser les grosses commandes avant de venir.",
+    gal_eyebrow: "Galerie", gal_title: "Un aperçu de l'intérieur", tile1: "Photo de plat", tile2: "Cuisine ouverte", tile3: "Salle à manger", tile4: "Notre équipe",
+    gal_note: "Remplacez ces espaces réservés par de vraies photos de vos plats, de votre cuisine et de votre salle.",
+    faq_eyebrow: "Questions", faq_title: "Questions fréquentes",
+    q1: "Livrez-vous ?", a1: "Oui. La livraison est disponible dans un rayon de 4 milles, avec des frais de 3 $ et une commande minimum de 15 $. Le retrait à emporter est aussi possible.",
+    q2: "Combien de temps cela prend-il ?", a2: "Le retrait prend environ 20 minutes et la livraison environ 45 minutes. Les délais peuvent varier aux heures de pointe.",
+    q3: "Comment payer ?", a3: "Le paiement se fait sur notre page de commande en ligne sécurisée. Les taxes sont ajoutées au paiement.",
+    q4: "Puis-je demander un niveau d'épice ou signaler une allergie ?", a4: "Oui. Indiquez-le dans les instructions spéciales lors de la commande, ou appelez-nous. Signalez toute allergie avant de commander.",
+    q5: "Vos horaires changent-ils les jours fériés ?", a5: "Parfois. Consultez les horaires sur cette page ou appelez avant de venir.",
+    con_eyebrow: "Contactez-nous", con_title: "Prêt à commander ?", con_p: "Commandez en ligne pour emporter ou pour la livraison, ou appelez-nous directement.",
+    con_order: "Commander en ligne", con_call: "Appeler le (859) 266-0538",
+    band_title: "Vous avez faim ? Nous cuisinons frais.", band_p: "À emporter ou en livraison, directement du wok à votre porte.", band_btn: "Commencer ma commande",
+    cart_title: "Votre commande", cart_empty: "Votre panier est vide. Ajoutez des plats depuis le menu.",
+    cart_plus: "Les plats marqués (+) peuvent avoir un supplément pour le riz. Le restaurant confirme le total final.",
+    each: "{p} chacun", remove_one: "Retirer un", add_one: "Ajouter un", add_label: "Ajouter {n} à la commande",
+    checkout: "Paiement", subtotal: "Sous-total", delivery_fee: "Frais de livraison", est_total: "Total estimé (avant taxes)",
+    how: "Comment le souhaitez-vous ?", pickup_opt: "À emporter (environ 20 min)", delivery_opt: "Livraison (environ 45 min)",
+    f_name: "Nom", f_phone: "Téléphone", f_addr: "Adresse de livraison", f_when: "Quand", f_notes: "Instructions spéciales (facultatif)",
+    when_asap: "Dès que possible", when_30: "Dans 30 minutes", when_60: "Dans 1 heure",
+    pay_note: "Le paiement se fait sur la page de commande sécurisée du restaurant. Cette page ne recueille pas de données de carte. Les taxes sont ajoutées au paiement.",
+    continue_pay: "Continuer vers le paiement", summary_ready: "Résumé de la commande prêt", open_pay: "Ouvrir la page de commande pour payer",
+    copied: "Copié dans le presse-papiers. Ouvrez la page de commande, collez ou ressaisissez ces plats, puis payez là-bas.",
+    copy_manual: "Copiez le résumé ci-dessous, puis ouvrez la page de commande pour payer.",
+    err_name: "Veuillez saisir votre nom.", err_phone: "Veuillez saisir un numéro de téléphone valide.", err_addr: "Veuillez saisir une adresse de livraison.",
+    err_min: "Le minimum pour la livraison est {min}. Ajoutez {more} de plus, ou choisissez le retrait.",
+    f_hrs: "Mar–Jeu et Dim 11 h–21 h 30 · Ven–Sam 11 h–22 h · Fermé lun", rev_eyebrow: "Avis", rev_title: "Dites-nous comment nous avons fait", rev_p: "Vos commentaires nous aident à garder chaque plat à son meilleur. Lisez ce que disent les autres ou partagez votre expérience.", rev_google: "Lire ou écrire des avis sur Google", rev_yelp: "Donnez-nous un avis sur Yelp", rev_card1_t: "Avis Google", rev_card1_p: "Lisez ce que disent nos clients sur Google Maps et partagez votre expérience.", rev_card2_t: "Avis Yelp", rev_card2_p: "Lisez les avis et parcourez les photos de nos clients sur Yelp.", rev_card3_t: "Dites-le-nous directement", rev_card3_p: "Une remarque ou une idée ? Appelez-nous au (859) 266-0538, nous vous écoutons.", rev_go: "En savoir plus →", rev_go2: "Contactez-nous →",
+    zod_eyebrow: "Zodiaque chinois", zod_title: "Année du Cheval", zod_p: "2026 est l'Année du Cheval. Le Nouvel An lunaire 2027 ouvre l'Année de la Chèvre.",
+    tip_eyebrow: "Pourboire", tip_title: "Remerciez votre équipe", tip_p: "Choisissez un pourcentage et saisissez le sous-total pour voir le montant.", tip_bill: "Sous-total (avant taxes)", tip_rec: "Recommandé", tip_amount: "Pourboire", tip_total: "Total", tip_note: "Ajoutez votre pourboire sur notre page de commande sécurisée lors du paiement.",
+    tip_custom: "Autre",
+    acc_eyebrow: "Votre compte", acc_title: "Connectez-vous ou créez un compte", acc_p: "Enregistrez vos informations pour commander plus vite.", acc_login_t: "Déjà client ?", acc_login_p: "Connectez-vous pour voir vos informations enregistrées.", acc_login_btn: "Se connecter", acc_new_t: "Première visite ?", acc_b1: "Enregistrez vos adresses pour payer plus vite", acc_b2: "Consultez vos commandes passées", acc_b3: "Recevez des offres et coupons exclusifs", acc_btn: "Créer un compte",
+    login_eyebrow: "Connexion membre", login_title: "Connexion", login_p: "Connectez-vous pour enregistrer vos informations et voir vos commandes passées.", login_note: "Vous vous connecterez de façon sécurisée sur notre page de compte.", login_btn: "Se connecter", login_forgot: "Mot de passe oublié ?",
+    rights: "Tous droits réservés.", m_call: "Appeler le (859) 266-0538", m_order: "Commander en ligne",
   }
+};
+
+const NAME_FR = {
+  "Vegetable Egg Roll (each)": "Rouleau de printemps végétarien (l'unité)",
+  "Pork Egg Roll (each)": "Rouleau de printemps au porc (l'unité)",
+  "Crispy Spring Roll (2)": "Rouleau de printemps croustillant (2)",
+  "Barbecue Spare Ribs": "Travers de porc barbecue",
+  "Fried Wonton (10)": "Wontons frits (10)",
+  "Fried Dumplings (8)": "Raviolis frits (8)",
+  "Steamed Dumplings (8)": "Raviolis vapeur (8)",
+  "Sweet Donuts (10)": "Beignets sucrés (10)",
+  "Satay Beef (2)": "Brochettes de bœuf satay (2)",
+  "Shrimp Toast (4)": "Toast aux crevettes (4)",
+  "Boneless Spareribs": "Travers de porc désossés",
+  "Chicken Wings (8)": "Ailes de poulet (8)",
+  "PuPu Platter (for two)": "Plateau PuPu (pour deux)",
+  "Spring roll, spare ribs, chicken wing, sweet & sour shrimp, shrimp toast, beef teriyaki.": "Rouleau de printemps, travers de porc, aile de poulet, crevettes aigre-douces, toast aux crevettes, bœuf teriyaki.",
+  "Crab Rangoon (8)": "Rangoon au crabe (8)",
+  "Chicken on a Stick (3)": "Brochettes de poulet (3)",
+  "Wonton Soup": "Soupe wonton",
+  "Egg Drop Soup": "Soupe aux œufs",
+  "Wonton Egg Drop Soup": "Soupe wonton aux œufs",
+  "Chicken Noodle Soup": "Soupe de nouilles au poulet",
+  "Chicken Rice Soup": "Soupe de riz au poulet",
+  "Seafood Soup": "Soupe aux fruits de mer",
+  "Hot & Sour Soup": "Soupe piquante aigre",
+  "House Special Soup": "Soupe spéciale de la maison",
+  "Vegetable & Tofu Soup": "Soupe de légumes et tofu",
+  "Plain Fried Rice": "Riz frit nature",
+  "Vegetable Fried Rice": "Riz frit aux légumes",
+  "Chicken Fried Rice": "Riz frit au poulet",
+  "Roast Pork Fried Rice": "Riz frit au porc rôti",
+  "Beef Fried Rice": "Riz frit au bœuf",
+  "Fresh Shrimp Fried Rice": "Riz frit aux crevettes fraîches",
+  "House Special Fried Rice": "Riz frit spécial de la maison",
+  "Chicken Chow Mein": "Chow mein au poulet",
+  "Roast Pork Chow Mein": "Chow mein au porc rôti",
+  "Vegetable Chow Mein (no meat)": "Chow mein aux légumes (sans viande)",
+  "Shrimp Chow Mein": "Chow mein aux crevettes",
+  "Beef Chow Mein": "Chow mein au bœuf",
+  "House Chow Mein": "Chow mein spécial de la maison",
+  "Vegetable Lo Mein": "Lo mein aux légumes",
+  "Chicken Lo Mein": "Lo mein au poulet",
+  "Roast Pork Lo Mein": "Lo mein au porc rôti",
+  "Shrimp Lo Mein": "Lo mein aux crevettes",
+  "Beef Lo Mein": "Lo mein au bœuf",
+  "House Lo Mein": "Lo mein spécial de la maison",
+  "Chicken Mei Fun": "Mei fun au poulet",
+  "Pork Mei Fun": "Mei fun au porc",
+  "Shrimp Mei Fun": "Mei fun aux crevettes",
+  "Beef Mei Fun": "Mei fun au bœuf",
+  "Singapore Style Mei Fun": "Mei fun style Singapour",
+  "Vegetable Egg Foo Young": "Omelette foo young aux légumes",
+  "Chicken Egg Foo Young": "Omelette foo young au poulet",
+  "Roast Pork Egg Foo Young": "Omelette foo young au porc rôti",
+  "Shrimp Egg Foo Young": "Omelette foo young aux crevettes",
+  "Beef Egg Foo Young": "Omelette foo young au bœuf",
+  "House Egg Foo Young": "Omelette foo young spéciale",
+  "Curry Chicken": "Poulet au curry",
+  "Moo Goo Gai Pan": "Poulet aux champignons (moo goo gai pan)",
+  "Chicken with Broccoli": "Poulet au brocoli",
+  "Chicken with Snow Peas": "Poulet aux pois mange-tout",
+  "Chicken with Almonds": "Poulet aux amandes",
+  "Chicken with Cashew Nuts": "Poulet aux noix de cajou",
+  "Chicken with Mixed Vegetables": "Poulet aux légumes mélangés",
+  "Sweet & Sour Chicken": "Poulet aigre-doux",
+  "Moo Shu Chicken": "Poulet moo shu",
+  "Honey Chicken": "Poulet au miel",
+  "Roast Pork with Chinese Vegetables": "Porc rôti aux légumes chinois",
+  "Roast Pork with Mushrooms": "Porc rôti aux champignons",
+  "Roast Pork with Snow Peas": "Porc rôti aux pois mange-tout",
+  "Roast Pork with Broccoli": "Porc rôti au brocoli",
+  "Roast Pork with Mixed Vegetables": "Porc rôti aux légumes mélangés",
+  "Sweet & Sour Pork": "Porc aigre-doux",
+  "Moo Shu Pork": "Porc moo shu",
+  "Pepper Steak with Onion": "Steak au poivre et oignon",
+  "Beef with Chinese Vegetables": "Bœuf aux légumes chinois",
+  "Beef with Oyster Sauce": "Bœuf à la sauce d'huître",
+  "Beef with Mushrooms": "Bœuf aux champignons",
+  "Beef with Curry Sauce": "Bœuf au curry",
+  "Beef with Broccoli": "Bœuf au brocoli",
+  "Beef with Snow Peas": "Bœuf aux pois mange-tout",
+  "Beef with Mixed Vegetables": "Bœuf aux légumes mélangés",
+  "Shrimp with Lobster Sauce": "Crevettes sauce homard",
+  "Shrimp with Chinese Vegetables": "Crevettes aux légumes chinois",
+  "Shrimp with Broccoli": "Crevettes au brocoli",
+  "Shrimp with Curry Sauce": "Crevettes au curry",
+  "Shrimp with Black Bean Sauce": "Crevettes sauce aux haricots noirs",
+  "Shrimp with Almonds": "Crevettes aux amandes",
+  "Shrimp with Snow Peas": "Crevettes aux pois mange-tout",
+  "Shrimp with Cashew Nuts": "Crevettes aux noix de cajou",
+  "Shrimp with Mixed Vegetables": "Crevettes aux légumes mélangés",
+  "Scallop with Broccoli": "Pétoncles au brocoli",
+  "Scallop with Mixed Vegetables": "Pétoncles aux légumes mélangés",
+  "Sweet & Sour Shrimp": "Crevettes aigre-douces",
+  "General Tso's Chicken": "Poulet général Tso",
+  "Crispy golden tender chicken served in a mildly seasoned sauce with broccoli.": "Morceaux de poulet croustillants et dorés, nappés d'une sauce légèrement épicée, avec du brocoli.",
+  "Orange Flavored Chicken": "Poulet à l'orange",
+  "Crispy chunk of chicken, delicately sauteed, seasoned with imported orange peels with broccoli": "Morceaux de poulet croustillants, sautés délicatement, relevés d'écorces d'orange importées et de brocoli.",
+  "Sesame Chicken": "Poulet au sésame",
+  "Crispy golden tender chicken served in a mildly seasoned sauce with broccoli and sesame.": "Poulet croustillant et doré, nappé d'une sauce légèrement épicée, avec brocoli et sésame.",
+  "Happy Family": "Famille heureuse",
+  "Scallop, beef, chicken, roast pork, shrimp and veg.": "Pétoncles, bœuf, poulet, porc rôti, crevettes et légumes.",
+  "Seafood Delight": "Délice de la mer",
+  "A special combination of shrimp, scallop, and crab meat, sauteed with garden vegetables and white sauce": "Une combinaison spéciale de crevettes, pétoncles et chair de crabe, sautée avec des légumes du jardin dans une sauce blanche.",
+  "Shrimp with Garlic Sauce": "Crevettes à l'ail",
+  "Scallops with Garlic Sauce": "Pétoncles à l'ail",
+  "Kung Po Shrimp": "Crevettes Kung Po",
+  "Shrimp with peanuts, green peppers, carrots, baby corn and celery sauteed with spicy sauce": "Crevettes sautées aux arachides, poivrons verts, carottes, maïs miniature et céleri, dans une sauce épicée.",
+  "Kung Po Chicken": "Poulet Kung Po",
+  "Chicken with peanuts, green peppers, carrots, baby corn and celery with spicy sauce": "Poulet aux arachides, poivrons verts, carottes, maïs miniature et céleri, dans une sauce épicée.",
+  "Chicken with Garlic Sauce": "Poulet à l'ail",
+  "Shredded Beef with Garlic Sauce": "Bœuf émincé à l'ail",
+  "Da Chian Chicken": "Poulet Da Chian",
+  "Crispy chicken with celery, green pepper, broccoli, onion, and baby corn, sauteed with hot pepper in brown sauce": "Poulet croustillant avec céleri, poivron vert, brocoli, oignon et maïs miniature, sauté au piment dans une sauce brune.",
+  "Chow Shan Pan (Shrimp & Chicken)": "Chow Shan Pan (crevettes et poulet)",
+  "Fresh shrimp and sliced chicken sauteed with garden vegetables in a hot, spicy brown sauce.": "Crevettes fraîches et poulet tranché sautés avec des légumes du jardin dans une sauce brune épicée.",
+  "Mongolian Beef": "Bœuf mongol",
+  "Shredded Pork with Garlic Sauce": "Porc émincé à l'ail",
+  "Bean Curd Szechuan Style": "Tofu style Szechuan",
+  "Broccoli Spears with Garlic Sauce": "Brocoli à l'ail",
+  "Buddha's Supreme (No Meat)": "Suprême de Bouddha (sans viande)",
+  "Fresh Mixed Veg.": "Légumes frais mélangés",
+  "Hunan Chicken": "Poulet Hunan",
+  "Chicken Szechuan Style": "Poulet style Szechuan",
+  "Beef & Scallop with Mixed Veg.": "Bœuf et pétoncles aux légumes mélangés",
+  "Hunan Beef": "Bœuf Hunan",
+  "Bourbon Chicken": "Poulet au bourbon",
+  "Black Pepper Chicken": "Poulet au poivre noir",
+  "Hunan Combination": "Combinaison Hunan",
+  "Sliced tenderloin beef, chicken, and jumbo shrimp, sauteed with garden vegetables in a spicy Hunan style sauce.": "Filet de bœuf tranché, poulet et grosses crevettes, sautés avec des légumes du jardin dans une sauce épicée style Hunan.",
+  "Seafood with Garlic Sauce": "Fruits de mer à l'ail",
+  "Dragon & Phoenix": "Dragon et phénix",
+  "Mongolian Delight": "Délice mongol",
+  "Orange Flavored Shrimp": "Crevettes à l'orange",
+  "Scallop w. Broccoli": "Pétoncles au brocoli",
+  "Spare Ribs": "Travers de porc",
+  "Pepper Steak": "Steak au poivre",
+  "Boneless Spare Ribs": "Travers de porc désossés",
+  "House Special Lo Mein": "Lo mein spécial de la maison",
+  "Chow Mein": "Chow mein",
+  "Boiled Rice": "Riz blanc",
+  "Fortune Cookies (3)": "Biscuits chinois (3)",
+  "Soda (Can)": "Soda (canette)",
+  "Crispy Noodle (Bag)": "Nouilles croustillantes (sachet)",
+  "Soda (2L)": "Soda (2 L)",
+  "Yum Yum Sauce": "Sauce Yum Yum",
+  "Fried Wonton": "Wontons frits"
 };
 
 // Menu item names: English -> [Chinese, Spanish]
@@ -1567,6 +1888,7 @@ function T(key, vars) {
   return s;
 }
 function N(name) {
+  if (LANG === "fr") return NAME_FR[name] || name;
   const e = NAME[name];
   if (!e) return name;
   return LANG === "zh" ? e[0] : LANG === "es" ? e[1] : name;
@@ -1995,6 +2317,49 @@ document.addEventListener('click', function (e) {
       pending.textContent = 'Sorry, the assistant is unavailable right now. Please call (859) 266-0538.';
       history.pop();
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  // Embedded Google Map above the directions card. Browsers on the live site show the map; some preview sandboxes block it.
+  var card = document.querySelector('.map-link');
+  if (!card || document.querySelector('.gw-map')) return;
+  var f = document.createElement('iframe');
+  f.className = 'gw-map';
+  f.src = 'https://www.google.com/maps?q=3101+Richmond+Road+Suite+302+Lexington+KY+40509&output=embed';
+  f.title = 'Golden Wok location on Google Maps';
+  f.loading = 'lazy';
+  f.referrerPolicy = 'no-referrer-when-downgrade';
+  f.style.cssText = 'width:100%;height:340px;border:0;border-radius:14px;box-shadow:0 14px 36px rgba(60,30,10,.12);margin-bottom:16px;display:block;';
+  card.parentNode.insertBefore(f, card);
+})();
+</script>
+<script>
+(function () {
+  var target = new Date(2027, 1, 6);
+  var days = Math.ceil((target - new Date()) / 86400000);
+  var el = document.getElementById('lny-days');
+  if (el) el.textContent = days > 0 ? String(days) + ' ' : '';
+  var F = [
+    'A good meal shared with good company is worth more than gold.',
+    'Your next adventure begins with a single bite.',
+    'Patience brings the best flavors, just as the wok rewards a careful cook.',
+    'Good fortune is closer than you think. Dinner is on its way.',
+    'A generous heart brings happiness to every table.',
+    'The year ahead favors bold flavors and new friends.',
+    'Something delicious is waiting for you this week.',
+    'Luck follows those who share their table.'
+  ];
+  var btn = document.getElementById('cookie');
+  var out = document.getElementById('fortune-text');
+  if (!btn || !out) return;
+  btn.addEventListener('click', function () {
+    document.getElementById('lny-cookie').classList.add('cracked');
+    out.textContent = F[Math.floor(Math.random() * F.length)];
+    out.style.animation = 'none';
+    void out.offsetWidth;
+    out.style.animation = '';
   });
 })();
 </script>
