@@ -760,6 +760,8 @@ body { background-color: #f8ecd6; background-image: url("data:image/svg+xml,%3Cs
   #checkout-modal .totals > div > span:last-child { font-weight: 700; color: var(--ink); }
   #checkout-modal .totals .grand { border: 0; margin: 8px -18px 0; padding: 14px 18px; background: linear-gradient(135deg, #b3171c, #7d0f13); color: #f9de7a; font-size: 1.2rem; }
   #checkout-modal .totals .grand > span:last-child { color: #fff7e6; }
+  .payment-section .pay-row label { flex-direction: column; gap: 2px; }
+  .payment-section .pay-row small { font-family: Georgia, serif; font-weight: 400; color: var(--muted); font-size: .8rem; }
   #checkout-modal .btn { min-width: 220px; }
   #checkout-modal .fine { text-align: center; }
 
@@ -1337,6 +1339,13 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
         </div>
       </div>
       <div class="form-row hidden" id="tip-custom-row"><label for="tip-custom" data-i18n="tip_amount">Tip</label><input id="tip-custom" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="form-row payment-section">
+        <span class="label">Payment</span>
+        <div class="radio-row pay-row">
+          <label><input type="radio" name="paym" value="online" checked><span>Pay online</span><small>Secure card checkout</small></label>
+          <label><input type="radio" name="paym" value="in-person"><span>Pay at pickup or delivery</span><small>Card or cash</small></label>
+        </div>
+      </div>
       <div class="totals" id="checkout-totals"></div>
       <p class="form-error" id="form-error"></p>
       <p class="fine" data-i18n="pay_note">Payment is completed on the restaurant's secure online ordering page. This page does not collect card details. Tax is added at payment.</p>
@@ -2358,6 +2367,7 @@ applyLang();
     if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
     lines.push("Tip" + (TIP_STATE.mode === 'custom' ? ' (custom)' : ' (' + TIP_STATE.pct + '%)') + ": " + money(tip));
     lines.push("Estimated total (before tax): " + money(sub + fee + tip));
+    lines.push("Payment: " + (document.querySelector('input[name="paym"]:checked').value === "online" ? "Online (secure checkout)" : "At " + (delivery ? "delivery" : "pickup") + " (card or cash)"));
     var notes = field("f-notes");
     if (notes) lines.push("Notes: " + notes);
     return lines.join("\n");
