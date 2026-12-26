@@ -2,11 +2,13 @@
 
 # Golden Wok Website
 
-The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kentucky.
+### 🏮 &nbsp; Golden Wok &nbsp; 🏮
+
+**The official website of Golden Wok, a Chinese restaurant in Lexington, Kentucky.**
 
 <br>
 
-> *Traditional Chinese flavors, cooked to order in an open kitchen.*
+### ✨ *Traditional flavors, cooked to order in an open kitchen.* ✨
 
 <br>
 
@@ -14,15 +16,11 @@ The official website for **Golden Wok**, a Chinese restaurant in Lexington, Kent
 |:---:|:---:|:---:|
 | Home, About, Menu, Visit and Order, linked by graceful Continue buttons | Pickup or delivery, pay online or at the counter, all from one cart | English, 中文, Español and Français, switched in one tap |
 | 🎉 **Lunar New Year spirit** | 📱 **Made for phones** | 💬 **Chat assistant** |
-| A live countdown, floating lanterns and a fortune cookie | Compact header, swipeable menu tabs and a tidy checkout | An AI helper that answers questions about the menu and hours |
+| A live countdown, swinging lanterns and a fortune cookie | Compact header, swipeable menu tabs and a tidy checkout | An AI helper that answers questions about the menu and hours |
 
-[![Jekyll build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
-![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-b3171c)
-![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)
+<br>
 
-**[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** · [View the source code](https://github.com/AchillesThe300/Golden-Wok-Website)
-
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="preview.jpg" alt="Golden Wok website preview" width="720"></a>
+🌐 **[Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)** &nbsp;·&nbsp; 💻 **[View the source](https://github.com/AchillesThe300/Golden-Wok-Website)** &nbsp;·&nbsp; 📜 **[PolyForm license](LICENSE)**
 
 </div>
 
