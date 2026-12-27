@@ -146,7 +146,7 @@ const fee = () => pick("how") === "delivery" ? DELIVERY_FEE : 0;
 const tip = () => pick("tip") === "custom" ? Math.max(0, parseFloat($("#tip").value) || 0) : Math.round(subtotal() * pick("tip")) / 100;
 function renderTotals() {
   $("#addr").hidden = !fee(); $("#tip-row").hidden = pick("tip") !== "custom";
-  const pct = pick("tip") === "custom" ? "" : ` (${pick("tip")}%)`, row = (k, v, c = "") => `<p class="sum ${c}"><span>${k}</span><b>${money(v)}</b></p>`;
+  const pct = pick("tip") === "custom" ? "" : ` (${Number(pick("tip"))}%)`, row = (k, v, c = "") => `<p class="sum ${c}"><span>${esc(k)}</span><b>${money(v)}</b></p>`;
   $("#totals").innerHTML = row(T("subtotal"), subtotal()) + (fee() ? row(T("delivery_fee"), fee()) : "") + row(T("tip_amount") + pct, tip()) + row(T("est_total"), subtotal() + fee() + tip(), "grand");
 }
 // Written in English, with dish numbers, so the kitchen always reads it the same way.
