@@ -12,6 +12,7 @@ A full redesign of all five pages.
 - A combination platter and the regular dish of the same name keep their own prices in the cart.
 - Prices with a "+" now show both sizes (pint and quart, or small and large). The site used to say the "+" meant priced with rice.
 - After closing on Sunday, the site says it opens Tuesday, not 11 AM the next day.
+- "Create account" opens the sign-up form. It used to open the login page.
 - The last checkout screen says clearly that the order has not reached the kitchen yet.
 
 ### Added

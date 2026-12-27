@@ -214,8 +214,8 @@ const MENU = [
     ["SO1", "Boiled Rice", [3.05, 4.05]],
     ["SO2", "Fortune Cookies (3)", 1.50],
     ["SO3", "Soda (Can)", 1.55],
-    ["SO5", "Soda (2L)", 4.99],
-    ["SO4", "Crispy Noodle (Bag)", 0.85]
+    ["SO4", "Crispy Noodle (Bag)", 0.85],
+    ["SO5", "Soda (2L)", 4.99]
   ] },
   { title: "sec_sauces", img: "sides", items: [
     ["S1", "Sweet Sour Sauce", 1.00],

@@ -196,7 +196,7 @@ function renderHours() {
   const body = $("#hours tbody");
   if (body) body.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const [k, a, b] = HOURS[i]; return `<tr${i === day ? ' class="today"' : ""}><th scope="row">${T("day_" + k)}${i === day ? ` <small>${T("today")}</small>` : ""}</th><td>${a == null ? T("closed") : `${clock(a)} – ${clock(b)}`}</td></tr>`; }).join("");
 }
-setInterval(renderHours, 60000);
+setInterval(() => { renderHours(); renderNotice(); }, 60000);
 
 // ---------- Menu page ----------
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
