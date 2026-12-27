@@ -961,7 +961,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   @media (max-width: 640px) { header.site .wrap { flex-wrap: wrap; } header.site nav { display: flex; } }
   @media (min-width: 1101px) { header.site .wrap { flex-wrap: nowrap !important; max-width: 1400px; justify-content: center; gap: 26px; } header.site .btn { flex-shrink: 0; } }
 /* ===== Consistent layout across phone, tablet, laptop and TV ===== */
-  html, body { overflow-x: clip; max-width: 100%; } /* clip, not hidden: hidden stops the header from sticking */
+  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; } /* clip lets the header stick. Older browsers use hidden. */
   .hero h1 { font-size: clamp(3.2rem, 9vw, 7.4rem); }
   .hero .actions .btn { min-width: 220px; }
   @media (max-width: 640px) {
@@ -1165,6 +1165,7 @@ body:has(#menu-grid) :is(.chat-fab, .chat-panel) { right: auto; left: 20px; }
   /* The phone header is tall, so it scrolls away. The bottom bar shows the cart instead. */
   header.site { position: relative; }
   .menu-tabs { top: 0; }
+  #menu { scroll-margin-top: 0; }
   body:has(#menu-grid) :is(.chat-fab, .chat-panel) { left: 12px; }
   #cart-modal .btn { width: 100%; }
 }
