@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed (menu and cart)
+- Each Popular card jumps to its dish on the menu and highlights it.
+- The header stays at the top while you scroll, so the cart is always in view. On phones, the bottom bar shows the cart and its total.
+- You can choose the size (pint or quart, small or large) of (+) items in the cart, and the price follows.
+- Each + button shows how many of that dish are in the cart.
+- The chat button no longer covers the + buttons.
+- An empty cart has a button to the menu.
+
 ### Fixed (ordering)
 - The button that opens the ordering page works. It was blocked, so customers could not finish an order.
 - The cart is kept when you change pages.
