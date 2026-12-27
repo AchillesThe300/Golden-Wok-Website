@@ -53,7 +53,7 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 | **Live status** | Open or closed right now, based on Eastern Time |
 | **Menu** | Category tabs and an add-to-cart button on every item |
 | **Checkout** | Pickup or delivery, with a tip option. Escape closes the cart and checkout, and focus returns to the button that opened them |
-| **Visit** | Hours, location, directions, a map and a photo gallery |
+| **Visit** | Hours, location, directions, a map and a gallery section |
 | **Reviews** | Links to Google and Yelp |
 | **Chat assistant** | Answers questions about hours, the menu and ordering |
 | **Lunar New Year** | A live countdown and a fortune cookie |
@@ -135,7 +135,7 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 
 ## Deployment
 
-**Every push to `main` is published to GitHub Pages automatically.**
+**Every push to `main` is published to GitHub Pages automatically.** Work on other branches goes live only after it is merged into `main`.
 
 ---
 

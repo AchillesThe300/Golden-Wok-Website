@@ -14,6 +14,11 @@ All notable changes to this project are documented here.
 - Adding an item sends a small gold dot from its + button to the cart.
 - The chat panel and FAQ answers animate when they open.
 
+### Fixed (phones and README)
+- The header links wrap onto two lines on phones, so "Hours & Location" is no longer cut off.
+- The footer hours no longer break "Closed Mon" across lines.
+- The README describes the gallery as a section, not a photo gallery, since it still has placeholder tiles.
+
 ### Restored
 - The About page shows its three pillar cards again (Cooked to order, Open kitchen, Four regional styles). They were missing from the page.
 
