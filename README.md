@@ -143,7 +143,7 @@ Then open http://localhost:8000 in your browser.
 
 | To change | Edit this |
 |:---|:---|
-| Menu items and prices | The `MENU` object in `js/site.js` |
+| Menu items and prices | The `MENU` object in `js/site.js`. For items marked `+`, set the larger size in `LARGE_PRICE` too. |
 | Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
 | Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
 | Opening hours | Change all of these together: the `HOURS` array and the closing times in `computeOpen()` in `js/site.js`, the footer hours (`f_hrs`) in `I18N`, the `openingHoursSpecification` block in each page's `<head>`, and the hours in the `SYSTEM` prompt in `backend/chat-worker.js` |

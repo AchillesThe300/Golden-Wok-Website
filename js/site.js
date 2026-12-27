@@ -5,7 +5,7 @@ const I18N = {
     cart: "Cart", order_online: "Order Online", kicker: "Lexington, Kentucky",
     hero_sub: "Traditional Chinese cooking, handcrafted to order in our open kitchen. Szechuan, Hunan, Mandarin and New York style.",
     hero_order: "Order Pickup or Delivery", hero_menu: "View Menu",
-    open_now: "Open now · until {t}", closed_today: "Closed today · open Tuesday at 11 AM", closed_now: "Closed now · opens 11 AM", closed_sun: "Closed now · opens Tuesday at 11 AM", combo: "Combo",
+    open_now: "Open now · until {t}", closed_today: "Closed today · open Tuesday at 11 AM", closed_now: "Closed now · opens 11 AM", closed_sun: "Closed now · opens Tuesday at 11 AM", combo: "Combo", size: "Size", size_pt: "Pint", size_qt: "Quart", size_sm: "Small", size_lg: "Large",
     t_930: "9:30 PM", t_10: "10:00 PM",
     about_eyebrow: "Our Story", about_title: "Fresh food, cooked to order",
     about_p1: "Welcome to Golden Wok, a traditional Chinese restaurant in Lexington. Every dish is cooked to order in our open kitchen, where you can watch the wok at work and taste the difference fresh ingredients make.",
@@ -20,7 +20,7 @@ const I18N = {
     cu3_t: "Mandarin", cu3_p: "Delicate sauces and balanced, classic cooking.",
     cu4_t: "New York Style", cu4_p: "Crowd favorites: egg rolls, lo mein and sweet and sour.",
     menu_title: "Our Menu",
-    menu_lead: "Prices are as listed on our online menu. Items marked (+) come in two sizes, and the price shown is for the smaller one. The restaurant confirms the final total.",
+    menu_lead: "Prices are as listed on our online menu. Items marked (+) come in two sizes, and the price shown is for the smaller one. Pick the larger one in your cart. The restaurant confirms the final total.",
     tab_all: "All", tab_starters: "Appetizers & Soups", tab_rice: "Rice & Noodles", tab_entrees: "Entrées", tab_specialties: "Chef's Specialties", tab_combos: "Combinations",
     menu_foot: "Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.",
     sec_appetizers: "Appetizers", sec_soups: "Soups", sec_fried: "Fried Rice", sec_chow: "Chow Mein", sec_lo: "Lo Mein", sec_mei: "Chow Mei Fun", sec_egg: "Egg Foo Young",
@@ -46,7 +46,7 @@ const I18N = {
     con_order: "Order Online", con_call: "Call (859) 266-0538",
     band_title: "Hungry? We're cooking it fresh.", band_p: "Pickup or delivery, straight from our wok to your door.", band_btn: "Start Your Order",
     cart_title: "Your order", cart_empty: "Your cart is empty. Add items from the menu.",
-    cart_plus: "Items marked (+) are priced for the smaller size. The restaurant confirms the final total.",
+    cart_plus: "Choose a size where one is offered. The restaurant confirms the final total.",
     each: "{p} each", remove_one: "Remove one", add_one: "Add one", add_label: "Add {n} to order",
     checkout: "Checkout", subtotal: "Subtotal", delivery_fee: "Delivery fee", est_total: "Estimated total (before tax)",
     how: "How would you like it?", pickup_opt: "Pickup (about 20 min)", delivery_opt: "Delivery (about 45 min)",
@@ -71,7 +71,7 @@ const I18N = {
     cart: "购物车", order_online: "网上点餐", kicker: "肯塔基州 列克星敦",
     hero_sub: "传统中式烹饪，开放式厨房现点现做。四川、湖南、官府与纽约风味。",
     hero_order: "自取或外送", hero_menu: "查看菜单",
-    open_now: "营业中 · 营业至 {t}", closed_today: "今日休息 · 周二 11:00 开门", closed_now: "现在打烊 · 11:00 开门", closed_sun: "现在打烊 · 周二 11:00 开门", combo: "套餐",
+    open_now: "营业中 · 营业至 {t}", closed_today: "今日休息 · 周二 11:00 开门", closed_now: "现在打烊 · 11:00 开门", closed_sun: "现在打烊 · 周二 11:00 开门", combo: "套餐", size: "份量", size_pt: "小份", size_qt: "大份", size_sm: "小", size_lg: "大",
     t_930: "晚上 9:30", t_10: "晚上 10:00",
     about_eyebrow: "我们的故事", about_title: "新鲜食材，现点现做",
     about_p1: "欢迎光临金镬中餐厅（Golden Wok），这是一家位于列克星敦的传统中式餐厅。每道菜都在我们洁净的开放式厨房现场烹制，只使用最优质、最新鲜的食材。",
@@ -86,7 +86,7 @@ const I18N = {
     cu3_t: "官府", cu3_p: "酱汁细腻，口味均衡，经典传统。",
     cu4_t: "纽约风味", cu4_p: "人气之选：春卷、捞面与糖醋菜。",
     menu_eyebrow: "菜单", menu_title: "我们的菜单",
-    menu_lead: "价格以网上菜单为准。标有 (+) 的菜品有两种份量，所示为小份价格，最终价格以餐厅确认为准。",
+    menu_lead: "价格以网上菜单为准。标有 (+) 的菜品有两种份量，所示为小份价格，可在购物车中选择大份，最终价格以餐厅确认为准。",
     tab_all: "全部", tab_starters: "开胃菜与汤", tab_rice: "炒饭与面", tab_entrees: "主菜", tab_specialties: "招牌菜", tab_combos: "套餐",
     menu_foot: "自取约 20 分钟，外送约 45 分钟。外送费 $3（4 英里内），最低消费 $15。",
     sec_appetizers: "开胃菜", sec_soups: "汤", sec_fried: "炒饭", sec_chow: "炒面", sec_lo: "捞面", sec_mei: "炒米粉", sec_egg: "芙蓉蛋",
@@ -112,7 +112,7 @@ const I18N = {
     con_order: "网上点餐", con_call: "致电 (859) 266-0538",
     band_title: "饿了？我们正在现场烹饪。", band_p: "自取或外送，从锅直送到您家门口。", band_btn: "开始点餐",
     cart_title: "您的订单", cart_empty: "购物车是空的，请从菜单中添加菜品。",
-    cart_plus: "标有 (+) 的菜品按小份计价，最终价格以餐厅确认为准。",
+    cart_plus: "有两种份量的菜品请在此选择大小，最终价格以餐厅确认为准。",
     each: "{p} / 份", remove_one: "减少一份", add_one: "增加一份", add_label: "将{n}加入订单",
     checkout: "结账", subtotal: "小计", delivery_fee: "外送费", est_total: "预计总价（不含税）",
     how: "取餐方式", pickup_opt: "自取（约 20 分钟）", delivery_opt: "外送（约 45 分钟）",
@@ -137,7 +137,7 @@ const I18N = {
     cart: "Carrito", order_online: "Pedir en línea", kicker: "Lexington, Kentucky",
     hero_sub: "Cocina china tradicional, preparada al momento en nuestra cocina abierta. Estilo Szechuan, Hunan, Mandarín y Nueva York.",
     hero_order: "Pedido para recoger o entrega", hero_menu: "Ver menú",
-    open_now: "Abierto ahora · hasta {t}", closed_today: "Cerrado hoy · abrimos el martes a las 11:00", closed_now: "Cerrado ahora · abrimos a las 11:00", closed_sun: "Cerrado ahora · abrimos el martes a las 11:00", combo: "Combo",
+    open_now: "Abierto ahora · hasta {t}", closed_today: "Cerrado hoy · abrimos el martes a las 11:00", closed_now: "Cerrado ahora · abrimos a las 11:00", closed_sun: "Cerrado ahora · abrimos el martes a las 11:00", combo: "Combo", size: "Tamaño", size_pt: "Pinta", size_qt: "Cuarto", size_sm: "Chico", size_lg: "Grande",
     t_930: "9:30 p. m.", t_10: "10:00 p. m.",
     about_eyebrow: "Nuestra historia", about_title: "Comida fresca, preparada al momento",
     about_p1: "Bienvenido a Golden Wok, un restaurante chino tradicional en Lexington. Cada plato se prepara al momento en nuestra cocina abierta e impecable, con los ingredientes más frescos y de mejor calidad.",
@@ -152,7 +152,7 @@ const I18N = {
     cu3_t: "Mandarín", cu3_p: "Salsas delicadas y cocina clásica equilibrada.",
     cu4_t: "Estilo Nueva York", cu4_p: "Favoritos: rollitos de primavera, lo mein y agridulce.",
     menu_eyebrow: "Menú", menu_title: "Nuestro menú",
-    menu_lead: "Los precios son los del menú en línea. Los platos marcados (+) vienen en dos tamaños; el precio es el del más pequeño. El restaurante confirma el total final.",
+    menu_lead: "Los precios son los del menú en línea. Los platos marcados (+) vienen en dos tamaños; el precio es el del más pequeño. Elija el grande en su carrito. El restaurante confirma el total final.",
     tab_all: "Todo", tab_starters: "Entradas y sopas", tab_rice: "Arroces y fideos", tab_entrees: "Platos fuertes", tab_specialties: "Especialidades del chef", tab_combos: "Combinaciones",
     menu_foot: "Recogida: unos 20 minutos. Entrega: unos 45 minutos. Cargo de entrega $3 dentro de 4 millas, pedido mínimo $15.",
     sec_appetizers: "Entradas", sec_soups: "Sopas", sec_fried: "Arroz frito", sec_chow: "Chow mein", sec_lo: "Lo mein", sec_mei: "Chow mei fun", sec_egg: "Egg foo young",
@@ -178,7 +178,7 @@ const I18N = {
     con_order: "Pedir en línea", con_call: "Llamar al (859) 266-0538",
     band_title: "¿Con hambre? Lo cocinamos al momento.", band_p: "Para recoger o entregar, directo del wok a su puerta.", band_btn: "Empezar mi pedido",
     cart_title: "Su pedido", cart_empty: "Su carrito está vacío. Agregue platos del menú.",
-    cart_plus: "Los platos marcados (+) tienen el precio del tamaño más pequeño. El restaurante confirma el total final.",
+    cart_plus: "Elija el tamaño cuando haya opción. El restaurante confirma el total final.",
     each: "{p} c/u", remove_one: "Quitar uno", add_one: "Agregar uno", add_label: "Agregar {n} al pedido",
     checkout: "Pagar", subtotal: "Subtotal", delivery_fee: "Cargo de entrega", est_total: "Total estimado (antes de impuestos)",
     how: "¿Cómo lo prefiere?", pickup_opt: "Recogida (unos 20 min)", delivery_opt: "Entrega (unos 45 min)",
@@ -203,7 +203,7 @@ const I18N = {
     cart: "Panier", order_online: "Commander en ligne", kicker: "Lexington, Kentucky",
     hero_sub: "Cuisine chinoise traditionnelle, préparée à la commande dans notre cuisine ouverte. Styles Szechuan, Hunan, Mandarin et new-yorkais.",
     hero_order: "Commander à emporter ou en livraison", hero_menu: "Voir le menu",
-    open_now: "Ouvert maintenant · jusqu'à {t}", closed_today: "Fermé aujourd'hui · ouverture mardi à 11 h", closed_now: "Fermé maintenant · ouverture à 11 h", closed_sun: "Fermé maintenant · ouverture mardi à 11 h", combo: "Menu",
+    open_now: "Ouvert maintenant · jusqu'à {t}", closed_today: "Fermé aujourd'hui · ouverture mardi à 11 h", closed_now: "Fermé maintenant · ouverture à 11 h", closed_sun: "Fermé maintenant · ouverture mardi à 11 h", combo: "Menu", size: "Taille", size_pt: "Pinte", size_qt: "Quart", size_sm: "Petit", size_lg: "Grand",
     t_930: "21 h 30", t_10: "22 h",
     about_eyebrow: "Notre histoire", about_title: "Des plats frais, préparés à la commande",
     about_p1: "Bienvenue chez Golden Wok, un restaurant chinois traditionnel à Lexington. Chaque plat est préparé à la commande dans notre cuisine ouverte et impeccable, avec des ingrédients des meilleures qualités et les plus frais.",
@@ -218,7 +218,7 @@ const I18N = {
     cu3_t: "Mandarin", cu3_p: "Sauces délicates et cuisine classique équilibrée.",
     cu4_t: "Style new-yorkais", cu4_p: "Les favoris : rouleaux de printemps, lo mein et aigre-doux.",
     menu_eyebrow: "Menu", menu_title: "Notre menu",
-    menu_lead: "Les prix sont ceux de notre menu en ligne. Les plats marqués (+) existent en deux tailles ; le prix indiqué est celui de la plus petite. Le restaurant confirme le total final.",
+    menu_lead: "Les prix sont ceux de notre menu en ligne. Les plats marqués (+) existent en deux tailles ; le prix indiqué est celui de la plus petite. Choisissez la grande dans votre panier. Le restaurant confirme le total final.",
     tab_all: "Tout", tab_starters: "Entrées et soupes", tab_rice: "Riz et nouilles", tab_entrees: "Plats principaux", tab_specialties: "Spécialités du chef", tab_combos: "Combinaisons",
     menu_foot: "À emporter : environ 20 minutes. Livraison : environ 45 minutes. Frais de livraison 3 $ dans un rayon de 4 milles, commande minimum 15 $.",
     sec_appetizers: "Entrées", sec_soups: "Soupes", sec_fried: "Riz frit", sec_chow: "Chow mein", sec_lo: "Lo mein", sec_mei: "Mei fun sauté", sec_egg: "Omelette foo young",
@@ -244,7 +244,7 @@ const I18N = {
     con_order: "Commander en ligne", con_call: "Appeler le (859) 266-0538",
     band_title: "Vous avez faim ? Nous cuisinons frais.", band_p: "À emporter ou en livraison, directement du wok à votre porte.", band_btn: "Commencer ma commande",
     cart_title: "Votre commande", cart_empty: "Votre panier est vide. Ajoutez des plats depuis le menu.",
-    cart_plus: "Les plats marqués (+) sont au prix de la plus petite taille. Le restaurant confirme le total final.",
+    cart_plus: "Choisissez la taille lorsqu'elle est proposée. Le restaurant confirme le total final.",
     each: "{p} chacun", remove_one: "Retirer un", add_one: "Ajouter un", add_label: "Ajouter {n} à la commande",
     checkout: "Paiement", subtotal: "Sous-total", delivery_fee: "Frais de livraison", est_total: "Total estimé (avant taxes)",
     how: "Comment le souhaitez-vous ?", pickup_opt: "À emporter (environ 20 min)", delivery_opt: "Livraison (environ 45 min)",
@@ -661,6 +661,28 @@ const MENU = {
   ]
 };
 
+// The larger size of every item marked (+) in MENU: a quart, or a large order of spare ribs.
+const LARGE_PRICE = {
+  "Barbecue Spare Ribs": 15.95,
+  "Wonton Soup": 6.05, "Wonton Egg Drop Soup": 6.05,
+  "Egg Drop Soup": 5.15,
+  "Chicken Noodle Soup": 5.55, "Chicken Rice Soup": 5.55,
+  "Hot & Sour Soup": 6.35,
+  "Plain Fried Rice": 7.95,
+  "Roast Pork Fried Rice": 9.55, "Vegetable Fried Rice": 9.55, "Chicken Fried Rice": 9.55,
+  "Fresh Shrimp Fried Rice": 10.05, "Beef Fried Rice": 10.05, "House Special Fried Rice": 10.05,
+  "Sweet & Sour Chicken": 11.35, "Sweet & Sour Pork": 11.35,
+  "Curry Chicken": 11.15, "Moo Goo Gai Pan": 11.15, "Chicken with Broccoli": 11.15, "Chicken with Snow Peas": 11.15,
+  "Chicken with Almonds": 11.15, "Chicken with Cashew Nuts": 11.15, "Chicken with Mixed Vegetables": 11.15,
+  "Roast Pork with Chinese Vegetables": 10.55, "Roast Pork with Mushrooms": 10.55, "Roast Pork with Snow Peas": 10.55, "Roast Pork with Broccoli": 10.55,
+  "Roast Pork with Mixed Vegetables": 10.55,
+  "Pepper Steak with Onion": 11.95, "Beef with Chinese Vegetables": 11.95, "Beef with Oyster Sauce": 11.95, "Beef with Mushrooms": 11.95,
+  "Beef with Curry Sauce": 11.95, "Beef with Broccoli": 11.95, "Beef with Snow Peas": 11.95, "Beef with Mixed Vegetables": 11.95,
+  "Sweet & Sour Shrimp": 12.55, "Shrimp with Lobster Sauce": 12.55, "Shrimp with Chinese Vegetables": 12.55, "Shrimp with Broccoli": 12.55,
+  "Shrimp with Curry Sauce": 12.55, "Shrimp with Black Bean Sauce": 12.55, "Shrimp with Almonds": 12.55, "Shrimp with Snow Peas": 12.55,
+  "Shrimp with Cashew Nuts": 12.55, "Shrimp with Mixed Vegetables": 12.55, "Scallop with Broccoli": 12.55, "Scallop with Mixed Vegetables": 12.55,
+};
+
 const TABS = {
   all: ["starters", "rice", "entrees", "specialties", "combos"],
   starters: ["starters"], rice: ["rice"], entrees: ["entrees"], specialties: ["specialties"], combos: ["combos"]
@@ -677,12 +699,12 @@ function loadCart() {
     return saved.items.flatMap(s => {
       const groups = Object.keys(MENU).filter(k => (k === "combos") === !!s.combo);
       const hit = groups.flatMap(k => MENU[k]).flatMap(sec => sec.items).find(i => i[0] === s.name);
-      return hit && s.qty > 0 ? [{ name: hit[0], price: parseFloat(hit[1]), plus: String(hit[1]).includes("+"), combo: !!s.combo, qty: Math.min(99, Math.floor(s.qty)) }] : [];
+      return hit && s.qty > 0 ? [{ name: hit[0], price: parseFloat(hit[1]), plus: String(hit[1]).includes("+"), combo: !!s.combo, large: !!s.large && hit[0] in LARGE_PRICE && !s.combo, qty: Math.min(99, Math.floor(s.qty)) }] : [];
     });
   } catch (_) { return []; }
 }
 function saveCart() {
-  try { localStorage.setItem("gw_cart", JSON.stringify({ at: Date.now(), items: CART.map(c => ({ name: c.name, combo: c.combo, qty: c.qty })) })); } catch (_) { /* private browsing */ }
+  try { localStorage.setItem("gw_cart", JSON.stringify({ at: Date.now(), items: CART.map(c => ({ name: c.name, combo: c.combo, large: c.large, qty: c.qty })) })); } catch (_) { /* private browsing */ }
 }
 const ITEMS = [];
 let LANG = (() => {
@@ -695,7 +717,11 @@ let LANG = (() => {
 let CURRENT_TAB = "all";
 const money = n => "$" + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const subtotal = () => CART.reduce((s, i) => s + i.price * i.qty, 0);
+const unit = c => c.large ? LARGE_PRICE[c.name] : c.price;
+const sizeName = (c, large) => T(c.name === "Barbecue Spare Ribs" ? (large ? "size_lg" : "size_sm") : (large ? "size_qt" : "size_pt"));
+// How a cart line reads in the order summary, always in English for the kitchen
+const lineText = c => c.name + (c.combo ? " (Combo)" : "") + (c.plus ? (c.name === "Barbecue Spare Ribs" ? (c.large ? ", Large" : ", Small") : (c.large ? ", Quart" : ", Pint")) : "");
+const subtotal = () => CART.reduce((s, i) => s + unit(i) * i.qty, 0);
 const itemCount = () => CART.reduce((s, i) => s + i.qty, 0);
 const fulfilment = () => document.querySelector('input[name="fulfil"]:checked').value;
 const field = id => document.getElementById(id).value.trim();
@@ -742,7 +768,7 @@ function renderMenu() {
       if (section.note) html += `<div class="note">${T(section.note)}</div>`;
       section.items.forEach(([name, price, desc]) => {
         const idx = ITEMS.push({ name, price: parseFloat(price), plus: String(price).includes("+"), combo: key === "combos" }) - 1;
-        html += `<div class="item"><div class="name">${esc(N(name))}${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
+        html += `<div class="item" data-dish="${esc(name)}"><div class="name">${esc(N(name))}${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
           `<div class="price-wrap"><div class="price">$${price}</div>` +
           `<button class="add-btn" type="button" data-idx="${idx}" aria-label="${esc(T("add_label", { n: N(name) }))}">+</button></div></div>`;
       });
@@ -752,12 +778,35 @@ function renderMenu() {
   });
 }
 
+// Popular cards: jump to the dish on the menu, show it for a moment, and focus its + button.
+function showDish(name) {
+  if (CURRENT_TAB !== "all") { CURRENT_TAB = "all"; applyLang(); }
+  const item = [...document.querySelectorAll(".item")].find(i => i.dataset.dish === name);
+  if (!item) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  item.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  item.querySelector(".add-btn").focus({ preventScroll: true });
+  document.querySelectorAll(".item.found").forEach(i => i.classList.remove("found"));
+  void item.offsetWidth;
+  item.classList.add("found");
+}
+document.querySelectorAll(".fav-card").forEach(card => card.addEventListener("click", e => {
+  e.preventDefault();
+  showDish(card.dataset.dish);
+}));
+
 // ================= Cart =================
 function addItem(idx) {
   const it = ITEMS[idx];
-  const existing = CART.find(c => c.name === it.name && c.combo === it.combo);
+  const existing = CART.find(c => c.name === it.name && c.combo === it.combo && !c.large);
   if (existing) existing.qty++;
-  else CART.push({ name: it.name, price: it.price, plus: it.plus, combo: it.combo, qty: 1 });
+  else CART.push({ name: it.name, price: it.price, plus: it.plus, combo: it.combo, large: false, qty: 1 });
+  saveCart();
+  updateCart();
+}
+function setSize(i, large) {
+  const line = CART[i], same = CART.find(c => c !== line && c.name === line.name && c.combo === line.combo && c.large === large);
+  if (same) { same.qty += line.qty; CART.splice(i, 1); } else line.large = large;
   saveCart();
   updateCart();
 }
@@ -774,6 +823,13 @@ function totalsHTML(sub, fee) {
 }
 function updateCart() {
   document.getElementById("cart-count").textContent = itemCount();
+  // Each + button shows how many of that dish are in the cart
+  document.querySelectorAll(".add-btn").forEach(b => {
+    const it = ITEMS[b.dataset.idx], q = CART.filter(c => c.name === it.name && c.combo === it.combo).reduce((s, c) => s + c.qty, 0);
+    if (q) b.dataset.qty = q; else delete b.dataset.qty;
+  });
+  // On phones the bottom bar turns into the cart once something is in it
+  document.querySelector(".mobile-bar a + a").textContent = CART.length ? `${T("cart")} (${itemCount()}) · ${money(subtotal())}` : T("m_order");
   const lines = document.getElementById("cart-lines");
   const totals = document.getElementById("cart-totals");
   const note = document.getElementById("cart-empty-note");
@@ -782,18 +838,20 @@ function updateCart() {
     lines.innerHTML = "";
     totals.innerHTML = "";
     note.textContent = T("cart_empty");
-    goBtn.disabled = true;
+    goBtn.textContent = T("hero_menu");
     return;
   }
   note.textContent = CART.some(c => c.plus) ? T("cart_plus") : "";
-  goBtn.disabled = false;
+  goBtn.textContent = T("checkout");
   lines.innerHTML = CART.map((c, i) =>
     `<div class="cart-line">
-       <div style="flex:1">${esc(N(c.name))}${c.combo ? ` (${T("combo")})` : ""}${c.plus ? " (+)" : ""}<br><small>${T("each", { p: money(c.price) })}</small></div>
+       <div style="flex:1">${esc(N(c.name))}${c.combo ? ` (${T("combo")})` : ""}<br>${c.plus
+         ? `<select class="size-pick" data-size="${i}" aria-label="${esc(T("size") + ": " + N(c.name))}"><option value="">${sizeName(c, false)} ${money(c.price)}</option><option value="1"${c.large ? " selected" : ""}>${sizeName(c, true)} ${money(LARGE_PRICE[c.name])}</option></select>`
+         : `<small>${T("each", { p: money(c.price) })}</small>`}</div>
        <div class="qty"><button type="button" data-qty="${i}" data-d="-1" aria-label="${T("remove_one")}">&minus;</button>
          <strong style="margin:0 6px">${c.qty}</strong>
          <button type="button" data-qty="${i}" data-d="1" aria-label="${T("add_one")}">+</button></div>
-       <div style="min-width:70px;text-align:right">${money(c.price * c.qty)}</div>
+       <div style="min-width:70px;text-align:right">${money(unit(c) * c.qty)}</div>
      </div>`).join("");
   totals.innerHTML = totalsHTML(subtotal(), 0);
 }
@@ -810,7 +868,7 @@ function orderText() {
   const lines = ["GOLDEN WOK ORDER", `Type: ${delivery ? "Delivery" : "Pickup"}`, `Name: ${field("f-name")}`, `Phone: ${field("f-phone")}`];
   if (delivery) lines.push(`Address: ${field("f-addr")}`);
   lines.push(`When: ${({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value]}`, "", "Items:");
-  CART.forEach(c => lines.push(`- ${c.qty} x ${c.name}${c.combo ? " (Combo)" : ""}${c.plus ? " (+)" : ""} @ ${money(c.price)} = ${money(c.price * c.qty)}`));
+  CART.forEach(c => lines.push(`- ${c.qty} x ${lineText(c)} @ ${money(unit(c))} = ${money(unit(c) * c.qty)}`));
   lines.push("", `Subtotal: ${money(subtotal())}`);
   if (delivery) lines.push(`Delivery fee: ${money(DELIVERY_FEE)}`);
   lines.push(`Estimated total (before tax): ${money(subtotal() + (delivery ? DELIVERY_FEE : 0))}`);
@@ -901,8 +959,16 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   document.querySelectorAll(".overlay.open").forEach(o => closeModal(o.id));
 });
+document.getElementById("cart-lines").addEventListener("change", e => {
+  if (e.target.dataset.size) setSize(Number(e.target.dataset.size), e.target.value === "1");
+});
 document.getElementById("go-checkout").addEventListener("click", () => {
   closeModal("cart-modal");
+  if (!CART.length) { // Empty cart: go to the menu
+    const menu = document.getElementById("menu");
+    if (menu) menu.scrollIntoView({ behavior: "smooth" }); else location.href = "menu.html";
+    return;
+  }
   document.getElementById("checkout-form").hidden = false;
   document.getElementById("thanks").classList.add("hidden");
   document.getElementById("form-error").style.display = "none";
@@ -980,7 +1046,7 @@ applyLang();
     var lines = ["GOLDEN WOK ORDER", "Type: " + (delivery ? "Delivery" : "Pickup"), "Name: " + field("f-name"), "Phone: " + field("f-phone")];
     if (delivery) lines.push("Address: " + field("f-addr"));
     lines.push("When: " + ({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value], "", "Items:");
-    CART.forEach(function (c) { lines.push("- " + c.qty + " x " + c.name + (c.combo ? " (Combo)" : "") + (c.plus ? " (+)" : "") + " @ " + money(c.price) + " = " + money(c.price * c.qty)); });
+    CART.forEach(function (c) { lines.push("- " + c.qty + " x " + lineText(c) + " @ " + money(unit(c)) + " = " + money(unit(c) * c.qty)); });
     lines.push("", "Subtotal: " + money(sub));
     if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
     lines.push("Tip" + (TIP_STATE.mode === 'custom' ? ' (custom)' : ' (' + TIP_STATE.pct + '%)') + ": " + money(tip));
@@ -1021,7 +1087,9 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  if (typeof CART !== 'undefined' && CART.length && typeof openModal === 'function') {
+  if (CART.length && a.closest('.mobile-bar')) {
+    openModal('cart-modal');
+  } else if (typeof CART !== 'undefined' && CART.length && typeof openModal === 'function') {
     openModal('checkout-modal');
     if (typeof updateCheckoutTotals === 'function') updateCheckoutTotals();
   } else {

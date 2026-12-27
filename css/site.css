@@ -961,7 +961,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   @media (max-width: 640px) { header.site .wrap { flex-wrap: wrap; } header.site nav { display: flex; } }
   @media (min-width: 1101px) { header.site .wrap { flex-wrap: nowrap !important; max-width: 1400px; justify-content: center; gap: 26px; } header.site .btn { flex-shrink: 0; } }
 /* ===== Consistent layout across phone, tablet, laptop and TV ===== */
-  html, body { overflow-x: hidden; max-width: 100%; }
+  html, body { overflow-x: clip; max-width: 100%; } /* clip, not hidden: hidden stops the header from sticking */
   .hero h1 { font-size: clamp(3.2rem, 9vw, 7.4rem); }
   .hero .actions .btn { min-width: 220px; }
   @media (max-width: 640px) {
@@ -1146,3 +1146,32 @@ section h2::after { background-size: 200% 100%; animation: headLine 4s linear in
   header.site nav { flex-wrap: wrap; overflow: visible; justify-content: center; white-space: normal; gap: 6px 16px; padding: 0; }
   header.site nav a { font-size: .76rem; }
 }
+
+/* Menu and cart: the header stays in view, so the cart is always one tap away */
+#menu { scroll-margin-top: 70px; }
+.add-btn { position: relative; }
+.add-btn[data-qty]::after {
+  content: attr(data-qty); position: absolute; top: -8px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #b3171c; color: #fff; font: 700 .75rem/20px "Trebuchet MS", Arial, sans-serif; text-align: center;
+}
+.item.found { animation: dishFound 2.6s ease; }
+@keyframes dishFound { 0%, 55% { background: #fbe3a0; box-shadow: 0 0 0 4px #fbe3a0; } }
+.size-pick { margin-top: 6px; padding: 7px 10px; max-width: 100%; border: 1px solid #e6b325; border-radius: 8px; background: #fffaf2; color: var(--ink); font: 700 .88rem "Trebuchet MS", Arial, sans-serif; cursor: pointer; }
+.qty { display: flex; align-items: center; }
+.qty button { width: 36px; height: 36px; }
+/* The chat button sat on top of the + buttons, so on the menu page it moves to the left */
+body:has(#menu-grid) :is(.chat-fab, .chat-panel) { right: auto; left: 20px; }
+@media (max-width: 640px) {
+  /* The phone header is tall, so it scrolls away. The bottom bar shows the cart instead. */
+  header.site { position: relative; }
+  .menu-tabs { top: 0; }
+  body:has(#menu-grid) :is(.chat-fab, .chat-panel) { left: 12px; }
+  #cart-modal .btn { width: 100%; }
+}
+@media (min-width: 641px) and (max-width: 700px) { .menu-tabs { top: 75px; } }
+@media (prefers-reduced-motion: reduce) { .item.found { background: #fbe3a0; } }
+.add-btn[data-qty]::after { box-sizing: border-box; }
+.cart-line > div:first-child { min-width: 0; }
+.qty { flex: none; }
+.size-pick { display: block; }
+@media (max-width: 640px) { .cart-line { gap: 8px; } .cart-line > div:last-child { min-width: 58px !important; } .size-pick { width: 100%; padding: 8px 4px; font-size: .82rem; } }
