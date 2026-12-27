@@ -50,6 +50,8 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 | Desktop | Mobile |
 |:---:|:---:|
 | <img src="images/preview.jpg" alt="Desktop view of the homepage" width="480"> | <img src="images/mobile.jpg" alt="Mobile view of the homepage" width="220"> |
+| **Menu** | **Cart** |
+| <img src="images/menu.jpg" alt="The menu, with a dish highlighted after tapping its Popular card" width="480"> | <img src="images/cart.jpg" alt="The cart on a phone, with a size choice for each dish that has two sizes" width="220"> |
 
 </div>
 
@@ -59,10 +61,12 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 
 | | |
 |:---|:---|
-| **Menu and cart** | Category tabs, an add-to-cart button on every item, and a live cart count |
+| **Menu** | Category tabs, and four Popular cards that jump to their dish and highlight it. Each + button shows how many are in the cart |
+| **Cart** | Always in view: in the header on larger screens, and in the bottom bar with the total on phones. It is kept for 12 hours, even when changing pages |
+| **Two sizes** | Pint or quart (small or large for spare ribs) for 48 dishes, chosen in the cart |
 | **Checkout** | Pickup or delivery, a tip of 10, 15, 20 or 25 percent (or a custom amount), and a clear total |
 | **Four languages** | English, 中文, Español and Français. The choice is remembered on the device |
-| **Live status** | "Open now" or "Closed now" on the home page, based on Eastern Time |
+| **Live status** | Open or closed right now on the home page, based on Eastern Time, with the next opening time |
 | **Lunar New Year** | A live countdown to February 6, 2027, and a fortune cookie to crack |
 | **Chinese zodiac** | All twelve signs, with the current year and the next year highlighted |
 | **Visit page** | Hours, a map, a gallery section, frequently asked questions and reviews |
@@ -74,15 +78,15 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 
 ## How ordering works
 
-Checkout builds the order summary from what the customer chose. The summary is copied to the clipboard, and the customer finishes on the restaurant's ordering page or pays at pickup or delivery.
+Checkout writes up the order, with sizes and combos marked, and copies it to the clipboard. **It does not send the order to the restaurant.** The customer then places it on the restaurant's ordering page, or by phone.
 
 ```mermaid
 flowchart LR
     A["Build the order<br>from the menu"] --> B["Checkout<br>pickup or delivery, tip"]
     B --> C["Order summary copied<br>to the clipboard"]
-    C --> D{"How do they pay?"}
+    C --> D{"Place the order"}
     D -->|"Online"| E["Ordering page<br>goldenwoklexington.com"]
-    D -->|"At pickup or delivery"| F["Card or cash<br>at the restaurant"]
+    D -->|"By phone"| F["Call the restaurant<br>(859) 266-0538"]
 ```
 
 The website never collects or stores card details.
@@ -143,7 +147,8 @@ Then open http://localhost:8000 in your browser.
 
 | To change | Edit this |
 |:---|:---|
-| Menu items and prices | The `MENU` object in `js/site.js`. For items marked `+`, set the larger size in `LARGE_PRICE` too. |
+| Menu items and prices | The `MENU` object in `js/site.js`. For items marked `+`, set the larger size's price in `LARGE_PRICE` too. The four Popular cards have their own prices in `menu.html`. |
+| Delivery fee and minimum | `DELIVERY_FEE` and `DELIVERY_MIN` in `js/site.js`, and the sentences that mention them in `I18N` |
 | Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
 | Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
 | Opening hours | Change all of these together: the `HOURS` array and the closing times in `computeOpen()` in `js/site.js`, the footer hours (`f_hrs`) in `I18N`, the `openingHoursSpecification` block in each page's `<head>`, and the hours in the `SYSTEM` prompt in `backend/chat-worker.js` |
