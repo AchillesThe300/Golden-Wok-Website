@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Fixed
+- Each page now keeps its own browser tab title. Before, every page showed the home page title.
+- Removed the internal "replace these placeholder tiles" note from the gallery, which visitors could see.
+- Removed the unused tip calculator code that was replaced by the checkout tip logic.
+
+### Added
+- Sections, the FAQ, gallery tiles and the trust bar fade up as they scroll into view.
+- Adding an item sends a small gold dot from its + button to the cart.
+- The chat panel and FAQ answers animate when they open.
+
+### Fixed (phones and README)
+- The header links wrap onto two lines on phones, so "Hours & Location" is no longer cut off.
+- The footer hours no longer break "Closed Mon" across lines.
+- The README describes the gallery as a section, not a photo gallery, since it still has placeholder tiles.
+
+### Restored
+- The About page shows its three pillar cards again (Cooked to order, Open kitchen, Four regional styles). They were missing from the page.
+
+### Changed
+- On phones the chat button is a small icon, so it no longer covers menu items and buttons.
+- The About pillars fit the phone screen. They used to push the page sideways.
+- Each page has its own search and share description, with a share image and a favicon.
+- Escape closes the cart and checkout windows. Focus moves into the window when it opens and returns to the button that opened it.
+- Language and menu category buttons report their selected state to screen readers.
+- Motion is turned off for visitors whose devices ask for reduced motion, and the hero pointer effect is skipped for them.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

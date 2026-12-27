@@ -1101,3 +1101,48 @@ section h2::after { background-size: 200% 100%; animation: headLine 4s linear in
 .zodiac-item:hover, .menu-card:hover { animation-play-state: paused; }
 .pillar:nth-child(odd) { animation: riseIn .8s both, cardFloat 6s ease-in-out infinite; }
 .btn:hover { animation: none; }
+
+/* Visitors who ask their device for less motion get a still page. Content stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== More motion: scroll reveals, chat and FAQ entrances ===== */
+@keyframes revealUp { from { opacity: 0; transform: translateY(24px); } }
+.js-motion .reveal-target { opacity: 0; }
+.js-motion .reveal-target.in { opacity: 1; animation: revealUp .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s) backwards; }
+.chat-panel:not([hidden]) { animation: rise .4s cubic-bezier(.2,.7,.2,1) backwards; }
+.faq details[open] p { animation: revealUp .45s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* Gold dot that flies from the + button to the cart when an item is added */
+.fly-dot {
+  position: fixed; z-index: 200; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  pointer-events: none; background: radial-gradient(circle at 30% 30%, #fff3c4, #e6b325 60%, #b8860b);
+  box-shadow: 0 0 14px rgba(249,222,122,.9);
+}
+
+/* Phones: the chat button becomes a small icon so it stops covering menu items and buttons */
+@media (max-width: 640px) {
+  .chat-fab {
+    width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 0; line-height: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chat-fab::before {
+    content: ""; width: 26px; height: 26px; display: block;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f9de7a' d='M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
+  }
+}
+
+/* About pillars: never wider than the phone screen */
+.about-page .about-grid { grid-template-columns: minmax(0, 1fr); }
+.about-page .pillars { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+
+/* Phones: the header links wrap onto a second line instead of being cut off at the edge */
+@media (max-width: 640px) {
+  header.site nav { flex-wrap: wrap; overflow: visible; justify-content: center; white-space: normal; gap: 6px 16px; padding: 0; }
+  header.site nav a { font-size: .76rem; }
+}
