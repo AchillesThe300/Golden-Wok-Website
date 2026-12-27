@@ -11,6 +11,8 @@ All notable changes to this project are documented here.
 - "Create account" opens the sign-up form. It used to open the login page.
 - Items marked (+) are described correctly: they come in two sizes. The site used to say the price included rice.
 - After closing on Sunday, the site says it opens Tuesday.
+- The menu and cart load even when the browser blocks saved data.
+- The lanterns hold still for visitors whose devices ask for reduced motion.
 
 ### Fixed
 - Each page now keeps its own browser tab title. Before, every page showed the home page title.
