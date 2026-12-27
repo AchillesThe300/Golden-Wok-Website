@@ -2,20 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Order | Golden Wok</title>
-<meta name="description" content="Order from Golden Wok in three steps: pick your dishes, choose pickup or delivery, then place it online or by phone. Lexington, KY.">
-<meta property="og:title" content="How to Order | Golden Wok">
-<meta property="og:description" content="Order from Golden Wok in three steps: pick your dishes, choose pickup or delivery, then place it online or by phone. Lexington, KY.">
-<meta property="og:type" content="restaurant">
-<meta property="og:image" content="https://achillesthe300.github.io/Golden-Wok-Website/images/share.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order | Golden Wok</title>
+<meta name="description" content="Order from Golden Wok in three steps: pick your dishes, choose pickup or delivery, then pay securely. Lexington, KY.">
+<meta property="og:title" content="Order | Golden Wok">
+<meta property="og:description" content="Order from Golden Wok in three steps: pick your dishes, choose pickup or delivery, then pay securely. Lexington, KY.">
+<meta property="og:image" content="https://achillesthe300.github.io/Golden-Wok-Website/images/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#8f0d16">
-<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b3171c'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f9de7a' font-family='serif'%3E%E9%87%91%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="restaurant">
+<meta name="theme-color" content="#b3171c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:ital,wght@0,400..800;1,400..800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -23,104 +22,202 @@
   "name": "Golden Wok",
   "servesCuisine": ["Chinese", "Szechuan", "Hunan", "Mandarin"],
   "telephone": "+1-859-266-0538",
-  "image": "https://achillesthe300.github.io/Golden-Wok-Website/images/share.jpg",
   "address": { "@type": "PostalAddress", "streetAddress": "3101 Richmond Road, Suite 302", "addressLocality": "Lexington", "addressRegion": "KY", "postalCode": "40509", "addressCountry": "US" },
   "hasMenu": "https://www.goldenwoklexington.com/menu",
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "11:00", "closes": "21:30" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "22:00" }
   ],
-  "paymentAccepted": "Cash, Visa, Mastercard",
   "acceptsReservations": false
 }
 </script>
 <link rel="stylesheet" href="css/site.css">
-<script src="js/data.js" defer></script>
-<script src="js/site.js" defer></script>
 </head>
-<body data-page="order">
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<p class="notice" id="notice" hidden></p>
+<body>
+<div class="edge edge-l" aria-hidden="true">
+  <span class="mote" style="left:8px;animation-delay:-1s"></span>
+  <span class="mote" style="left:30px;animation-delay:-4s;width:5px;height:5px"></span>
+  <span class="mote" style="left:52px;animation-delay:-7s"></span>
+  <span class="mote" style="left:20px;animation-delay:-9s;width:7px;height:7px"></span>
+  <span class="mote" style="left:40px;animation-delay:-5.5s;width:4px;height:4px"></span>
+</div>
+<div class="edge edge-r" aria-hidden="true">
+  <span class="mote" style="right:8px;animation-delay:-2s"></span>
+  <span class="mote" style="right:30px;animation-delay:-6s;width:5px;height:5px"></span>
+  <span class="mote" style="right:52px;animation-delay:-3s"></span>
+  <span class="mote" style="right:20px;animation-delay:-8s;width:7px;height:7px"></span>
+  <span class="mote" style="right:40px;animation-delay:-4.5s;width:4px;height:4px"></span>
+</div>
+
 <header class="site">
-  <div class="bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 48 40" width="44" height="37" aria-hidden="true"><path d="M23 3c5 5 1 8 5 12 3-1 3-4 2-6 5 4 6 9 3 13H15c-3-5 0-10 4-13 0 3 1 4 3 5 2-4-1-7 1-11Z" fill="#ff8a1f"/><path d="M4 21h40c-1 10-9 16-20 16S5 31 4 21Z" fill="#ffc53d"/><path d="M4 21h40l-.6 4H4.600Z" fill="#fff0b8"/><path d="M4 22H0" stroke="#ffc53d" stroke-width="4" stroke-linecap="round"/></svg><span>Golden Wok</span></a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-label="nav_menu_btn" aria-label="Open navigation"><span></span><span></span></button>
-    <nav id="nav">
-      <a href="menu.html" data-i18n="nav_menu">Menu</a>
+  <div class="wrap">
+    <a class="brand" href="index.html">GOLDEN <span>WOK</span></a>
+    <nav>
       <a href="about.html" data-i18n="nav_about">About</a>
-      <a href="order.html" aria-current="page" data-i18n="nav_order">How to order</a>
-      <a href="visit.html" data-i18n="nav_hours">Hours &amp; location</a>
-      <select id="lang" data-i18n-label="language" aria-label="Language">
-        <option value="en">English</option>
-        <option value="zh">中文</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-      </select>
+      <a href="menu.html" data-i18n="nav_menu">Menu</a>
+      <a href="order.html">Order</a>
+      <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
+      <a href="visit.html" data-i18n="nav_contact">Contact</a>
     </nav>
-    <button class="cart-btn" id="cart-open" type="button">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9h14l-1.6 11H6.600Z" fill="currentColor"/><path d="M5 9 8 4M19 9l-3-5M7 5.500C10 2 14 2 17 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span data-i18n="cart">Cart</span> <b id="cart-count">0</b>
-    </button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+    <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
+    <a class="btn" href="menu.html" data-i18n="order_online">Order Online</a>
   </div>
 </header>
 
-<main id="main">
-<div class="page-head">
+<main id="top">
+<section class="how" id="how">
   <div class="wrap">
-    <div>
-      <h1 data-i18n="how_t">Order in three steps</h1>
-      <p class="ctas"><a class="btn gold" href="menu.html" data-i18n="start_order">Start your order</a></p>
+    <h2 class="section-title">Order in three steps</h2>
+    <div class="how-grid">
+      <div><span class="num">1</span><h3>Pick your dishes</h3><p>Browse the menu and tap + to add each item to your order.</p></div>
+      <div><span class="num">2</span><h3>Choose pickup or delivery</h3><p>Pickup takes about 20 minutes. Delivery takes about 45 minutes.</p></div>
+      <div><span class="num">3</span><h3>Pay securely</h3><p>Finish on our secure online ordering page. Tax is added at payment.</p></div>
     </div>
-    <img class="plate" src="images/dishes/combo.svg" alt="" width="400" height="400">
+  </div>
+</section>
+
+<section class="alt" id="account">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="acc_title">Log in or create an account</h2>
+    <p class="lead" data-i18n="acc_p">Save your details for faster ordering.</p>
+    <div class="acc-grid">
+      <div class="acc-card">
+        <h3 data-i18n="acc_login_t">Returning customer?</h3>
+        <p data-i18n="acc_login_p">Log in to see your saved details.</p>
+        <a class="btn" href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="acc_login_btn">Log in</a>
+        <p class="fine"><a href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="login_forgot">Forgot password?</a></p>
+      </div>
+      <div class="acc-card acc-new">
+        <h3 data-i18n="acc_new_t">First time here?</h3>
+        <ul class="acc-list">
+          <li data-i18n="acc_b1">Save your addresses for faster checkout</li>
+          <li data-i18n="acc_b2">See your past orders</li>
+          <li data-i18n="acc_b3">Get exclusive deals and coupons</li>
+        </ul>
+        <a class="btn" href="https://www.goldenwoklexington.com/sign-in" target="_blank" rel="noopener" data-i18n="acc_btn">Create account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+</main>
+<div class="overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="panel">
+    <button class="close" type="button" data-close="cart-modal" aria-label="Close">&times;</button>
+    <h2 id="cart-title" data-i18n="cart_title">Your order</h2>
+    <div id="cart-lines"></div>
+    <div class="totals" id="cart-totals"></div>
+    <p class="fine" id="cart-empty-note"></p>
+    <p style="margin-top:16px"><button class="btn" id="go-checkout" type="button" data-i18n="checkout">Checkout</button></p>
   </div>
 </div>
-<section>
-  <ol class="wrap steps">
-    <li><img src="images/dishes/rolls.svg" alt="" width="400" height="400" loading="lazy"><h2 data-i18n="h1_t">Pick your dishes</h2><p data-i18n="h1_p">Tap a price on the menu to add it. Your order stays with you as you look around.</p></li>
-    <li><img src="images/dishes/noodles.svg" alt="" width="400" height="400" loading="lazy"><h2 data-i18n="h2_t">Choose pickup or delivery</h2><p data-i18n="h2_p">Pickup takes about 20 minutes. Delivery takes about 45.</p></li>
-    <li><img src="images/dishes/soup.svg" alt="" width="400" height="400" loading="lazy"><h2 data-i18n="h3_t">Place it with the kitchen</h2><p data-i18n="h3_p">We write up your order. You place it on our ordering page or by phone.</p></li>
-  </ol>
-</section>
-<section class="styles" id="account">
-  <div class="wrap two">
-    <div>
-      <h2 data-i18n="acc_title">Log in or create an account</h2>
-      <p class="lead" data-i18n="acc_p">Save your details for faster ordering.</p>
-      <ul class="ticks"><li data-i18n="acc_b1">Save your addresses for faster checkout</li><li data-i18n="acc_b2">See your past orders</li><li data-i18n="acc_b3">Get exclusive deals and coupons</li></ul>
-    </div>
-    <div class="acc">
-      <h3 data-i18n="acc_login_t">Returning customer?</h3>
-      <p data-i18n="acc_login_p">Log in to see your saved details.</p>
-      <a class="btn red" href="https://www.goldenwoklexington.com/login" target="_blank" rel="noopener" data-i18n="acc_login_btn">Log in</a>
-      <h3 data-i18n="acc_new_t">First time here?</h3>
-      <a class="btn plain" href="https://www.goldenwoklexington.com/sign-in" target="_blank" rel="noopener" data-i18n="acc_btn">Create account</a>
+
+<!-- Checkout -->
+<div class="overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="panel">
+    <button class="close" type="button" data-close="checkout-modal" aria-label="Close">&times;</button>
+    <div class="co-seal" aria-hidden="true">结</div>
+    <h2 id="checkout-title" data-i18n="checkout">Checkout</h2>
+    <form id="checkout-form" novalidate>
+      <div class="form-row">
+        <span class="label" data-i18n="how">How would you like it?</span>
+        <div class="radio-row">
+          <label><input type="radio" name="fulfil" value="pickup" checked><span data-i18n="pickup_opt">Pickup (about 20 min)</span></label>
+          <label><input type="radio" name="fulfil" value="delivery"><span data-i18n="delivery_opt">Delivery (about 45 min)</span></label>
+        </div>
+      </div>
+      <div class="form-row"><label for="f-name" data-i18n="f_name">Name</label><input id="f-name" autocomplete="name"></div>
+      <div class="form-row"><label for="f-phone" data-i18n="f_phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+      <div class="form-row hidden" id="addr-row"><label for="f-addr" data-i18n="f_addr">Delivery address</label><input id="f-addr" autocomplete="street-address"></div>
+      <div class="form-row">
+        <label for="f-time" data-i18n="f_when">When</label>
+        <select id="f-time">
+          <option value="asap" data-i18n="when_asap">As soon as possible</option>
+          <option value="30" data-i18n="when_30">In 30 minutes</option>
+          <option value="60" data-i18n="when_60">In 1 hour</option>
+        </select>
+      </div>
+      <div class="form-row"><label for="f-notes" data-i18n="f_notes">Special instructions (optional)</label><textarea id="f-notes" rows="2" maxlength="100"></textarea></div>
+      <div class="form-row">
+        <span class="label" data-i18n="tip_title">Tip your team</span>
+        <div class="radio-row tip-row">
+          <label><input type="radio" name="tip" value="10"><span>10%</span></label>
+          <label><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label><input type="radio" name="tip" value="20" checked><span>20%</span> <small class="rec-small" data-i18n="tip_rec">Recommended</small></label>
+          <label><input type="radio" name="tip" value="25"><span>25%</span></label>
+          <label><input type="radio" name="tip" value="custom"><span data-i18n="tip_custom">Custom</span></label>
+        </div>
+      </div>
+      <div class="form-row hidden" id="tip-custom-row"><label for="tip-custom" data-i18n="tip_amount">Tip</label><input id="tip-custom" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="form-row payment-section">
+        <span class="label">Payment</span>
+        <div class="radio-row pay-row">
+          <label><input type="radio" name="paym" value="online" checked><span>Pay online</span><small>Secure card checkout</small></label>
+          <label><input type="radio" name="paym" value="in-person"><span>Pay at pickup or delivery</span><small>Card or cash</small></label>
+        </div>
+      </div>
+      <div class="totals" id="checkout-totals"></div>
+      <p class="form-error" id="form-error"></p>
+      <p class="fine" data-i18n="pay_note">Payment is completed on the restaurant's secure online ordering page. This page does not collect card details. Tax is added at payment.</p>
+      <p><button class="btn" type="submit" id="pay-btn" data-i18n="continue_pay">Continue to payment</button></p>
+    </form>
+    <div id="thanks" class="hidden">
+      <h3 style="margin-bottom:8px;" data-i18n="summary_ready">Order summary ready</h3>
+      <p class="fine" id="copy-status"></p>
+      <textarea class="order-text" id="order-text" readonly></textarea>
+      <p><a class="btn" id="pay-link" href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="open_pay">Open ordering page to pay</a></p>
     </div>
   </div>
-</section>
+</div>
 
-<a class="next" href="index.html"><span data-i18n="next_home">Back to home</span><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-</main>
-
+<div class="continue-wrap"><a class="btn continue" href="index.html">Back to Home &rarr;</a></div>
 <footer>
-  <div class="wrap foot">
-    <div>
-      <a class="brand" href="index.html"><svg viewBox="0 0 48 40" width="44" height="37" aria-hidden="true"><path d="M23 3c5 5 1 8 5 12 3-1 3-4 2-6 5 4 6 9 3 13H15c-3-5 0-10 4-13 0 3 1 4 3 5 2-4-1-7 1-11Z" fill="#ff8a1f"/><path d="M4 21h40c-1 10-9 16-20 16S5 31 4 21Z" fill="#ffc53d"/><path d="M4 21h40l-.6 4H4.600Z" fill="#fff0b8"/><path d="M4 22H0" stroke="#ffc53d" stroke-width="4" stroke-linecap="round"/></svg><span>Golden Wok</span></a>
-      <p lang="zh" class="foot-cn">金镬中餐</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="brand">GOLDEN <span>WOK</span></div>
+        <div>3101 Richmond Road, Suite 302<br>Lexington, KY 40509</div>
+        <div><a href="tel:+18592660538">(859) 266-0538</a></div>
+         <div class="foot-hours" data-i18n="f_hrs">Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon</div>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="menu.html" data-i18n="nav_menu">Menu</a>
+        <a href="visit.html" data-i18n="f_hours">Hours</a>
+        <a href="visit.html" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="foot-col foot-links">
+        <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+        <a href="https://www.goldenwoklexington.com/coupons" target="_blank" rel="noopener" data-i18n="deals_btn">See coupons</a>
+         <a href="visit.html#reviews" data-i18n="rev_eyebrow">Reviews</a>
+      </div>
     </div>
-    <address>3101 Richmond Road, Suite 302<br>Lexington, KY 40509<br><a href="tel:+18592660538">(859) 266-0538</a></address>
-    <ul>
-      <li><a href="menu.html" data-i18n="nav_menu">Menu</a></li>
-      <li><a href="about.html" data-i18n="nav_about">About</a></li>
-      <li><a href="order.html" data-i18n="nav_order">How to order</a></li>
-      <li><a href="visit.html" data-i18n="nav_hours">Hours &amp; location</a></li>
-    </ul>
-    <ul>
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a></li>
-      <li><a href="visit.html#reviews" data-i18n="rev_title">Tell us how we did</a></li>
-      <li><a href="visit.html#faq" data-i18n="faq_title">Frequently asked</a></li>
-    </ul>
+    <div class="foot-base">&copy; <span id="year"></span> Golden Wok. <span data-i18n="rights">All rights reserved.</span></div>
   </div>
-  <p class="wrap rights">&copy; <span id="year">2026</span> Golden Wok. <span data-i18n="rights">All rights reserved.</span></p>
 </footer>
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:+18592660538" data-i18n="m_call">Call (859) 266-0538</a>
+  <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="m_order">Order online</a>
+</nav>
+
+<button class="chat-fab" id="chat-fab" type="button">Ask Golden Wok</button>
+<div class="chat-panel" id="chat-panel" hidden>
+  <div class="chat-head"><span>Golden Wok Assistant</span><button type="button" id="chat-close" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chat-log"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="Ask about our menu, hours or delivery" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script src="js/site.js"></script>
 </body>
 </html>
