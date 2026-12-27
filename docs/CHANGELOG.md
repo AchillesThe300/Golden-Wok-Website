@@ -2,33 +2,15 @@
 
 All notable changes to this project are documented here.
 
-## [2.0.0] - 2026-12-27
+## [Unreleased]
 
-A full redesign of all five pages.
-
-### Fixed
+### Fixed (ordering)
 - The button that opens the ordering page works. It was blocked, so customers could not finish an order.
-- The cart is kept when you change pages. It used to empty.
+- The cart is kept when you change pages.
 - A combination platter and the regular dish of the same name keep their own prices in the cart.
-- Prices with a "+" now show both sizes (pint and quart, or small and large). The site used to say the "+" meant priced with rice.
-- After closing on Sunday, the site says it opens Tuesday, not 11 AM the next day.
 - "Create account" opens the sign-up form. It used to open the login page.
-- The last checkout screen says clearly that the order has not reached the kitchen yet.
-
-### Added
-- An animated golden wok on the home page, and a turntable of six dishes you can spin.
-- Fifteen original dish illustrations.
-- The restaurant's own dish numbers, spicy marks, sides, drinks and sauces, and menu search.
-- A birth year box for the Chinese zodiac.
-- A holiday notice that removes itself after its last day.
-- Every phrase in all four languages, including the ones that were only in English.
-
-### Changed
-- New colors, type and layout, with one clean stylesheet in place of about 1,200 lines of overrides.
-- Menu, hours and text moved to `js/data.js`.
-- The footer link to coupons is gone, because the restaurant's coupon page is empty.
-
-## [1.1.0] - 2026-12-27
+- Items marked (+) are described correctly: they come in two sizes. The site used to say the price included rice.
+- After closing on Sunday, the site says it opens Tuesday.
 
 ### Fixed
 - Each page now keeps its own browser tab title. Before, every page showed the home page title.
