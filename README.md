@@ -123,7 +123,7 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 | `images/` | Screenshots and preview images for this README |
 | `docs/CHANGELOG.md` | A list of changes by version |
 | `docs/SECURITY.md` | How to report a security problem |
-| `LICENSE` | The license terms for the code |
+| `LICENSE`, `NOTICE` | The license terms for the code, and the required copyright notice |
 | `.github/workflows/` | Automated checks: the site build and the CodeQL security scan |
 | `.github/dependabot.yml` | Weekly updates for the tools the build uses |
 
@@ -140,3 +140,5 @@ The chat assistant runs on a Cloudflare Worker, which keeps the API key off the 
 The code is licensed under the **PolyForm Noncommercial License 1.0.0**. It allows viewing, copying and changing the code for noncommercial purposes only. Business use needs permission from the author. See [LICENSE](LICENSE).
 
 The restaurant's name, menu, recipes, photos and branding belong to Golden Wok and are not part of this license.
+
+The required copyright notice is in [NOTICE](NOTICE).
