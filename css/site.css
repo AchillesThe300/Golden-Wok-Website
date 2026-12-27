@@ -359,10 +359,7 @@
   .radio-row label:hover { border-color: var(--gold); }
   .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(230,179,37,.25); }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+  
 
   /* ---- Added: mobile action bar, map, gallery, FAQ, catering ---- */
   .mobile-bar { display: none; }
@@ -471,9 +468,7 @@
   header.site { border-bottom: 1px solid rgba(230,179,37,.55); }
   header.site .brand span { text-shadow: 0 0 14px rgba(255,200,87,.5); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .lantern, .hero::after, .hero h1, .section-title, .section-title::after { animation: none !important; }
-  }
+  
   @media (max-width: 640px) { .lantern.l3 { display: none; } .lantern { width: 42px; height: 56px; } }
 
   /* ===== Hero polish: gilt inset frame, seal halo, sheen ===== */
@@ -513,7 +508,7 @@
   }
   .faq details[open] { border-color: rgba(230,179,37,.6); box-shadow: 0 10px 26px rgba(125,15,19,.1); }
   .hero .kicker { color: #f9de7a; }
-  @media (prefers-reduced-motion: reduce) { .menu-card h3, .order-band h2 { animation: none !important; } }
+  
 
 
 /* ===== Hover: cards grow and tilt in 3D ===== */
@@ -834,10 +829,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -28px); } }
   .hero::before { animation: float 12s ease-in-out infinite, glowMove 9s ease-in-out infinite alternate; }
   @keyframes glowMove { from { left: -120px; } to { left: 60px; } }
-  @media (prefers-reduced-motion: reduce) {
-    .hero .spark { animation: none; opacity: .5; }
-    .hero::before { animation: none; }
-  }
+  
 /* ===== 3D: rotating gold coin ring behind the hero ===== */
   .hero { perspective: 1200px; }
   .hero .kicker, .hero h1, .hero p, .hero .actions, .hero .open-pill, .hero .seal, .hero .lny-wrap { position: relative; z-index: 1; }
@@ -855,7 +847,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   }
   @keyframes spin3d { from { transform: rotateX(-12deg) rotateY(0deg); } to { transform: rotateX(-12deg) rotateY(360deg); } }
   @media (max-width: 640px) { .coin { transform: rotateY(var(--a)) translateZ(150px); width: 52px; height: 52px; left: -26px; top: -26px; font-size: 1.2rem; } }
-  @media (prefers-reduced-motion: reduce) { .orbit3d { animation: none; } }
+  
 /* ===== Hero title: gold accent on Wok ===== */
   .hero h1 .wok {
     color: #f9de7a !important; -webkit-text-fill-color: #f9de7a !important;
@@ -880,7 +872,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   .coin:nth-child(3n) { animation-duration: 2.6s, 6s; animation-delay: -0.5s, -3s; }
   @keyframes coinBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
   @keyframes coinSpin { to { rotate: 360deg; } }
-  @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
+  
 /* ===== Fortune cookie: glow, wobble, nicer fortune card ===== */
   .hero .cookie-btn { position: relative; isolation: isolate; }
   .hero .cookie-btn::before {
@@ -907,7 +899,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
     box-shadow: 0 18px 36px rgba(0,0,0,.3), inset 0 0 0 4px rgba(255,241,207,.6);
   }
   .hero .fortune-text { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.22rem; line-height: 1.5; color: #7d0f13; }
-  @media (prefers-reduced-motion: reduce) { .hero .cookie-btn::before, .hero .cookie-btn svg { animation: none; } }
+  
 /* ===== Hero: bolder ===== */
   .hero {
     background:
@@ -958,7 +950,7 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
   }
   @keyframes sparkDrift { from { background-position: 0 0, 40px 60px, 90px 20px; } to { background-position: 0 -1510px, 40px -1560px, 90px -1420px; } }
   @media (max-width: 900px) { .edge { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .edge .mote { animation: none; } .edge .lantern.edge-lantern { animation: none; } }
+  
 /* ===== Header: keep Order Online on the same row ===== */
   header.site .wrap { flex-wrap: nowrap; max-width: 1240px; gap: 12px; }
   header.site nav a { margin-left: 12px; font-size: .8rem; letter-spacing: .5px; }
@@ -1061,3 +1053,51 @@ html[lang="zh"] body, html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3
 .lantern.l3 { animation-delay: -4s !important; }
 .lantern.l4 { animation-delay: -1s !important; }
 .lantern.l5 { animation-delay: -3.5s !important; }
+
+/* Visual polish: softer depth, gentle hover lift, refined headings and focus rings */
+.menu-card, .zodiac-item, .cuisine, .pillar, .trust-row > div {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.menu-card:hover, .zodiac-item:hover, .cuisine:hover, .pillar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(125, 15, 19, .16);
+}
+.btn { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(125, 15, 19, .25); }
+.btn:active { transform: translateY(0); }
+section h2 {
+  position: relative;
+  letter-spacing: .3px;
+}
+section h2::after {
+  content: "";
+  display: block;
+  width: 56px; height: 3px;
+  margin: 14px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #e6b325, transparent);
+}
+:focus-visible { outline: 3px solid #e6b325; outline-offset: 3px; border-radius: 6px; }
+
+
+/* ===== More motion: always on ===== */
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes lanternBob { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes heroGlow { 0%,100% { filter: drop-shadow(0 0 8px rgba(249,222,122,.25)); } 50% { filter: drop-shadow(0 0 26px rgba(249,222,122,.9)); } }
+@keyframes ctaPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(249,222,122,.6); } 70% { box-shadow: 0 0 0 16px rgba(249,222,122,0); } }
+@keyframes headLine { 0% { background-position: -120% 0; } 100% { background-position: 220% 0; } }
+@keyframes cardFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+.menu-card, .zodiac-item, .cuisine, .pillar, .card, .rev-card {
+  animation: riseIn .8s cubic-bezier(.2,.7,.2,1) both;
+}
+.menu-grid > :nth-child(3n+2), .zodiac-grid > :nth-child(3n+2), .cards > :nth-child(3n+2) { animation-delay: .12s; }
+.menu-grid > :nth-child(3n), .zodiac-grid > :nth-child(3n), .cards > :nth-child(3n) { animation-delay: .24s; }
+
+.lantern, .hero .lantern { animation: lanternSwing 3.6s ease-in-out infinite, lanternBob 5s ease-in-out infinite !important; }
+.hero h1 .wok { animation: heroGlow 3s ease-in-out infinite; }
+.hero .actions .btn:first-child { animation: ctaPulse 2.4s ease-out infinite; }
+section h2::after { background-size: 200% 100%; animation: headLine 4s linear infinite; background-image: linear-gradient(90deg, transparent 30%, #f9de7a 50%, transparent 70%); background-color: transparent; }
+.zodiac-item:hover, .menu-card:hover { animation-play-state: paused; }
+.pillar:nth-child(odd) { animation: riseIn .8s both, cardFloat 6s ease-in-out infinite; }
+.btn:hover { animation: none; }
