@@ -1101,3 +1101,12 @@ section h2::after { background-size: 200% 100%; animation: headLine 4s linear in
 .zodiac-item:hover, .menu-card:hover { animation-play-state: paused; }
 .pillar:nth-child(odd) { animation: riseIn .8s both, cardFloat 6s ease-in-out infinite; }
 .btn:hover { animation: none; }
+
+/* Visitors who ask their device for less motion get a still page. Content stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

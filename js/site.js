@@ -36,7 +36,6 @@ const I18N = {
     cat_eyebrow: "Groups & events", cat_title: "Feeding a crowd?",
     cat_p: "Planning a family dinner, office lunch or party? Call us at (859) 266-0538 to talk through large orders before you come in.",
     gal_eyebrow: "Gallery", gal_title: "A look inside", tile1: "Dish photo", tile2: "Open kitchen", tile3: "Dining room", tile4: "Our team",
-    gal_note: "Replace these placeholder tiles with real photos of your food, kitchen and dining room.",
     faq_eyebrow: "Questions", faq_title: "Frequently asked",
     q1: "Do you deliver?", a1: "Yes. Delivery is available within 4 miles for a $3 fee, with a $15 minimum order. Pickup is also available.",
     q2: "How long does it take?", a2: "Pickup is about 20 minutes and delivery is about 45 minutes. Times can change during busy periods.",
@@ -103,7 +102,6 @@ const I18N = {
     cat_eyebrow: "团体与活动", cat_title: "人数较多？",
     cat_p: "家庭聚餐、办公午餐或派对？请致电 (859) 266-0538，来店前提前沟通大额订单。",
     gal_eyebrow: "图集", gal_title: "店内一瞥", tile1: "菜品照片", tile2: "开放式厨房", tile3: "用餐区", tile4: "我们的团队",
-    gal_note: "请将这些占位图替换为您餐厅菜品、厨房和用餐区的真实照片。",
     faq_eyebrow: "常见问题", faq_title: "常见问题解答",
     q1: "提供外送吗？", a1: "提供外送。4 英里范围内收取 $3 外送费，最低消费 $15。也可以自取。",
     q2: "需要多长时间？", a2: "自取约 20 分钟，外送约 45 分钟。高峰期时间可能延长。",
@@ -170,7 +168,6 @@ const I18N = {
     cat_eyebrow: "Grupos y eventos", cat_title: "¿Cocinando para un grupo?",
     cat_p: "¿Planea una cena familiar, un almuerzo de oficina o una fiesta? Llámenos al (859) 266-0538 para organizar pedidos grandes antes de venir.",
     gal_eyebrow: "Galería", gal_title: "Un vistazo al interior", tile1: "Foto de platillo", tile2: "Cocina abierta", tile3: "Comedor", tile4: "Nuestro equipo",
-    gal_note: "Reemplace estos espacios con fotos reales de su comida, cocina y comedor.",
     faq_eyebrow: "Preguntas", faq_title: "Preguntas frecuentes",
     q1: "¿Hacen entregas a domicilio?", a1: "Sí. La entrega cubre un radio de 4 millas con un cargo de $3 y un pedido mínimo de $15. También hay recogida.",
     q2: "¿Cuánto tarda?", a2: "La recogida tarda unos 20 minutos y la entrega unos 45 minutos. Pueden variar en horas pico.",
@@ -237,7 +234,6 @@ const I18N = {
     cat_eyebrow: "Groupes et événements", cat_title: "Vous nourrissez une foule ?",
     cat_p: "Dîner de famille, déjeuner de bureau ou fête ? Appelez-nous au (859) 266-0538 pour organiser les grosses commandes avant de venir.",
     gal_eyebrow: "Galerie", gal_title: "Un aperçu de l'intérieur", tile1: "Photo de plat", tile2: "Cuisine ouverte", tile3: "Salle à manger", tile4: "Notre équipe",
-    gal_note: "Remplacez ces espaces réservés par de vraies photos de vos plats, de votre cuisine et de votre salle.",
     faq_eyebrow: "Questions", faq_title: "Questions fréquentes",
     q1: "Livrez-vous ?", a1: "Oui. La livraison est disponible dans un rayon de 4 milles, avec des frais de 3 $ et une commande minimum de 15 $. Le retrait à emporter est aussi possible.",
     q2: "Combien de temps cela prend-il ?", a2: "Le retrait prend environ 20 minutes et la livraison environ 45 minutes. Les délais peuvent varier aux heures de pointe.",
@@ -699,8 +695,20 @@ function N(name) {
   if (!e) return name;
   return LANG === "zh" ? e[0] : LANG === "es" ? e[1] : name;
 }
-function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+// Opening a dialog moves focus into it. Closing it returns focus to the control that opened it.
+let MODAL_OPENER = null;
+function openModal(id) {
+  const m = document.getElementById(id);
+  MODAL_OPENER = document.activeElement;
+  m.classList.add("open");
+  const first = m.querySelector("button, input, select, textarea");
+  if (first) first.focus();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  if (MODAL_OPENER && document.contains(MODAL_OPENER) && MODAL_OPENER.offsetParent !== null) MODAL_OPENER.focus();
+  MODAL_OPENER = null;
+}
 
 // ================= Menu =================
 function renderMenu() {
@@ -828,9 +836,20 @@ function renderHours() {
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
-  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
-  document.querySelectorAll(".menu-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === CURRENT_TAB));
-  document.title = LANG === "zh" ? "金镬中餐 Golden Wok | 列克星敦" : LANG === "es" ? "Golden Wok | Restaurante chino | Lexington, KY" : "Golden Wok | Chinese Restaurant | Lexington, KY";
+  document.querySelectorAll(".lang button").forEach(b => {
+    const on = b.dataset.lang === LANG;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  document.querySelectorAll(".menu-tabs button").forEach(b => {
+    const on = b.dataset.tab === CURRENT_TAB;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  // Only the home page has translated titles. Other pages keep their own title.
+  if (document.querySelector(".hero")) {
+    document.title = LANG === "zh" ? "金镬中餐 Golden Wok | 列克星敦" : LANG === "es" ? "Golden Wok | Restaurante chino | Lexington, KY" : "Golden Wok | Chinese Restaurant | Lexington, KY";
+  }
   // Each renderer only applies on the pages that contain its section.
   [renderMenu, renderHours, renderOpen, updateCart].forEach(fn => { try { fn(); } catch (err) { /* section not on this page */ } });
   const cm = document.getElementById("checkout-modal");
@@ -860,6 +879,10 @@ document.getElementById("cart-lines").addEventListener("click", e => {
 });
 document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
 document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o) closeModal(o.id); }));
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".overlay.open").forEach(o => closeModal(o.id));
+});
 document.getElementById("go-checkout").addEventListener("click", () => {
   closeModal("cart-modal");
   document.getElementById("checkout-form").hidden = false;
@@ -915,42 +938,6 @@ setInterval(() => { computeOpen(); renderOpen(); }, 60000);
 // Language strings only: the 3D/tilt and reveal effects are not touched here.
 applyLang();
 
-(function () {
-  var TIP_PCT = 20;
-  function tipAmount() { return subtotal() * TIP_PCT / 100; }
-  updateCheckoutTotals = function () {
-    var delivery = fulfilment() === "delivery";
-    document.getElementById("addr-row").classList.toggle("hidden", !delivery);
-    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = tipAmount();
-    document.getElementById("checkout-totals").innerHTML =
-      '<div><span>' + T("subtotal") + '</span><span>' + money(sub) + '</span></div>' +
-      (fee ? '<div><span>' + T("delivery_fee") + '</span><span>' + money(fee) + '</span></div>' : '') +
-      '<div><span>' + T("tip_amount") + ' (' + TIP_PCT + '%)</span><span>' + money(tip) + '</span></div>' +
-      '<div class="grand"><span>' + T("est_total") + '</span><span>' + money(sub + fee + tip) + '</span></div>';
-  };
-  orderText = function () {
-    var delivery = fulfilment() === "delivery";
-    var timeSel = document.getElementById("f-time");
-    var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = tipAmount();
-    var lines = ["GOLDEN WOK ORDER", "Type: " + (delivery ? "Delivery" : "Pickup"), "Name: " + field("f-name"), "Phone: " + field("f-phone")];
-    if (delivery) lines.push("Address: " + field("f-addr"));
-    lines.push("When: " + ({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value], "", "Items:");
-    CART.forEach(function (c) { lines.push("- " + c.qty + " x " + c.name + (c.plus ? " (+)" : "") + " @ " + money(c.price) + " = " + money(c.price * c.qty)); });
-    lines.push("", "Subtotal: " + money(sub));
-    if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
-    lines.push("Tip (" + TIP_PCT + "%): " + money(tip));
-    lines.push("Estimated total (before tax): " + money(sub + fee + tip));
-    var notes = field("f-notes");
-    if (notes) lines.push("Notes: " + notes);
-    return lines.join("\n");
-  };
-  document.querySelectorAll('input[name="tip"]').forEach(function (r) {
-    r.addEventListener('change', function () { TIP_PCT = Number(r.value); updateCheckoutTotals(); });
-  });
-  document.querySelectorAll('input[name="fulfil"]').forEach(function (r) {
-    r.addEventListener('change', updateCheckoutTotals);
-  });
-})();
 (function () {
   var TIP_STATE = { mode: 'pct', pct: 20 };
   function currentTip() {
@@ -1157,6 +1144,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var hero = document.querySelector('.hero');
   if (!hero || !window.matchMedia('(hover: hover)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var orbit = hero.querySelector('.orbit3d');
   var items = hero.querySelectorAll('.lantern, .spark');
   hero.addEventListener('pointermove', function (e) {

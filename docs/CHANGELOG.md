@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Fixed
+- Each page now keeps its own browser tab title. Before, every page showed the home page title.
+- Removed the internal "replace these placeholder tiles" note from the gallery, which visitors could see.
+- Removed the unused tip calculator code that was replaced by the checkout tip logic.
+
+### Changed
+- Each page has its own search and share description, with a share image and a favicon.
+- Escape closes the cart and checkout windows. Focus moves into the window when it opens and returns to the button that opened it.
+- Language and menu category buttons report their selected state to screen readers.
+- Motion is turned off for visitors whose devices ask for reduced motion, and the hero pointer effect is skipped for them.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added
