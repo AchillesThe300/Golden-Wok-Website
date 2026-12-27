@@ -52,11 +52,13 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 | **Five pages** | Home, About, Menu, Visit and Order, with Continue buttons between them |
 | **Live status** | Open or closed right now, based on Eastern Time |
 | **Menu** | Category tabs and an add-to-cart button on every item |
-| **Checkout** | Pickup or delivery, with a tip option |
+| **Checkout** | Pickup or delivery, with a tip option. Escape closes the cart and checkout, and focus returns to the button that opened them |
 | **Visit** | Hours, location, directions, a map and a photo gallery |
 | **Reviews** | Links to Google and Yelp |
 | **Chat assistant** | Answers questions about hours, the menu and ordering |
 | **Lunar New Year** | A live countdown and a fortune cookie |
+| **Motion** | Sections fade in as you scroll, adding an item sends a gold dot to the cart, and everything calms down for visitors who ask for reduced motion |
+| **Accessibility** | Keyboard-friendly dialogs, selected-state labels on the language and menu buttons, and a favicon |
 
 ---
 
@@ -89,6 +91,8 @@ Then open http://localhost:8000 in your browser.
 | Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
 | Opening hours | The `HOURS` array in `js/site.js` and the JSON-LD block in `<head>` of each page. Change both. |
 | Page layout and colors | `css/site.css` and the page's `.html` file |
+| Motion (scroll reveals, cart animation) | The "More motion" section at the end of `css/site.css`, and the last block of `js/site.js`. Motion is skipped for visitors who ask for reduced motion. |
+| Search and share text for a page | The `<meta>` tags in the `<head>` of that page |
 | Gallery photos | Replace the placeholder tiles on `visit.html` with real photos |
 
 ---
