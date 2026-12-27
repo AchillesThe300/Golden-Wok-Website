@@ -107,9 +107,9 @@
   }
   function toss(h) { tossAt = clock; thrown = false; hard = h; if (h) heat = 1; }
 
-  let clock = 0, last = 0, seen = true, next = .5;
+  let clock = 0, last = 0, seen = true, next = .5, running = false;
   function frame(now) {
-    if (!seen || document.hidden) { last = 0; return; }
+    if (!seen || document.hidden) { last = 0; running = false; return; }
     const dt = last ? Math.min(.034, (now - last) / 1000) : .016; last = now; clock += dt;
     if (clock > next) { toss(false); next = clock + 2.7; }
     const t = clock - tossAt, [r, y] = pose(t), tr = `translate(0 ${y.toFixed(1)}) rotate(${r.toFixed(2)})`;
@@ -128,7 +128,7 @@
     btn.hidden = true; return;
   }
   btn.addEventListener("click", () => { toss(true); next = clock + 2.9; });
-  const wake = () => { if (!last) requestAnimationFrame(frame); };
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(hero);
   document.addEventListener("visibilitychange", wake);
 })();
