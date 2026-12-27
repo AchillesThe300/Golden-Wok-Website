@@ -1104,7 +1104,7 @@ section h2::after { background-size: 200% 100%; animation: headLine 4s linear in
 
 /* Visitors who ask their device for less motion get a still page. Content stays visible. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *, *::before, *::after, .hero .lantern:is(.l1, .l2, .l3, .l4, .l5) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

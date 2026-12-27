@@ -686,7 +686,8 @@ function saveCart() {
 }
 const ITEMS = [];
 let LANG = (() => {
-  const saved = localStorage.getItem("gw_lang");
+  let saved = null;
+  try { saved = localStorage.getItem("gw_lang"); } catch (_) { /* storage is blocked: use the browser language */ }
   if (saved && I18N[saved]) return saved;
   const nav = (navigator.language || "en").slice(0, 2);
   return I18N[nav] ? nav : "en";
@@ -874,7 +875,7 @@ function applyLang() {
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.lang;
-  localStorage.setItem("gw_lang", LANG);
+  try { localStorage.setItem("gw_lang", LANG); } catch (_) { /* storage is blocked */ }
   applyLang();
 }));
 
