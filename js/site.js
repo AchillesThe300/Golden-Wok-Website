@@ -789,6 +789,8 @@ function showDish(name) {
   document.querySelectorAll(".item.found").forEach(i => i.classList.remove("found"));
   void item.offsetWidth;
   item.classList.add("found");
+  clearTimeout(showDish.timer);
+  showDish.timer = setTimeout(() => item.classList.remove("found"), 2700);
 }
 document.querySelectorAll(".fav-card").forEach(card => card.addEventListener("click", e => {
   e.preventDefault();
