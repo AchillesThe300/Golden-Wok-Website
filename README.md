@@ -59,30 +59,33 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 
 | | |
 |:---|:---|
-| **Menu and cart** | Category tabs, an add-to-cart button on every item, and a live cart count |
+| **The wok** | A golden wok on the home page that tosses by itself, and harder when you tap it |
+| **The turntable** | A spinning table of six dishes. Drag it, tap a plate, or use the arrows |
+| **Menu and cart** | 173 items with the restaurant's own dish numbers, both sizes, spicy marks and a search box. The cart is kept while you move between pages |
 | **Checkout** | Pickup or delivery, a tip of 10, 15, 20 or 25 percent (or a custom amount), and a clear total |
 | **Four languages** | English, 中文, Español and Français. The choice is remembered on the device |
-| **Live status** | "Open now" or "Closed now" on the home page, based on Eastern Time |
-| **Lunar New Year** | A live countdown to February 6, 2027, and a fortune cookie to crack |
-| **Chinese zodiac** | All twelve signs, with the current year and the next year highlighted |
+| **Live status** | Open or closed right now, and when the doors open next, based on Eastern Time |
+| **Lunar New Year** | A countdown to the next new year (dates set through 2032) and a fortune cookie to crack |
+| **Chinese zodiac** | Enter a birth year to find your animal |
+| **Holiday notice** | A message across the top of every page that disappears by itself after its last day |
 | **Visit page** | Hours, a map, a gallery section, frequently asked questions and reviews |
 | **Chat assistant** | Answers questions about hours, the menu, delivery and ordering |
-| **Motion** | Sections fade in on scroll and adding an item sends a gold dot to the cart |
+| **Motion** | Swaying lanterns, plates that roll into place, and a dish that flies to the cart when you add it |
 | **Accessibility** | Keyboard-friendly dialogs, selected states announced to screen readers, and reduced motion respected |
 
 ---
 
 ## How ordering works
 
-Checkout builds the order summary from what the customer chose. The summary is copied to the clipboard, and the customer finishes on the restaurant's ordering page or pays at pickup or delivery.
+Checkout writes up the order with dish numbers and sizes and copies it to the clipboard. **It does not send the order to the kitchen.** The last screen says so, and the customer then places the order on the restaurant's ordering page or by phone.
 
 ```mermaid
 flowchart LR
     A["Build the order<br>from the menu"] --> B["Checkout<br>pickup or delivery, tip"]
-    B --> C["Order summary copied<br>to the clipboard"]
-    C --> D{"How do they pay?"}
+    B --> C["Order written up<br>and copied"]
+    C --> D{"Place it"}
     D -->|"Online"| E["Ordering page<br>goldenwoklexington.com"]
-    D -->|"At pickup or delivery"| F["Card or cash<br>at the restaurant"]
+    D -->|"By phone"| F["Call the restaurant"]
 ```
 
 The website never collects or stores card details.
@@ -108,7 +111,8 @@ flowchart LR
 | Layer | Tools |
 |:---|:---|
 | **Pages** | HTML5, CSS3 and vanilla JavaScript. There is no build step. |
-| **Typography** | Playfair Display and Noto Sans SC from Google Fonts |
+| **Typography** | Caprasimo, Figtree and Noto Sans SC from Google Fonts |
+| **Artwork** | Original SVG illustrations. No stock photos. |
 | **Hosting** | GitHub Pages, published from `main` |
 | **Chat backend** | Cloudflare Worker calling the Anthropic API |
 | **Checks** | Jekyll build workflow, CodeQL code scanning, and Dependabot for GitHub Actions |
@@ -119,9 +123,9 @@ flowchart LR
 
 | Page | What it covers |
 |:---|:---|
-| **Home** (`index.html`) | Hero, open status, Lunar New Year countdown and fortune cookie |
+| **Home** (`index.html`) | The wok, open status, the dish turntable, Lunar New Year, hours and address |
 | **About** (`about.html`) | The restaurant's story, cuisines and the Chinese zodiac |
-| **Menu** (`menu.html`) | Featured dishes, the full menu with category tabs, and the cart |
+| **Menu** (`menu.html`) | The full menu with search and a category bar that follows you |
 | **Visit** (`visit.html`) | Hours, map and directions, gallery, FAQ and reviews |
 | **Order** (`order.html`) | Three steps to order and links to the restaurant's account pages |
 
@@ -143,16 +147,18 @@ Then open http://localhost:8000 in your browser.
 
 | To change | Edit this |
 |:---|:---|
-| Menu items and prices | The `MENU` object in `js/site.js` |
-| Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
-| Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
-| Opening hours | Change all of these together: the `HOURS` array and the closing times in `computeOpen()` in `js/site.js`, the footer hours (`f_hrs`) in `I18N`, the `openingHoursSpecification` block in each page's `<head>`, and the hours in the `SYSTEM` prompt in `backend/chat-worker.js` |
-| Lunar New Year date | The countdown target in `js/site.js` and the text in `index.html` |
+| Menu items, prices and sizes | `MENU` in `js/data.js` |
+| Dish names in other languages | `NAMES` in `js/data.js` |
+| Text in each language | `I18N` in `js/data.js` (`en`, `zh`, `es`, `fr`) |
+| Holiday notice | `NOTICE` in `js/data.js`. Set the last day and the message. |
+| Opening hours | `HOURS` in `js/data.js`, the `openingHoursSpecification` block in each page's `<head>`, and the hours in the `SYSTEM` prompt in `backend/chat-worker.js` |
+| Delivery fee and minimum | `DELIVERY_FEE` and `DELIVERY_MIN` in `js/data.js`, and the sentences that mention them in `I18N` |
+| Lunar New Year dates | `LUNAR` in `js/data.js` |
+| Dishes on the turntable | `TABLE` in `js/site.js` |
 | Gallery photos | The placeholder tiles on `visit.html` |
-| Page layout and colors | `css/site.css` and the page's `.html` file |
-| Motion | The "More motion" section and the phone rules at the end of `css/site.css`, and the last block of `js/site.js`. Visitors who ask for reduced motion see none of it. |
+| Colors and fonts | The variables at the top of `css/site.css` |
 | Search and share text | The `<meta>` tags in the `<head>` of each page |
-| Share image | `images/preview.jpg` |
+| Share image | `images/share.jpg` (1200 by 630) |
 
 ---
 
@@ -172,7 +178,7 @@ Then open http://localhost:8000 in your browser.
 | `ALLOWED_ORIGIN` | No | The only website allowed to use the Worker, such as `https://achillesthe300.github.io`. If you leave it out, any website can use it. |
 | `MODEL` | No | The model name. The default is `claude-haiku-5-5`. |
 
-3. Update the `ENDPOINT` address in `js/site.js` so the chat box connects to your Worker.
+3. Update the `CHAT_URL` address in `js/site.js` so the chat box connects to your Worker.
 
 > **Never put API keys in the repository.**
 
@@ -190,9 +196,12 @@ Then open http://localhost:8000 in your browser.
 ├── visit.html               Hours, location, gallery, FAQ, reviews
 ├── order.html               How to order and account links
 ├── css/site.css             Styles shared by all pages
-├── js/site.js               Menu, language, cart, hours, checkout and chat
+├── js/data.js               Menu, hours, notices and all text. Edit this one.
+├── js/site.js               Language, cart, checkout, hours, turntable and chat
+├── js/wok.js                The animated wok on the home page
 ├── backend/chat-worker.js   Cloudflare Worker for the chat assistant
-├── images/                  Preview images for this README and social sharing
+├── images/dishes/           Dish illustrations
+├── images/                  Icon, share image and README previews
 ├── docs/                    Changelog and security policy
 ├── .github/                 Build and CodeQL workflows, Dependabot
 ├── LICENSE and NOTICE       License terms and the required copyright notice
