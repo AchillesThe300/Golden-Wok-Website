@@ -1110,3 +1110,17 @@ section h2::after { background-size: 200% 100%; animation: headLine 4s linear in
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== More motion: scroll reveals, chat and FAQ entrances ===== */
+@keyframes revealUp { from { opacity: 0; transform: translateY(24px); } }
+.js-motion .reveal-target { opacity: 0; }
+.js-motion .reveal-target.in { opacity: 1; animation: revealUp .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s) backwards; }
+.chat-panel:not([hidden]) { animation: rise .4s cubic-bezier(.2,.7,.2,1) backwards; }
+.faq details[open] p { animation: revealUp .45s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* Gold dot that flies from the + button to the cart when an item is added */
+.fly-dot {
+  position: fixed; z-index: 200; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  pointer-events: none; background: radial-gradient(circle at 30% 30%, #fff3c4, #e6b325 60%, #b8860b);
+  box-shadow: 0 0 14px rgba(249,222,122,.9);
+}

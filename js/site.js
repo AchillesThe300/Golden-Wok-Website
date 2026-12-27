@@ -1166,3 +1166,46 @@ document.addEventListener('click', function (e) {
     items.forEach(function (el) { el.style.translate = '0px 0px'; });
   });
 })();
+
+// ================= More motion (skipped for visitors who ask for reduced motion) =================
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 1. Sections and cards fade up as they scroll into view, in a short stagger.
+  var REVEAL = '.section-title, .lead, .fav-card, .how-grid > div, .faq details, .map-link, .acc-card, .promo, .gallery .tile, .trust-row > div';
+  var targets = Array.prototype.slice.call(document.querySelectorAll(REVEAL));
+  if ('IntersectionObserver' in window && targets.length) {
+    document.documentElement.classList.add('js-motion');
+    targets.forEach(function (el, i) {
+      el.classList.add('reveal-target');
+      el.style.setProperty('--d', ((i % 4) * 0.08) + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  // 2. Adding an item sends a gold dot from the + button toward the cart.
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest && e.target.closest('.add-btn');
+    var cartBtn = document.getElementById('cart-open');
+    if (!add || !cartBtn) return;
+    var from = add.getBoundingClientRect(), to = cartBtn.getBoundingClientRect();
+    var fx = from.left + from.width / 2, fy = from.top + from.height / 2;
+    var dx = (to.left + to.width / 2) - fx, dy = (to.top + to.height / 2) - fy;
+    var dot = document.createElement('span');
+    dot.className = 'fly-dot';
+    dot.style.left = fx + 'px';
+    dot.style.top = fy + 'px';
+    document.body.appendChild(dot);
+    var anim = dot.animate([
+      { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+      { transform: 'translate(' + (dx * 0.5) + 'px, ' + (dy * 0.5 - 70) + 'px) scale(1.15)', opacity: 1, offset: 0.45 },
+      { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(.35)', opacity: 0.3 }
+    ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' });
+    anim.onfinish = function () { dot.remove(); };
+  });
+})();

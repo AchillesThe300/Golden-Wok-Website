@@ -9,6 +9,11 @@ All notable changes to this project are documented here.
 - Removed the internal "replace these placeholder tiles" note from the gallery, which visitors could see.
 - Removed the unused tip calculator code that was replaced by the checkout tip logic.
 
+### Added
+- Sections, the FAQ, gallery tiles and the trust bar fade up as they scroll into view.
+- Adding an item sends a small gold dot from its + button to the cart.
+- The chat panel and FAQ answers animate when they open.
+
 ### Changed
 - Each page has its own search and share description, with a share image and a favicon.
 - Escape closes the cart and checkout windows. Focus moves into the window when it opens and returns to the button that opened it.
