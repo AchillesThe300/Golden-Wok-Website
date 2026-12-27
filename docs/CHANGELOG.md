@@ -14,7 +14,12 @@ All notable changes to this project are documented here.
 - Adding an item sends a small gold dot from its + button to the cart.
 - The chat panel and FAQ answers animate when they open.
 
+### Restored
+- The About page shows its three pillar cards again (Cooked to order, Open kitchen, Four regional styles). They were missing from the page.
+
 ### Changed
+- On phones the chat button is a small icon, so it no longer covers menu items and buttons.
+- The About pillars fit the phone screen. They used to push the page sideways.
 - Each page has its own search and share description, with a share image and a favicon.
 - Escape closes the cart and checkout windows. Focus moves into the window when it opens and returns to the button that opened it.
 - Language and menu category buttons report their selected state to screen readers.
