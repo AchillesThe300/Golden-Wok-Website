@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (3D pictures)
+- Moving 3D models: the seal, lanterns and coins, a fortune cookie that breaks open, the four guest favorites on steaming plates, all twelve zodiac animals, and small pictures on the cards.
+- Moving the mouse across a dish turns the plate.
+- They load just before they are needed. If one cannot load, the flat version stays. They hold still for visitors who ask for less motion.
+
+### Fixed (Hours page)
+- The page no longer jumps while the hours table fills in.
+
 ### Added (motion)
 - Fireworks over the welcome. Tapping the red background sends one up.
 - An entrance: the lanterns drop in, the seal stamps down and the name lands letter by letter.

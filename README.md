@@ -122,6 +122,7 @@ A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same fil
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
 | **Glass look** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch it off, remove those two lines from each page |
 | **Fireworks and other motion** | [`css/motion.css`](css/motion.css) and [`js/motion.js`](js/motion.js). To switch it off, remove those two lines from each page |
+| **3D pictures** | [`css/3d.css`](css/3d.css) and [`js/3d.js`](js/3d.js), with the pictures in [`images/3d/`](images/3d). To switch them off, remove those two lines from each page and the flat versions come back |
 
 </details>
 
@@ -161,14 +162,16 @@ Then open http://localhost:8000.
 ├── css/
 │   ├── site.css             Layout, colors and type
 │   ├── glass.css            Frosted-glass look and what drifts behind it
-│   └── motion.css           Entrances, page changes and touch feedback
+│   ├── motion.css           Entrances, page changes and touch feedback
+│   └── 3d.css               3D pictures
 ├── js/
 │   ├── hours.js             Opening hours
 │   ├── site.js              Menu, languages, cart, checkout and chat
 │   ├── glass.js             Drifting pieces, moving light and card tilt
-│   └── motion.js            Fireworks, coin bursts and the scroll lantern
+│   ├── motion.js            Fireworks, coin bursts and the scroll lantern
+│   └── 3d.js                3D dishes, cookie, coins, lanterns and zodiac animals
 ├── backend/chat-worker.js   Cloudflare Worker behind the chat assistant
-├── images/                  Pictures for this page and for link previews
+├── images/                  Pictures for this page and for link previews, and the 3D pictures
 ├── docs/                    Changelog and security policy
 └── .github/                 Build check, CodeQL and Dependabot
 ```
@@ -182,6 +185,7 @@ Then open http://localhost:8000.
 
 - The page measures its own frame rate after loading and while scrolling. If it struggles, it switches to a lighter version with no live blur.
 - Phones get fewer live blurs from the start, and only the pieces on screen move.
+- Each 3D picture loads just before it scrolls into view, and only the ones on screen move.
 - Fireworks play only while the welcome is on screen, and not on devices that struggle.
 - Text contrast on the glass was measured while the pieces drift behind it.
 - Device settings for reduced motion, reduced transparency and high contrast are respected.

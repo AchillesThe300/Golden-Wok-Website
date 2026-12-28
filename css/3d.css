@@ -1,0 +1,76 @@
+/* 3D pictures: the seal, lanterns, coins, dishes, zodiac animals and more. Works together with js/3d.js.
+   To switch them off, remove both lines from each page. The flat versions come back by themselves. */
+
+/* Each picture is a strip of frames, side by side, seen through a window one frame wide.
+   The strip slides along one frame at a time. Only transform moves, so the graphics chip does the work. */
+.d3 { display: block; position: relative; flex: none; overflow: hidden; width: var(--w); aspect-ratio: var(--ratio); margin: 0 auto; pointer-events: none; }
+.d3 > em {
+  position: absolute; left: 0; top: 0; width: calc(var(--frames) * 100%); height: 100%; background: 0 0 / 100% 100% no-repeat;
+  transform: translateX(calc(var(--rest, 0) * -100%));
+  animation: turn3d var(--time) steps(var(--frames), jump-none) infinite var(--way, normal) paused;
+}
+.d3.on > em { animation-play-state: running; }
+.d3.once > em { animation-iteration-count: 1; animation-fill-mode: both; }
+.d3.held > em { animation: none; }   /* turned by the mouse */
+@keyframes turn3d { from { transform: translateX(0); } to { transform: translateX(calc(100% / var(--frames) - 100%)); } }
+@media (prefers-reduced-motion: reduce) { .d3 > em { animation: none !important; } }
+
+/* The flat version underneath steps aside once the 3D picture has loaded.
+   data-has3d is there from the start, so the space is ready and nothing jumps. */
+.is3d { background: none !important; box-shadow: none !important; border-color: transparent !important; color: transparent !important; font-size: 0 !important; line-height: 0 !important; text-shadow: none !important; }
+.is3d::before, .is3d::after { display: none !important; }
+.is3d > :not(.d3) { visibility: hidden; position: absolute; }
+
+/* ---------- Welcome ---------- */
+/* The seal keeps its old space and the 3D one reaches past it, so nothing below moves */
+.hero .seal.is3d { animation: none; overflow: visible; }
+.hero .seal > .d3 { --w: 148%; position: absolute; left: -24%; top: -38%; }
+.lantern.is3d { opacity: 1 !important; overflow: visible; }
+.lantern > .d3 { position: absolute; left: 50%; top: -42%; width: 152%; margin-left: -76%; }
+.hero .cookie-btn { --w: 236px; }
+.hero .cookie-btn > svg { display: block; height: calc(var(--w) * .6836 - 12px); margin: 0 auto; }
+.hero .cookie-btn.is3d .d3 { margin: -8px auto -4px; }
+.hero .cookie-btn .d3.open { width: calc(var(--w) * 1.3); margin-left: calc(var(--w) * -.15); }
+.hero .cookie-btn.is3d .cookie-label { visibility: visible; position: relative; color: #f9de7a; }
+.floats b .d3, .afloat .d3 { width: 100%; }
+.f-lantern.is3d .d3 { width: 128%; margin-left: -14%; }
+.lite .floats .d3 > em { animation-play-state: paused; }
+
+/* ---------- Dishes, with steam ---------- */
+.dish3d { position: relative; display: block; width: 176px; max-width: 100%; margin: -6px auto 8px; }
+.dish3d .d3 { --w: 100%; }
+.dish3d::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -5%; height: 34%; background: radial-gradient(closest-side, rgba(80, 20, 0, .42), rgba(80, 20, 0, 0)); }
+.dish3d i:not(.d3) { position: absolute; left: 50%; top: 4%; width: 26px; height: 56px; margin-left: -13px; background: radial-gradient(closest-side, rgba(255, 255, 255, .8), rgba(255, 255, 255, .28) 55%, rgba(255, 255, 255, 0)); opacity: 0; animation: steam3d 3.4s ease-in-out infinite; }
+.dish3d i:nth-of-type(3) { margin-left: -42px; animation-delay: -1.1s; }
+.dish3d i:nth-of-type(4) { margin-left: 16px; animation-delay: -2.2s; }
+@keyframes steam3d { 0% { opacity: 0; transform: translateY(18px) scaleX(.7); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px) translateX(8px) scaleX(1.7); } }
+@media (prefers-reduced-motion: reduce) { .dish3d i:not(.d3) { display: none; } }
+
+/* ---------- Small pictures above a heading ----------
+   --h is the height of the box, the same for every card in a row, so the headings line up. */
+.pic3d, .zodiac-item .zpic[data-has3d] { display: grid; place-items: end center; height: var(--h); margin: 0 auto 10px; }
+.pic3d .d3, .zpic .d3 { width: min(var(--w), calc(var(--h) * var(--ratio))); margin: 0; }
+.pic3d, .zpic.is3d { background: radial-gradient(closest-side, rgba(80, 20, 0, .3), rgba(80, 20, 0, 0)) center calc(100% + 7px) / min(var(--w), 96px) 20px no-repeat !important; }
+.trust-row .pic3d { --w: 104px; --h: 64px; margin-bottom: 6px; }
+.pillar .pic3d { --w: 148px; --h: 96px; }
+.how-grid .pic3d { --w: 132px; --h: 104px; margin-bottom: 14px; }
+.trio .pic3d { --w: 108px; --h: 100px; }
+#thanks .pic3d, #cart-empty3d { --w: 128px; --h: 140px; }
+#cart-empty3d { margin: 6px auto 14px; }
+.cuisine .glyph[data-has3d] { --w: 78px; width: 78px; height: 78px; animation: none; display: grid; place-items: center; }
+.rev-card .glyph[data-has3d] { --w: 66px; width: 66px; height: 66px; display: grid; place-items: center; }
+.zodiac-item .zpic[data-has3d] { --w: 86px; --h: 82px; margin: -4px 0 8px; }
+.map-pin.is3d { --w: 52px; animation: none; }
+@media (max-width: 640px) {
+  .hero .cookie-btn { --w: 206px; }
+  .zodiac-item .zpic[data-has3d] { --w: 74px; --h: 72px; }
+  .dish3d { width: 190px; }
+}
+
+/* Adding a dish: the coin that flies to the cart spins */
+.coin3d .fly-dot { background: url("../images/3d/coinFu.webp") 0 0 / 2400% 100% no-repeat; box-shadow: none; width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+@media (prefers-reduced-motion: no-preference) { .coin3d .fly-dot { animation: flyturn .45s steps(24, jump-none) infinite; } }
+@keyframes flyturn { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+/* The hours table is filled in by js/hours.js. This keeps its space, so the page below does not jump. */
+@media (scripting: enabled) { #hours:empty { display: block; height: 298px; } }
