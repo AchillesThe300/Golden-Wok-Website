@@ -17,7 +17,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br>
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter, fireworks, a fortune cookie bursting with coins, glass cards that tilt and light up, jumping to a dish from its Popular card, adding it to the cart, and choosing a quart" width="820"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter among 3D lanterns, a 3D fortune cookie breaks open, the plates turn under the mouse, the zodiac animals move, then a dish goes from its Popular card to the cart" width="820"></a>
 
 </div>
 
@@ -34,15 +34,28 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br><br>
 
-<img src="images/readme/phones.webp" alt="Three phones showing the soup menu, the home page with an open sign, and a cart with a choice of size" width="820">
+<img src="images/readme/phones.webp" alt="Three phones showing the soup menu, the home page with its 3D seal and lanterns, and a cart with a choice of size" width="820">
 
 </div>
+
+### In moving 3D
+
+<div align="center">
+
+<img src="images/readme/dishes-1.svg" alt="Sweet and Sour Chicken and General Tso's Chicken, as 3D plates that turn" width="405">
+<img src="images/readme/dishes-2.svg" alt="Kung Po Chicken and House Special Fried Rice, as 3D plates that turn" width="405">
+<img src="images/readme/zodiac-1.svg" alt="Zodiac animals as small 3D characters: Rat, Ox, Tiger, Rabbit, Dragon, Snake" width="405">
+<img src="images/readme/zodiac-2.svg" alt="Zodiac animals as small 3D characters: Horse, Goat, Monkey, Rooster, Dog, Pig" width="405">
+
+</div>
+
+The four guest favorites, all twelve zodiac animals, the lanterns, the coins and the fortune cookie are 3D models. Move the mouse across a dish to turn its plate, or tap the cookie to break it open. The dishes are illustrations, not photos of the food.
 
 ### In English, Chinese, Spanish and French
 
 <div align="center">
 
-<img src="images/readme/languages.webp" alt="The Popular dishes in English, Chinese, Spanish and French" width="820">
+<img src="images/readme/languages.webp" alt="A Popular dish with its 3D plate, in English, Chinese, Spanish and French" width="820">
 
 </div>
 
@@ -179,13 +192,14 @@ Then open http://localhost:8000.
 </details>
 
 <details>
-<summary><b>How the glass and motion stay fast and readable</b></summary>
+<summary><b>How the glass, motion and 3D stay fast and readable</b></summary>
 
 <br>
 
 - The page measures its own frame rate after loading and while scrolling. If it struggles, it switches to a lighter version with no live blur.
 - Phones get fewer live blurs from the start, and only the pieces on screen move.
-- Each 3D picture loads just before it scrolls into view, and only the ones on screen move.
+- Each 3D model was filmed frame by frame and saved as one picture, so visitors do not download a 3D engine.
+- Each 3D picture loads just before it scrolls into view, and only the ones on screen move. If one cannot load, the flat version stays.
 - Fireworks play only while the welcome is on screen, and not on devices that struggle.
 - Text contrast on the glass was measured while the pieces drift behind it.
 - Device settings for reduced motion, reduced transparency and high contrast are respected.

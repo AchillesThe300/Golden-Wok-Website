@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added (3D pictures)
 - Moving 3D models: the seal, lanterns and coins, a fortune cookie that breaks open, the four guest favorites on steaming plates, all twelve zodiac animals, and small pictures on the cards.
 - Moving the mouse across a dish turns the plate.
+- The README has a 3D banner, 3D cards, a section with the dishes and zodiac animals, and a new tour.
 - They load just before they are needed. If one cannot load, the flat version stays. They hold still for visitors who ask for less motion.
 
 ### Fixed (Hours page)
