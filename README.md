@@ -2,18 +2,10 @@
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/banner.svg" alt="Golden Wok. Traditional flavors, cooked to order in an open kitchen." width="100%"></a>
 
-<br>
-
 The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentucky.<br>
 Browse the menu, build an order, and find the restaurant, in four languages.
 
-<br>
-
-### [Visit the live site](https://achillesthe300.github.io/Golden-Wok-Website/)
-
-[See the menu](https://achillesthe300.github.io/Golden-Wok-Website/menu.html) &nbsp;·&nbsp; [Change something](#change-something) &nbsp;·&nbsp; [How it works](#how-ordering-works) &nbsp;·&nbsp; [For developers](#for-developers) &nbsp;·&nbsp; [Changelog](docs/CHANGELOG.md)
-
-<br>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/readme/btn-visit.svg" alt="Visit the live site" height="50"></a> <a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html"><img src="images/readme/btn-menu.svg" alt="See the menu" height="50"></a>
 
 [![Build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
 [![CodeQL](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/codeql.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/codeql.yml)
@@ -21,115 +13,107 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20%E4%B8%AD%E6%96%87%20%C2%B7%20ES%20%C2%B7%20FR-b3171c)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)](LICENSE)
 
-</div>
+[Features](#what-guests-can-do) &nbsp;·&nbsp; [Ordering](#how-ordering-works) &nbsp;·&nbsp; [The restaurant](#the-restaurant) &nbsp;·&nbsp; [Change something](#change-something) &nbsp;·&nbsp; [For developers](#for-developers) &nbsp;·&nbsp; [Changelog](docs/CHANGELOG.md)
 
 <br>
-
-## See it move
-
-<div align="center">
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the home page, glass cards that tilt and light up, jumping to a dish from its Popular card, adding it to the cart, and choosing a quart" width="820"></a>
 
-<sub>Frosted glass with lanterns, gold coins and red envelopes drifting behind it. The light follows your mouse.</sub>
-
 </div>
-
-<br>
 
 ## What guests can do
 
-| | |
-|:---|:---|
-| **Browse 154 dishes** | Filter by category, or tap a Popular card to jump straight to that dish |
-| **Pick a size** | 48 dishes come as a pint or quart (small or large for spare ribs), and the price follows |
-| **Keep an order going** | The cart stays in view and is remembered for 12 hours, even when changing pages |
-| **Check out** | Pickup or delivery, a time, a note for the kitchen, a tip, and a clear total |
-| **Know before they go** | Open or closed right now in Lexington time, with hours, a map and directions |
-| **Ask a question** | A chat assistant answers questions about hours, delivery and ordering |
-| **Have some fun** | Crack a fortune cookie, count down to Lunar New Year, and look up a zodiac sign |
-
-<br>
-
 <div align="center">
 
-| Home | Menu | Cart |
-|:---:|:---:|:---:|
-| <img src="images/mobile.jpg" alt="The home page on a phone" width="250"> | <img src="images/menu.jpg" alt="The soup section on a phone, with a badge showing two in the cart" width="250"> | <img src="images/cart.jpg" alt="The cart on a phone, with a size choice for dishes that have two sizes" width="250"> |
+<img src="images/readme/browse.svg" alt="The whole menu. 154 dishes with filters. Tap a Popular card to jump to the dish." width="262">
+<img src="images/readme/sizes.svg" alt="Two sizes. 48 dishes come in a small and a large size, each with its price." width="262">
+<img src="images/readme/cart.svg" alt="A cart that waits. Remembered for 12 hours, even when you change pages." width="262">
+<img src="images/readme/open.svg" alt="Open right now? A live sign in Lexington time, plus hours, map and directions." width="262">
+<img src="images/readme/chat.svg" alt="Quick answers. A chat assistant for hours, delivery and ordering." width="262">
+<img src="images/readme/luck.svg" alt="A little luck. Fortune cookies, zodiac signs and a Lunar New Year countdown." width="262">
+
+<br><br>
+
+<img src="images/readme/phones.webp" alt="Three phones showing the soup menu, the home page with an open sign, and a cart with a choice of size" width="820">
 
 </div>
 
-### In four languages
+### In English, Chinese, Spanish and French
 
 <div align="center">
 
-<img src="images/languages.webp" alt="The Popular dishes in English, Chinese, Spanish and French" width="820">
+<img src="images/readme/languages.webp" alt="The Popular dishes in English, Chinese, Spanish and French" width="820">
 
 </div>
-
-<br>
-
-## The restaurant
-
-| | |
-|:---|:---|
-| **Find us** | [3101 Richmond Road, Suite 302, Lexington, KY 40509](https://www.google.com/maps/search/?api=1&query=3101+Richmond+Road+Suite+302+Lexington+KY+40509) |
-| **Call** | (859) 266-0538 |
-| **Hours** | [See this week's hours](https://achillesthe300.github.io/Golden-Wok-Website/visit.html) |
-| **Pickup** | About 20 minutes |
-| **Delivery** | About 45 minutes. $3 within 4 miles, with a $15 minimum |
-| **Cooking** | Szechuan, Hunan, Mandarin and New York style |
-
-<br>
 
 ## How ordering works
 
-```mermaid
-flowchart LR
-    A["Pick dishes<br>and sizes"] --> B["Checkout<br>pickup or delivery, tip"]
-    B --> C["Order is written up<br>and copied"]
-    C --> D{"Place it"}
-    D -->|"Online"| E["Ordering page<br>goldenwoklexington.com"]
-    D -->|"By phone"| F["Call<br>(859) 266-0538"]
-```
+<div align="center">
+
+<img src="images/readme/step-1.svg" alt="1. Pick your dishes. Choose a size where there is one, and add it to the cart." width="262">
+<img src="images/readme/step-2.svg" alt="2. Check out. Pickup or delivery, a time, a note for the kitchen and a tip." width="262">
+<img src="images/readme/step-3.svg" alt="3. Place the order. Online or by phone. It is already written up and copied." width="262">
+
+<br><br>
+
+</div>
 
 > [!IMPORTANT]
-> This website does not send orders to the kitchen. It writes the order up, and the guest places it on the restaurant's ordering page or by phone. It never asks for or stores card details.
+> This website does not send orders to the kitchen. It writes the order up, and the guest places it on the restaurant's [ordering page](https://www.goldenwoklexington.com/menu) or by phone. It never asks for or stores card details.
 
-<br>
+## The restaurant
+
+<table>
+<tr><td><b>Find us</b></td><td><a href="https://www.google.com/maps/search/?api=1&query=3101+Richmond+Road+Suite+302+Lexington+KY+40509">3101 Richmond Road, Suite 302, Lexington, KY 40509</a></td></tr>
+<tr><td><b>Call</b></td><td>(859) 266-0538</td></tr>
+<tr><td><b>Hours</b></td><td><a href="https://achillesthe300.github.io/Golden-Wok-Website/visit.html">See this week's hours</a></td></tr>
+<tr><td><b>Pickup</b></td><td>About 20 minutes</td></tr>
+<tr><td><b>Delivery</b></td><td>About 45 minutes. $3 within 4 miles, with a $15 minimum</td></tr>
+<tr><td><b>Cooking</b></td><td>Szechuan, Hunan, Mandarin and New York style</td></tr>
+</table>
 
 ## Change something
 
-You can edit the site right on GitHub, with nothing to install:
+Everything can be edited right here on GitHub, with nothing to install. Sign in, press a button, make the change, and click **Commit changes**. It is live in about a minute, though some visitors may see the old version for up to 10 minutes.
 
-1. Open the file from the table below and click the pencil icon.
-2. Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac) and search for what you want to change.
-3. Change it, then click **Commit changes**. The live site updates in about a minute.
+<div align="center">
 
-**To change a price,** open [`js/site.js`](js/site.js), search for the dish, and edit the number. Keep the quotes:
+<a href="https://github.com/AchillesThe300/Golden-Wok-Website/edit/main/js/hours.js"><img src="images/readme/btn-hours.svg" alt="Edit the hours" height="50"></a> <a href="https://github.com/AchillesThe300/Golden-Wok-Website/edit/main/js/site.js"><img src="images/readme/btn-prices.svg" alt="Edit dishes and prices" height="50"></a>
 
-```js
-["Wonton Soup", "3.85+"], ["Egg Drop Soup", "3.65+"],
-```
+</div>
 
-A `+` means the dish has a larger size too. Its price is in `LARGE_PRICE`, further down in the same file:
+### Opening hours
 
-```js
-"Wonton Soup": 6.05, "Wonton Egg Drop Soup": 6.05,
-```
-
-**To change the opening hours,** open [`js/hours.js`](js/hours.js). It is the only place they are kept:
+Change the times and keep the quotes. For a day off, write `null` without quotes.
 
 ```js
 "Monday":    null,
 "Tuesday":   ["11:00 AM", "9:30 PM"],
 ```
 
-`null` means closed. The hours table, the open or closed sign, the bottom of every page, Google and the chat assistant all follow this list. If there is a typing mistake, the site asks guests to call instead of showing wrong hours.
+This is the only place the hours are kept. The hours table, the open sign, every page and Google all follow it. If there is a typing mistake, the site asks guests to call instead of showing wrong hours.
+
+### Dishes and prices
+
+Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac), search for the dish, and change the number.
+
+```js
+["Wonton Soup", "3.85+"]
+```
+
+A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same file to change that price:
+
+```js
+"Wonton Soup": 6.05
+```
+
+<details>
+<summary><b>Everything else you can change</b></summary>
+
+<br>
 
 | To change | Where |
 |:---|:---|
-| **Opening hours** | [`js/hours.js`](js/hours.js), and nowhere else |
 | **Dishes and prices** | `MENU` and `LARGE_PRICE` in [`js/site.js`](js/site.js). The four Popular cards have their own prices in [`menu.html`](menu.html) |
 | **Any wording** | `I18N` and `MORE_TEXT` in [`js/site.js`](js/site.js). Change all four languages |
 | **Dish names in other languages** | `NAME` (Chinese, Spanish) and `NAME_FR` (French) in [`js/site.js`](js/site.js) |
@@ -137,6 +121,8 @@ A `+` means the dish has a larger size too. Its price is in `LARGE_PRICE`, furth
 | **Gallery photos** | The four placeholder tiles in [`visit.html`](visit.html) |
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
 | **Glass and motion** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch the effect off, remove those two lines from each page |
+
+</details>
 
 <details>
 <summary><b>Lunar New Year</b> mostly takes care of itself</summary>
@@ -146,8 +132,6 @@ A `+` means the dish has a larger size too. Its price is in `LARGE_PRICE`, furth
 The countdown moves on to the next year by itself, with dates set through 2032 in `NEW_YEARS` in `js/site.js`. Once a year, move the highlighted signs in `about.html`, and update the "Year of the…" title and sentence (`zod_title` and `zod_p` in `I18N`).
 
 </details>
-
-<br>
 
 ## For developers
 
@@ -224,8 +208,9 @@ flowchart LR
 
 3. Put your Worker's address in `ENDPOINT` in `js/site.js`.
 
-> [!CAUTION]
-> Never put an API key in this repository.
+After any change to `backend/chat-worker.js`, paste the new file into Cloudflare and click **Deploy**. It does not update by itself.
+
+**Never put an API key in this repository.**
 
 </details>
 
@@ -242,17 +227,12 @@ Each pull request, and each push to `main`, runs a test build and a CodeQL secur
 
 **Found a security problem?** Please don't open a public issue. Follow [the security policy](docs/SECURITY.md).
 
-<br>
-
 ## License
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE): free to view, copy and change for noncommercial use. Business use needs the author's permission. The required copyright notice is in [NOTICE](NOTICE).
 
 The Golden Wok name, menu, recipes, photos and branding belong to the restaurant and are not covered by this license.
 
-<div align="center">
 <br>
 
-**[Visit Golden Wok](https://achillesthe300.github.io/Golden-Wok-Website/)** &nbsp;·&nbsp; 3101 Richmond Road, Suite 302, Lexington &nbsp;·&nbsp; (859) 266-0538
-
-</div>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/readme/footer.svg" alt="Come hungry, and expect more than you planned for." width="100%"></a>
