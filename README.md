@@ -17,7 +17,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br>
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the home page, glass cards that tilt and light up, jumping to a dish from its Popular card, adding it to the cart, and choosing a quart" width="820"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter, fireworks, a fortune cookie bursting with coins, glass cards that tilt and light up, jumping to a dish from its Popular card, adding it to the cart, and choosing a quart" width="820"></a>
 
 </div>
 
@@ -120,7 +120,8 @@ A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same fil
 | **Delivery fee and minimum** | `DELIVERY_FEE` and `DELIVERY_MIN` in [`js/site.js`](js/site.js), and the sentences that mention them in `I18N` |
 | **Gallery photos** | The four placeholder tiles in [`visit.html`](visit.html) |
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
-| **Glass and motion** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch the effect off, remove those two lines from each page |
+| **Glass look** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch it off, remove those two lines from each page |
+| **Fireworks and other motion** | [`css/motion.css`](css/motion.css) and [`js/motion.js`](js/motion.js). To switch it off, remove those two lines from each page |
 
 </details>
 
@@ -159,11 +160,13 @@ Then open http://localhost:8000.
 ├── order.html               How to order, and account links
 ├── css/
 │   ├── site.css             Layout, colors and type
-│   └── glass.css            Frosted-glass look and its motion
+│   ├── glass.css            Frosted-glass look and what drifts behind it
+│   └── motion.css           Entrances, page changes and touch feedback
 ├── js/
 │   ├── hours.js             Opening hours
 │   ├── site.js              Menu, languages, cart, checkout and chat
-│   └── glass.js             Drifting pieces, moving light and card tilt
+│   ├── glass.js             Drifting pieces, moving light and card tilt
+│   └── motion.js            Fireworks, coin bursts and the scroll lantern
 ├── backend/chat-worker.js   Cloudflare Worker behind the chat assistant
 ├── images/                  Pictures for this page and for link previews
 ├── docs/                    Changelog and security policy
@@ -173,12 +176,13 @@ Then open http://localhost:8000.
 </details>
 
 <details>
-<summary><b>How the glass stays fast and readable</b></summary>
+<summary><b>How the glass and motion stay fast and readable</b></summary>
 
 <br>
 
 - The page measures its own frame rate after loading and while scrolling. If it struggles, it switches to a lighter version with no live blur.
 - Phones get fewer live blurs from the start, and only the pieces on screen move.
+- Fireworks play only while the welcome is on screen, and not on devices that struggle.
 - Text contrast on the glass was measured while the pieces drift behind it.
 - Device settings for reduced motion, reduced transparency and high contrast are respected.
 

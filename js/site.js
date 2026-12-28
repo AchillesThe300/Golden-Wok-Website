@@ -896,8 +896,9 @@ function renderPopular() {
 // Popular cards: jump to the dish on the menu, show it for a moment, and focus its + button.
 function showDish(name) {
   document.getElementById("menu-search").value = "";
-  CURRENT_TAB = "all";
-  applyLang();
+  if (CURRENT_TAB !== "all") { CURRENT_TAB = "all"; applyLang(); } else findDishes();
+  // Show every card at once, so the page is not empty on the way to the dish
+  document.querySelectorAll("#menu-grid .menu-card").forEach(c => c.classList.add("lit", "settled"));
   const item = [...document.querySelectorAll(".item")].find(i => i.dataset.dish === name);
   if (!item) return;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (motion)
+- Fireworks over the welcome. Tapping the red background sends one up.
+- An entrance: the lanterns drop in, the seal stamps down and the name lands letter by letter.
+- Coins and red paper fly when a fortune cookie is cracked and when an order is ready.
+- Pages glide into each other, and the header stays in place (in browsers that support it).
+- A small lantern follows the scroll along the header, the red ribbon keeps moving, and the New Year countdown rolls up.
+- Dishes arrive one after another, a gold coin flies to the cart, and buttons respond to a press.
+- All of it is off for visitors who ask their device for less motion.
+
 ### Added (menu search, contact and home page)
 - A search box on the menu. It finds dishes by name or description in English, Chinese, Spanish and French.
 - A Contact section with the phone number, address, directions and chat. Every Contact link goes there.
