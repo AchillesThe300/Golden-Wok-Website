@@ -328,8 +328,10 @@ const MORE_TEXT = {
   today: ["Today", "今天", "Hoy", "Aujourd'hui"],
   when_about: ["about {t}", "约 {t}", "aprox. {t}", "vers {t}"],
   when_ok: ["The restaurant confirms the time.", "时间以餐厅确认为准。", "El restaurante confirma la hora.", "Le restaurant confirme l'heure."],
-  when_closed: ["We are closed right now, so these times are for when we open next. The restaurant has to confirm the time.", "现在已打烊，以下是下次营业的时间，需由餐厅确认。", "Ahora estamos cerrados, así que estas horas son para cuando abramos. El restaurante debe confirmar la hora.", "Nous sommes fermés en ce moment : ces heures sont celles de la prochaine ouverture. Le restaurant doit confirmer l'heure."],
-  when_late: ["It is too close to closing time today, so these times are for the next day we are open. The restaurant has to confirm the time.", "今天即将打烊，以下是下一个营业日的时间，需由餐厅确认。", "Hoy falta muy poco para cerrar, así que estas horas son para el próximo día que abrimos. El restaurante debe confirmar la hora.", "Il est trop tard pour aujourd'hui : ces heures sont celles du prochain jour d'ouverture. Le restaurant doit confirmer l'heure."],
+  when_before: ["We are not open yet, so these times are for later today. The restaurant confirms the time.", "现在还未营业，以下是今天稍后的时间，以餐厅确认为准。", "Todavía no hemos abierto, así que estas horas son para más tarde hoy. El restaurante confirma la hora.", "Nous ne sommes pas encore ouverts : ces heures sont pour plus tard aujourd'hui. Le restaurant confirme l'heure."],
+  shut_closed: ["{s}. We only take orders for the same day, so please come back then.", "{s}。我们只接受当天的订单，请届时再来下单。", "{s}. Solo tomamos pedidos para el mismo día. Vuelva entonces, por favor.", "{s}. Nous ne prenons que les commandes du jour même. Revenez à ce moment-là."],
+  shut_late: ["It is too close to closing time to order for today. We only take orders for the same day.", "今天即将打烊，已来不及下单。我们只接受当天的订单。", "Falta muy poco para cerrar y ya no se puede pedir para hoy. Solo tomamos pedidos para el mismo día.", "Il est trop tard pour commander aujourd'hui. Nous ne prenons que les commandes du jour même."],
+  shut_delivery: ["It is too late for delivery today. You can still choose pickup.", "今天已来不及外送，仍可选择自取。", "Ya es tarde para la entrega de hoy. Todavía puede elegir recoger.", "Il est trop tard pour une livraison aujourd'hui. Le retrait est encore possible."],
   err_time: ["That time has just passed. Please check the new one.", "该时间刚刚已过，请查看新的时间。", "Esa hora acaba de pasar. Revise la nueva.", "Cette heure vient de passer. Vérifiez la nouvelle."],
   min_more: ["Add {more} more for delivery", "再加 {more} 即可外送", "Agregue {more} más para la entrega", "Encore {more} pour la livraison"],
   min_ok: ["Enough for delivery ({fee})", "已满足外送条件（外送费 {fee}）", "Suficiente para la entrega ({fee})", "Suffisant pour la livraison ({fee})"],
@@ -978,14 +980,14 @@ function againHTML() {
   return last.length ? `<div class="again"><div><strong>${T("again_t")}</strong><span>${esc(listItems(last, 3))}</span></div><button class="btn" type="button" data-again>${T("again_add")}</button></div>` : "";
 }
 function renderExtras() {
-  const sub = subtotal(), meter = document.getElementById("cart-meter"), enough = sub >= DELIVERY_MIN;
+  const sub = subtotal(), meter = document.getElementById("cart-meter"), enough = sub >= DELIVERY_MIN, shut = CART.length ? shutText("pickup") : "";
   if (!meter) return; // a page saved in the browser before this was added
-  meter.classList.toggle("hidden", !CART.length);
+  meter.classList.toggle("hidden", !CART.length || !!shut);
   meter.classList.toggle("full", enough);
   meter.style.setProperty("--p", Math.min(1, sub / DELIVERY_MIN).toFixed(3));
   meter.querySelector("p").textContent = enough ? T("min_ok", { fee: money(DELIVERY_FEE) }) : T("min_more", { more: money(DELIVERY_MIN - sub) });
-  const offer = CART.length ? EXTRAS.filter(n => !CART.some(c => c.name === n)).slice(0, 3).map(dishByName).filter(Boolean) : [];
-  document.getElementById("cart-extras").innerHTML = againHTML() + (offer.length ? `<strong>${T("extras_t")}</strong><div>${offer.map(it =>
+  const offer = CART.length && !shut ? EXTRAS.filter(n => !CART.some(c => c.name === n)).slice(0, 3).map(dishByName).filter(Boolean) : [];
+  document.getElementById("cart-extras").innerHTML = againHTML() + (shut ? `<p class="notice">${esc(shut)}</p>` : "") + (offer.length ? `<strong>${T("extras_t")}</strong><div>${offer.map(it =>
     `<button type="button" data-extra="${esc(it.name)}" aria-label="${esc(T("add_label", { n: N(it.name) }))}">+ ${esc(N(it.name))} <b>${money(it.price)}</b></button>`).join("")}</div>` : "");
   document.querySelectorAll("[data-again-box]").forEach(el => { el.innerHTML = againHTML(); });
 }
@@ -1056,34 +1058,44 @@ function updateCheckoutTotals() {
 
 // ================= When the order should be ready =================
 const READY_IN = { pickup: 20, delivery: 45 }, TIME_STEP = 15; // minutes
-// The times that fit the opening hours: from now until closing, or on the next day we are open
-function orderTimes() {
-  const now = lexingtonNow(), wait = READY_IN[fulfilment()], eve = (now.day + 6) % 7;
-  const plan = (ahead, day, from, asap) => {
+// The times left today, from now until closing. The restaurant takes no orders for another day, so this can be null.
+function orderTimes(how = fulfilment()) {
+  const { day, mins } = lexingtonNow(), wait = READY_IN[how], eve = (day + 6) % 7;
+  const plan = (d, from, asap) => {
     const times = [];
-    for (let m = Math.ceil((from + (asap ? 1 : 0)) / TIME_STEP) * TIME_STEP; m <= WEEK[day][1]; m += TIME_STEP) times.push(m);
-    return { ahead, day, asap: asap ? from : null, times };
+    for (let m = Math.ceil((from + (asap ? 1 : 0)) / TIME_STEP) * TIME_STEP; m <= WEEK[d][1]; m += TIME_STEP) times.push(m);
+    return { day: d, asap: asap ? from : null, times };
   };
   // After midnight, still open from the evening before
-  if (WEEK[eve] && now.mins + 1440 + wait <= WEEK[eve][1]) return plan(0, eve, now.mins + 1440 + wait, true);
-  for (let ahead = 0; ahead < 8; ahead++) {
-    const day = (now.day + ahead) % 7, open = !ahead && WEEK[day] && now.mins >= WEEK[day][0];
-    const from = WEEK[day] && (open ? now.mins : WEEK[day][0]) + wait;
-    if (WEEK[day] && from <= WEEK[day][1]) return plan(ahead, day, from, open);
-  }
-  return null;
+  if (WEEK[eve] && mins + 1440 < WEEK[eve][1]) return mins + 1440 + wait <= WEEK[eve][1] ? plan(eve, mins + 1440 + wait, true) : null;
+  if (!WEEK[day]) return null;
+  const open = mins >= WEEK[day][0], from = (open ? mins : WEEK[day][0]) + wait;
+  return from <= WEEK[day][1] ? plan(day, from, open) : null;
 }
+// Why nothing can be ordered for today, or "" when it can. Empty too if hours.js has a mistake.
+function shutText(how) {
+  if (!WEEK || orderTimes(how)) return "";
+  if (how === "delivery" && orderTimes("pickup")) return T("shut_delivery");
+  const { open, text } = openStatus();
+  return open ? T("shut_late") : T("shut_closed", { s: text });
+}
+// Fills in the times. Returns false when nothing can be ordered for today, and shows why instead of the form.
 function renderTimes() {
-  const box = document.getElementById("f-time"), note = document.getElementById("time-note"), plan = WEEK && note && orderTimes();
-  if (!plan) return; // a mistake in hours.js: keep the three simple choices
-  const was = box.value, first = !box.selectedIndex, name = T("day_" + DAYS[plan.day].slice(0, 3).toLowerCase());
-  const label = plan.ahead === 0 ? T("today") : plan.ahead === 1 ? `${name} (${T("tomorrow")})` : name;
+  const box = document.getElementById("f-time"), note = document.getElementById("time-note"), shut = document.getElementById("shut-note");
+  if (!WEEK || !note || !shut) return true; // a mistake in hours.js: keep the three simple choices
+  const plan = orderTimes(), form = document.getElementById("checkout-form");
+  form.classList.toggle("shut", !plan);
+  form.classList.toggle("shut-all", !orderTimes("pickup"));
+  shut.textContent = shutText(fulfilment());
+  if (!plan) return false;
+  const was = box.value, first = !box.selectedIndex;
   box.innerHTML = (plan.asap ? `<option value="asap" data-about="${plan.asap}">${T("when_asap")} (${T("when_about", { t: clock(plan.asap) })})</option>` : "") +
-    `<optgroup label="${label}">${plan.times.map(m => `<option value="${plan.day}-${m}">${plan.ahead ? name + " · " : ""}${clock(m)}</option>`).join("")}</optgroup>`;
+    `<optgroup label="${T("today")}">${plan.times.map(m => `<option value="${plan.day}-${m}">${clock(m)}</option>`).join("")}</optgroup>`;
   // Keep a time the guest picked. Otherwise offer the first one.
   if (!first && [...box.options].some(o => o.value === was)) box.value = was;
-  note.textContent = T(plan.asap ? "when_ok" : openStatus().open ? "when_late" : "when_closed");
+  note.textContent = T(plan.asap ? "when_ok" : "when_before");
   note.classList.toggle("notice", !plan.asap);
+  return true;
 }
 // For the kitchen, always in English: "Tuesday 5:15 PM"
 function whenText() {
@@ -1341,17 +1353,14 @@ document.querySelectorAll('input[name="fulfil"]').forEach(r => r.addEventListene
 document.getElementById("checkout-form").addEventListener("submit", async e => {
   e.preventDefault();
   const err = document.getElementById("form-error");
-  const delivery = fulfilment() === "delivery";
+  const delivery = fulfilment() === "delivery", when = document.getElementById("f-time"), was = when.value;
+  if (!renderTimes()) { err.style.display = "none"; document.getElementById("checkout-modal").scrollTop = 0; return; } // the form may have been open for a while
   let msg = "";
   if (!field("f-name")) msg = T("err_name");
   else if (!/^[\d\s()+-]{7,}$/.test(field("f-phone"))) msg = T("err_phone");
   else if (delivery && !field("f-addr")) msg = T("err_addr");
   else if (delivery && subtotal() < DELIVERY_MIN) msg = T("err_min", { min: money(DELIVERY_MIN), more: money(DELIVERY_MIN - subtotal()) });
-  else {
-    const when = document.getElementById("f-time"), was = when.value;
-    renderTimes(); // the form may have been open for a while
-    if (when.value !== was) msg = T("err_time");
-  }
+  else if (when.value !== was) msg = T("err_time");
   if (msg) { err.textContent = msg; err.style.display = "block"; return; }
   err.style.display = "none";
   const text = orderText();
@@ -1385,7 +1394,11 @@ if (document.getElementById("menu-grid")) document.getElementById("menu-grid").a
   if (!e.target.closest(".add-btn")) return;
   document.getElementById("cart-count").animate([{ transform: "scale(1)" }, { transform: "scale(1.6)" }, { transform: "scale(1)" }], { duration: 400, easing: "ease-out" });
 });
-setInterval(() => { renderOpen(); renderHours(); }, 60000);
+setInterval(() => {
+  renderOpen();
+  renderHours();
+  if (document.getElementById("checkout-modal").classList.contains("open")) renderTimes();
+}, 60000);
 
 // Language strings only: the 3D/tilt and reveal effects are not touched here.
 applyLang();

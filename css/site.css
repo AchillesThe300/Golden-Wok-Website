@@ -1306,7 +1306,11 @@ section[id] { scroll-margin-top: 76px; }
 .co-items { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: rgba(230, 179, 37, .16); color: #45322a; font-size: .95rem; }
 .co-items button { min-height: 28px; padding: 2px 6px; border: 0; background: none; color: #a3151a; font: 700 .9rem "Trebuchet MS", Arial, sans-serif; text-decoration: underline; cursor: pointer; }
 #time-note { margin: 6px 0 0; }
-#time-note.notice { padding: 9px 13px; border-radius: 10px; border: 1px solid rgba(179, 23, 28, .35); background: rgba(179, 23, 28, .07); color: #7d0f13; }
+.notice { padding: 11px 15px; border-radius: 10px; border: 1px solid rgba(179, 23, 28, .35); background: rgba(179, 23, 28, .07); color: #7d0f13; }
+.extras .notice { margin: 0 0 14px; }
+/* Nothing can be ordered for today: only the reason is shown, and the choice of pickup when it is still possible */
+#shut-note { margin: 4px 0 10px; }
+#shut-note:empty, .shut > .form-row ~ .form-row, .shut > :is(.totals, .form-error, .fine, p:last-child), .shut-all > .form-row { display: none !important; }
 /* Phones: two dishes side by side, so the page is shorter */
 @media (max-width: 640px) {
   .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

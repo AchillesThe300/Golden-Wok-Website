@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed (ordering)
 - The top of the checkout was cut off on screens shorter than the form, so phones could not reach the choice of pickup or delivery.
-- Orders could ask for "as soon as possible" while the restaurant was closed or about to close. Checkout now offers times from the opening hours, or from the next open day.
+- Orders could ask for "as soon as possible" while the restaurant was closed or about to close. Checkout now offers the times left today, and says so when it is too late or the restaurant is closed. It takes no orders for another day.
 - The Tab key no longer leaves an open cart or checkout window.
 
 ### Added (ordering)
