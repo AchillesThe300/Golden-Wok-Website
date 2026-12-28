@@ -266,6 +266,55 @@ const I18N = {
   }
 };
 
+// More phrases, one per line: [English, Chinese, Spanish, French]
+const MORE_TEXT = {
+  nav_order: ["Order", "点餐", "Pedir", "Commander"],
+  close: ["Close", "关闭", "Cerrar", "Fermer"],
+  trust_1: ["Made fresh when you order it", "下单后现做", "Hecho al momento de pedir", "Préparé à la commande"],
+  trust_2: ["Watch the wok from the counter", "在柜台就能看到炒锅", "Vea el wok desde el mostrador", "Regardez le wok depuis le comptoir"],
+  trust_3_t: ["Pickup ~20 min", "自取约 20 分钟", "Recoger ~20 min", "À emporter ~20 min"],
+  trust_3: ["Delivery about 45 minutes", "外送约 45 分钟", "Entrega en unos 45 minutos", "Livraison en 45 minutes environ"],
+  lny_until: ["days until Lunar New Year {y}", "天后迎来 {y} 年农历新年", "días para el Año Nuevo Lunar {y}", "jours avant le Nouvel An lunaire {y}"],
+  lny_today: ["Happy Lunar New Year!", "新年快乐！", "¡Feliz Año Nuevo Lunar!", "Bonne année lunaire !"],
+  lny_year: ["{date} · Year of the {a}", "{date} · {a}年", "{date} · Año: {a}", "{date} · Année : {a}"],
+  cookie_tap: ["Tap to crack", "点击掰开", "Toque para abrir", "Touchez pour casser"],
+  cookie_label: ["Crack a fortune cookie", "掰开幸运饼干", "Abrir una galleta de la fortuna", "Casser un biscuit chinois"],
+  go_about: ["Continue to About →", "继续：关于我们 →", "Continuar a Nosotros →", "Continuer vers À propos →"],
+  go_menu: ["Continue to Menu →", "继续：菜单 →", "Continuar al Menú →", "Continuer vers le Menu →"],
+  go_visit: ["Continue to Visit →", "继续：营业时间与地址 →", "Continuar a Horario y ubicación →", "Continuer vers Horaires et adresse →"],
+  go_order: ["Continue to Order →", "继续：点餐 →", "Continuar a Pedir →", "Continuer vers Commander →"],
+  go_home: ["Back to Home →", "返回首页 →", "Volver al inicio →", "Retour à l'accueil →"],
+  fav_title: ["Start here", "从这里开始", "Empiece aquí", "Commencez ici"],
+  fav_lead: ["A few dishes guests come back for. Tap any card to see it on the menu.", "几道让客人一再光顾的菜。点击卡片即可在菜单中查看。", "Algunos platos por los que los clientes vuelven. Toque una tarjeta para verlo en el menú.", "Quelques plats pour lesquels on revient. Touchez une carte pour la voir au menu."],
+  fav_badge: ["Popular", "人气", "Popular", "Populaire"],
+  fav_from: ["from", "起价", "desde", "dès"],
+  fav_1: ["Crispy chicken in a bright, tangy sauce.", "外酥鸡块，裹上酸甜开胃的酱汁。", "Pollo crujiente en una salsa viva y agridulce.", "Poulet croustillant dans une sauce vive et acidulée."],
+  fav_2: ["Crispy chicken with a lightly sweet, spicy glaze.", "外酥鸡块，裹上微甜带辣的酱汁。", "Pollo crujiente con un glaseado ligeramente dulce y picante.", "Poulet croustillant, glaçage légèrement sucré et épicé."],
+  fav_3: ["Peanuts, chili and a little heat, stir-fried.", "花生与辣椒同炒，微微带辣。", "Salteado con cacahuates, chile y un toque picante.", "Sauté aux arachides et au piment, légèrement relevé."],
+  fav_4: ["A satisfying favorite for the whole table.", "满足全桌人的人气之选。", "Un favorito que satisface a toda la mesa.", "Un favori généreux pour toute la table."],
+  how_title: ["Order in three steps", "三步完成点餐", "Pida en tres pasos", "Commandez en trois étapes"],
+  how_1_t: ["Pick your dishes", "挑选菜品", "Elija sus platos", "Choisissez vos plats"],
+  how_1: ["Browse the menu and tap + to add each item to your order.", "浏览菜单，点击 + 将菜品加入订单。", "Explore el menú y toque + para agregar cada plato.", "Parcourez le menu et touchez + pour ajouter chaque plat."],
+  how_2_t: ["Choose pickup or delivery", "选择自取或外送", "Elija recoger o entrega", "À emporter ou en livraison"],
+  how_2: ["Pickup takes about 20 minutes. Delivery takes about 45 minutes.", "自取约 20 分钟，外送约 45 分钟。", "Recoger toma unos 20 minutos. La entrega, unos 45.", "Environ 20 minutes à emporter, 45 en livraison."],
+  how_3_t: ["Pay securely", "安全付款", "Pague con seguridad", "Payez en toute sécurité"],
+  how_3: ["Finish on our secure online ordering page. Tax is added at payment.", "在安全的网上点餐页面完成下单，税费在付款时加收。", "Termine en nuestra página segura de pedidos. Los impuestos se añaden al pagar.", "Terminez sur notre page de commande sécurisée. Les taxes s'ajoutent au paiement."],
+  pay_title: ["Payment", "付款方式", "Pago", "Paiement"],
+  pay_online: ["Pay online", "网上付款", "Pagar en línea", "Payer en ligne"],
+  pay_online_p: ["Secure card checkout", "安全的银行卡付款", "Pago seguro con tarjeta", "Paiement sécurisé par carte"],
+  pay_person: ["Pay at pickup or delivery", "取餐或送达时付款", "Pagar al recoger o recibir", "Payer au retrait ou à la livraison"],
+  pay_person_p: ["Card or cash", "刷卡或现金", "Tarjeta o efectivo", "Carte ou espèces"],
+  chat_btn: ["Ask Golden Wok", "咨询 Golden Wok", "Pregunte a Golden Wok", "Demandez à Golden Wok"],
+  chat_title: ["Golden Wok Assistant", "Golden Wok 助手", "Asistente de Golden Wok", "Assistant Golden Wok"],
+  chat_hint: ["Ask about our menu, hours or delivery", "咨询菜单、营业时间或外送", "Pregunte por el menú, horario o entrega", "Menu, horaires ou livraison ?"],
+  chat_send: ["Send", "发送", "Enviar", "Envoyer"],
+  chat_hi: ["Hi! Ask me about our menu, hours, delivery, or how to order. For anything else, call (859) 266-0538.", "您好！欢迎咨询菜单、营业时间、外送或点餐方式。其他问题请致电 (859) 266-0538。", "¡Hola! Pregunte por el menú, el horario, la entrega o cómo pedir. Para lo demás, llame al (859) 266-0538.", "Bonjour ! Posez vos questions sur le menu, les horaires, la livraison ou la commande. Sinon, appelez le (859) 266-0538."],
+  chat_no_answer: ["Sorry, I could not answer that. Please call (859) 266-0538.", "抱歉，我无法回答这个问题。请致电 (859) 266-0538。", "Lo siento, no pude responder. Llame al (859) 266-0538.", "Désolé, je n'ai pas pu répondre. Appelez le (859) 266-0538."],
+  chat_down: ["Sorry, the assistant is unavailable right now. Please call (859) 266-0538.", "抱歉，助手暂时无法使用。请致电 (859) 266-0538。", "Lo siento, el asistente no está disponible. Llame al (859) 266-0538.", "Désolé, l'assistant est indisponible. Appelez le (859) 266-0538."],
+  zod_years: ["Years: ", "年份：", "Años: ", "Années : "]
+};
+Object.keys(MORE_TEXT).forEach(key => ["en", "zh", "es", "fr"].forEach((lang, i) => { I18N[lang][key] = MORE_TEXT[key][i]; }));
+
 const NAME_FR = {
   "Vegetable Egg Roll (each)": "Rouleau de printemps végétarien (l'unité)",
   "Pork Egg Roll (each)": "Rouleau de printemps au porc (l'unité)",
@@ -914,6 +963,9 @@ function renderHours() {
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", T(el.dataset.i18nLabel)));
+  document.querySelectorAll("[data-i18n-hint]").forEach(el => { el.placeholder = T(el.dataset.i18nHint); });
+  document.querySelectorAll("[data-dish-name]").forEach(el => { el.textContent = N(el.dataset.dishName); });
   document.querySelectorAll(".lang button").forEach(b => {
     const on = b.dataset.lang === LANG;
     b.classList.toggle("active", on);
@@ -932,6 +984,7 @@ function applyLang() {
   [renderMenu, renderHours, renderOpen, updateCart].forEach(fn => { try { fn(); } catch (err) { /* section not on this page */ } });
   const cm = document.getElementById("checkout-modal");
   if (cm && cm.classList.contains("open")) updateCheckoutTotals();
+  document.dispatchEvent(new Event("langchange"));
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.lang;
@@ -1128,15 +1181,47 @@ document.addEventListener('click', function (e) {
     Dog: 'Loyal, honest and fair. Represents friendship, trust and protecting those you love.',
     Pig: 'Generous, sincere and compassionate. A sign of abundance, comfort and good fortune.'
   };
-  document.querySelectorAll('.zodiac-item').forEach(function (el) {
-    var n = el.querySelector('.en');
-    if (!n) return;
-    var y = YEARS[n.textContent.trim()];
-    if (y) el.setAttribute('data-years', y);
-    el.setAttribute('tabindex', '0');
-    var d = DESC[n.textContent.trim()];
-    if (d) el.setAttribute('data-desc', d);
-  });
+  // Names and traits in the other languages: [Chinese, Spanish, French]
+  var NAMES = {
+    "Rat": ["鼠", "Rata", "Rat"],
+    "Ox": ["牛", "Buey", "Bœuf"],
+    "Tiger": ["虎", "Tigre", "Tigre"],
+    "Rabbit": ["兔", "Conejo", "Lapin"],
+    "Dragon": ["龙", "Dragón", "Dragon"],
+    "Snake": ["蛇", "Serpiente", "Serpent"],
+    "Horse": ["马", "Caballo", "Cheval"],
+    "Goat": ["羊", "Cabra", "Chèvre"],
+    "Monkey": ["猴", "Mono", "Singe"],
+    "Rooster": ["鸡", "Gallo", "Coq"],
+    "Dog": ["狗", "Perro", "Chien"],
+    "Pig": ["猪", "Cerdo", "Cochon"]
+  };
+  var TRAITS = {
+    "Rat": ["机敏灵活，象征好的开始。", "Ingeniosa y hábil. Símbolo de buenos comienzos.", "Vif et débrouillard. Signe des bons débuts."],
+    "Ox": ["踏实可靠，耕耘必有收获。", "Paciente y confiable. El esfuerzo constante rinde.", "Patient et fiable. L'effort régulier paie."],
+    "Tiger": ["勇敢自信，敢作敢为。", "Valiente y seguro. Hecho para lo audaz.", "Brave et sûr de lui. Fait pour l'audace."],
+    "Rabbit": ["温和谨慎，带来平安与好运。", "Amable y prudente. Trae paz y buena fortuna.", "Doux et prudent. Porteur de paix et de chance."],
+    "Dragon": ["志向远大，魅力十足，最为吉祥。", "Ambicioso y magnético. El signo más afortunado.", "Ambitieux et magnétique. Le signe le plus chanceux."],
+    "Snake": ["睿智优雅，直觉敏锐。", "Sabia y elegante. Confía en su intuición.", "Sage et gracieux. Suit son intuition."],
+    "Horse": ["自由奔放，活力充沛，永不停步。", "Libre y lleno de energía. Siempre en marcha.", "Libre et plein d'énergie. Toujours en mouvement."],
+    "Goat": ["平和善良，富有创意，凝聚人心。", "Tranquila, creativa y amable. Une a la gente.", "Calme, créative et bienveillante. Rassemble."],
+    "Monkey": ["顽皮聪慧，点子无穷。", "Juguetón e ingenioso. Lo resuelve todo.", "Joueur et inventif. Résout tout."],
+    "Rooster": ["细心勤奋，精益求精。", "Observador y trabajador. Cuida los detalles.", "Observateur et travailleur. Fier des détails."],
+    "Dog": ["忠诚正直，一生挚友。", "Leal y justo. Un amigo para siempre.", "Loyal et juste. Un ami pour la vie."],
+    "Pig": ["慷慨真诚，最爱满桌佳肴。", "Generoso y sincero. Ama la mesa llena.", "Généreux et sincère. Aime les tables bien garnies."]
+  };
+  var signs = document.querySelectorAll('.zodiac-item');
+  signs.forEach(function (el) { el.dataset.sign = el.querySelector('.en').textContent.trim(); el.setAttribute('tabindex', '0'); });
+  function render() {
+    var i = ['zh', 'es', 'fr'].indexOf(LANG);
+    signs.forEach(function (el) {
+      var k = el.dataset.sign;
+      el.querySelector('.en').textContent = i < 0 ? k : NAMES[k][i];
+      el.dataset.label = T('zod_years'); el.dataset.years = YEARS[k]; el.dataset.desc = i < 0 ? DESC[k] : TRAITS[k][i];
+    });
+  }
+  render();
+  document.addEventListener('langchange', render);
 })();
 (function () {
   // Set this to your Cloudflare Worker URL after deploying (see backend/chat-worker.js).
@@ -1161,7 +1246,7 @@ document.addEventListener('click', function (e) {
     panel.hidden = false;
     if (!greeted) {
       greeted = true;
-      add('bot', 'Hi! Ask me about our menu, hours, delivery, or how to order. For anything else, call (859) 266-0538.');
+      add('bot', T('chat_hi'));
     }
     input.focus();
   }
@@ -1181,11 +1266,11 @@ document.addEventListener('click', function (e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages: history.slice(-12) })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      var reply = (j && j.reply) ? j.reply : 'Sorry, I could not answer that. Please call (859) 266-0538.';
+      var reply = (j && j.reply) ? j.reply : T('chat_no_answer');
       pending.textContent = reply;
       history.push({ role: 'assistant', content: reply });
     }).catch(function () {
-      pending.textContent = 'Sorry, the assistant is unavailable right now. Please call (859) 266-0538.';
+      pending.textContent = T('chat_down');
       history.pop();
     });
   });
@@ -1204,10 +1289,27 @@ document.addEventListener('click', function (e) {
   card.parentNode.insertBefore(f, card);
 })();
 (function () {
-  var target = new Date(2027, 1, 6);
-  var days = Math.ceil((target - new Date()) / 86400000);
+  // Lunar New Year dates. The countdown moves on to the next one by itself.
+  var NEW_YEARS = [
+    ['2027-02-06', ['Goat', '羊', 'Cabra', 'Chèvre']], ['2028-01-26', ['Monkey', '猴', 'Mono', 'Singe']], ['2029-02-13', ['Rooster', '鸡', 'Gallo', 'Coq']],
+    ['2030-02-03', ['Dog', '狗', 'Perro', 'Chien']], ['2031-01-23', ['Pig', '猪', 'Cerdo', 'Cochon']], ['2032-02-11', ['Rat', '鼠', 'Rata', 'Rat']]
+  ];
   var el = document.getElementById('lny-days');
-  if (el) el.textContent = days > 0 ? String(days) + ' ' : '';
+  function countdown() {
+    if (!el) return;
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    var next = NEW_YEARS.find(function (y) { return y[0] >= today; });
+    if (!next) { document.getElementById('lny').hidden = true; return; }
+    var days = Math.round((Date.parse(next[0]) - Date.parse(today)) / 86400000);
+    el.textContent = days ? days + ' ' : '';
+    document.getElementById('lny-until').textContent = T(days ? 'lny_until' : 'lny_today', { y: next[0].slice(0, 4) });
+    document.getElementById('lny-date').textContent = T('lny_year', {
+      date: new Intl.DateTimeFormat(LANG, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(next[0])),
+      a: next[1][['en', 'zh', 'es', 'fr'].indexOf(LANG)]
+    });
+  }
+  countdown();
+  document.addEventListener('langchange', countdown);
   var F = [
     'A good meal shared with good company is worth more than gold.',
     'Your next adventure begins with a single bite.',
@@ -1218,12 +1320,18 @@ document.addEventListener('click', function (e) {
     'Something delicious is waiting for you this week.',
     'Luck follows those who share their table.'
   ];
+  var MORE = {
+    zh: ["与良友共餐，胜过黄金。", "下一段旅程，从第一口开始。", "耐心，成就最好的味道。", "好运比你想的更近，晚餐也是。", "乐于分享的人，自有好运相随。", "这一周，有美味在等你。"],
+    es: ["Una comida en buena compañía vale más que el oro.", "Su próxima aventura empieza con un bocado.", "La paciencia trae los mejores sabores.", "La buena fortuna está más cerca de lo que cree. La cena también.", "La suerte sigue a quien comparte su mesa.", "Algo delicioso le espera esta semana."],
+    fr: ["Un repas en bonne compagnie vaut plus que l'or.", "Votre prochaine aventure commence par une bouchée.", "La patience donne les meilleures saveurs.", "La chance est plus proche que vous ne pensez. Le dîner aussi.", "La chance suit ceux qui partagent leur table.", "Quelque chose de délicieux vous attend cette semaine."]
+  };
   var btn = document.getElementById('cookie');
   var out = document.getElementById('fortune-text');
   if (!btn || !out) return;
   btn.addEventListener('click', function () {
     document.getElementById('lny-cookie').classList.add('cracked');
-    out.textContent = F[Math.floor(Math.random() * F.length)];
+    var list = MORE[LANG] || F;
+    out.textContent = list[Math.floor(Math.random() * list.length)];
     out.style.animation = 'none';
     void out.offsetWidth;
     out.style.animation = '';

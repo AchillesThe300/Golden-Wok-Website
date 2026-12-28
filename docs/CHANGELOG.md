@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (glass look)
+- Frosted-glass cards, header, buttons, cart and chat, with lanterns, coins and envelopes drifting behind them.
+- Light that follows the mouse, or the scroll on phones. Small cards tilt, and cards rise and shine as they come into view.
+- A lighter version for slow devices, chosen by measuring how smoothly the page draws. Settings for reduced motion, reduced transparency and high contrast are respected.
+- Chinese, Spanish and French for the text that was only in English: the home page, Popular cards, order steps, payment options, chat, zodiac and fortunes.
+
+### Fixed (glass update)
+- The Lunar New Year countdown moves on to the next year. It would have stopped working on February 6, 2027.
+- The falling envelopes are no longer cut off at the sides.
+- The three cards on the About page sit in one row.
+
 ### Fixed (menu and cart)
 - Each Popular card jumps to its dish on the menu and highlights it.
 - The header stays at the top while you scroll, so the cart is always in view. On phones, the bottom bar shows the cart and its total.
