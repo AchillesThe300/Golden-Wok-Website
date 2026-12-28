@@ -5,8 +5,7 @@ const I18N = {
     cart: "Cart", order_online: "Order Online", kicker: "Lexington, Kentucky",
     hero_sub: "Traditional Chinese cooking, handcrafted to order in our open kitchen. Szechuan, Hunan, Mandarin and New York style.",
     hero_order: "Order Pickup or Delivery", hero_menu: "View Menu",
-    open_now: "Open now · until {t}", closed_today: "Closed today · open Tuesday at 11 AM", closed_now: "Closed now · opens 11 AM", closed_sun: "Closed now · opens Tuesday at 11 AM", combo: "Combo", size: "Size", size_pt: "Pint", size_qt: "Quart", size_sm: "Small", size_lg: "Large",
-    t_930: "9:30 PM", t_10: "10:00 PM",
+    open_now: "Open now · until {t}", closed_today: "Closed today · opens {d} at {t}", closed_now: "Closed now · opens {t}", closed_next: "Closed now · opens {d} at {t}", combo: "Combo", size: "Size", size_pt: "Pint", size_qt: "Quart", size_sm: "Small", size_lg: "Large",
     about_eyebrow: "Our Story", about_title: "Fresh food, cooked to order",
     about_p1: "Welcome to Golden Wok, a traditional Chinese restaurant in Lexington. Every dish is cooked to order in our open kitchen, where you can watch the wok at work and taste the difference fresh ingredients make.",
     about_p2: "We honor time-tested Chinese cooking and bring it to today's diners with fresh, bold flavors. Come hungry, and expect more than you planned for.",
@@ -58,7 +57,7 @@ const I18N = {
     copy_manual: "Copy the summary below, then open the ordering page to pay.",
     err_name: "Please enter your name.", err_phone: "Please enter a valid phone number.", err_addr: "Please enter a delivery address.",
     err_min: "Delivery minimum is {min}. Add {more} more, or choose pickup.",
-    f_hrs: "Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed\u00a0Mon", rev_eyebrow: "Reviews", rev_title: "Tell us how we did", rev_p: "Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.", rev_google: "Read or write reviews on Google", rev_yelp: "Review us on Yelp", rev_card1_t: "Google reviews", rev_card1_p: "See what guests say on Google Maps and share your own experience.", rev_card2_t: "Yelp reviews", rev_card2_p: "Read reviews and browse photos from our diners on Yelp.", rev_card3_t: "Tell us directly", rev_card3_p: "Have feedback or an idea? Call us at (859) 266-0538 and we will listen.", rev_go: "Read more →", rev_go2: "Get in touch →",
+    rev_eyebrow: "Reviews", rev_title: "Tell us how we did", rev_p: "Your feedback helps us keep every dish cooked to order at its best. Read what others say or share your own.", rev_google: "Read or write reviews on Google", rev_yelp: "Review us on Yelp", rev_card1_t: "Google reviews", rev_card1_p: "See what guests say on Google Maps and share your own experience.", rev_card2_t: "Yelp reviews", rev_card2_p: "Read reviews and browse photos from our diners on Yelp.", rev_card3_t: "Tell us directly", rev_card3_p: "Have feedback or an idea? Call us at (859) 266-0538 and we will listen.", rev_go: "Read more →", rev_go2: "Get in touch →",
     zod_eyebrow: "Chinese zodiac", zod_title: "Year of the Horse", zod_p: "2026 is the Year of the Horse. Lunar New Year 2027 begins the Year of the Goat.",
     tip_eyebrow: "Tipping", tip_title: "Tip your team", tip_p: "Pick a percentage and enter your subtotal to see the amount.", tip_bill: "Subtotal (before tax)", tip_rec: "Recommended", tip_amount: "Tip", tip_total: "Total", tip_note: "Add your tip on our secure ordering page when you check out.",
     tip_custom: "Custom",
@@ -71,8 +70,7 @@ const I18N = {
     cart: "购物车", order_online: "网上点餐", kicker: "肯塔基州 列克星敦",
     hero_sub: "传统中式烹饪，开放式厨房现点现做。四川、湖南、官府与纽约风味。",
     hero_order: "自取或外送", hero_menu: "查看菜单",
-    open_now: "营业中 · 营业至 {t}", closed_today: "今日休息 · 周二 11:00 开门", closed_now: "现在打烊 · 11:00 开门", closed_sun: "现在打烊 · 周二 11:00 开门", combo: "套餐", size: "份量", size_pt: "小份", size_qt: "大份", size_sm: "小", size_lg: "大",
-    t_930: "晚上 9:30", t_10: "晚上 10:00",
+    open_now: "营业中 · 营业至 {t}", closed_today: "今日休息 · {d} {t} 开门", closed_now: "现在打烊 · {t} 开门", closed_next: "现在打烊 · {d} {t} 开门", combo: "套餐", size: "份量", size_pt: "小份", size_qt: "大份", size_sm: "小", size_lg: "大",
     about_eyebrow: "我们的故事", about_title: "新鲜食材，现点现做",
     about_p1: "欢迎光临金镬中餐厅（Golden Wok），这是一家位于列克星敦的传统中式餐厅。每道菜都在我们洁净的开放式厨房现场烹制，只使用最优质、最新鲜的食材。",
     about_p2: "我们传承经典的烹饪传统，为追求美味的食客带来新鲜、有风味的选择。您总能品尝到超出预期的美味。",
@@ -124,7 +122,7 @@ const I18N = {
     copy_manual: "请复制下方摘要，然后打开点餐页面付款。",
     err_name: "请输入姓名。", err_phone: "请输入有效的电话号码。", err_addr: "请输入外送地址。",
     err_min: "外送最低消费为 {min}，还需 {more}，或选择自取。",
-    f_hrs: "周二至周四、周日 11:00–21:30 · 周五至周六 11:00–22:00 · 周一休息", rev_eyebrow: "顾客评价", rev_title: "您的评价很重要", rev_p: "您的反馈帮助我们让每一道菜都保持最佳风味。欢迎阅读其他顾客的评价，或分享您的体验。", rev_google: "在 Google 上阅读或撰写评价", rev_yelp: "在 Yelp 上评价我们", rev_card1_t: "Google 评价", rev_card1_p: "在 Google 地图上查看顾客评价，分享您的用餐体验。", rev_card2_t: "Yelp 评价", rev_card2_p: "在 Yelp 上阅读评价并浏览顾客照片。", rev_card3_t: "直接告诉我们", rev_card3_p: "有任何建议或想法？欢迎致电 (859) 266-0538，我们期待您的反馈。", rev_go: "查看更多 →", rev_go2: "联系我们 →",
+    rev_eyebrow: "顾客评价", rev_title: "您的评价很重要", rev_p: "您的反馈帮助我们让每一道菜都保持最佳风味。欢迎阅读其他顾客的评价，或分享您的体验。", rev_google: "在 Google 上阅读或撰写评价", rev_yelp: "在 Yelp 上评价我们", rev_card1_t: "Google 评价", rev_card1_p: "在 Google 地图上查看顾客评价，分享您的用餐体验。", rev_card2_t: "Yelp 评价", rev_card2_p: "在 Yelp 上阅读评价并浏览顾客照片。", rev_card3_t: "直接告诉我们", rev_card3_p: "有任何建议或想法？欢迎致电 (859) 266-0538，我们期待您的反馈。", rev_go: "查看更多 →", rev_go2: "联系我们 →",
     zod_eyebrow: "生肖", zod_title: "马年大吉", zod_p: "2026 年是丙午马年。 2027 年农历新年开启羊年。",
     tip_eyebrow: "小费", tip_title: "感谢您的小费", tip_p: "选择百分比并输入小计金额，即可查看小费数额。", tip_bill: "小计（不含税）", tip_rec: "推荐", tip_amount: "小费", tip_total: "合计", tip_note: "请在安全的网上点餐页面结账时添加小费。",
     tip_custom: "自定义",
@@ -137,8 +135,7 @@ const I18N = {
     cart: "Carrito", order_online: "Pedir en línea", kicker: "Lexington, Kentucky",
     hero_sub: "Cocina china tradicional, preparada al momento en nuestra cocina abierta. Estilo Szechuan, Hunan, Mandarín y Nueva York.",
     hero_order: "Pedido para recoger o entrega", hero_menu: "Ver menú",
-    open_now: "Abierto ahora · hasta {t}", closed_today: "Cerrado hoy · abrimos el martes a las 11:00", closed_now: "Cerrado ahora · abrimos a las 11:00", closed_sun: "Cerrado ahora · abrimos el martes a las 11:00", combo: "Combo", size: "Tamaño", size_pt: "Pinta", size_qt: "Cuarto", size_sm: "Chico", size_lg: "Grande",
-    t_930: "9:30 p. m.", t_10: "10:00 p. m.",
+    open_now: "Abierto ahora · hasta las {t}", closed_today: "Cerrado hoy · abrimos {d} a las {t}", closed_now: "Cerrado ahora · abrimos a las {t}", closed_next: "Cerrado ahora · abrimos {d} a las {t}", combo: "Combo", size: "Tamaño", size_pt: "Pinta", size_qt: "Cuarto", size_sm: "Chico", size_lg: "Grande",
     about_eyebrow: "Nuestra historia", about_title: "Comida fresca, preparada al momento",
     about_p1: "Bienvenido a Golden Wok, un restaurante chino tradicional en Lexington. Cada plato se prepara al momento en nuestra cocina abierta e impecable, con los ingredientes más frescos y de mejor calidad.",
     about_p2: "Conservamos las mejores tradiciones culinarias de siempre y ofrecemos una opción fresca y sabrosa para el paladar más exigente. Siempre descubrirá más de lo que espera.",
@@ -190,7 +187,7 @@ const I18N = {
     copy_manual: "Copie el resumen de abajo y luego abra la página de pedidos para pagar.",
     err_name: "Por favor ingrese su nombre.", err_phone: "Ingrese un número de teléfono válido.", err_addr: "Ingrese una dirección de entrega.",
     err_min: "El pedido mínimo para entrega es {min}. Agregue {more} más o elija recogida.",
-    f_hrs: "Mar–Jue y Dom 11:00–21:30 · Vie–Sáb 11:00–22:00 · Lun cerrado", rev_eyebrow: "Reseñas", rev_title: "Cuéntenos cómo le fue", rev_p: "Sus comentarios nos ayudan a mantener cada platillo en su mejor punto. Lea lo que dicen otros o comparta su experiencia.", rev_google: "Leer o escribir reseñas en Google", rev_yelp: "Déjenos una reseña en Yelp", rev_card1_t: "Reseñas en Google", rev_card1_p: "Lea lo que dicen nuestros clientes en Google Maps y comparta su experiencia.", rev_card2_t: "Reseñas en Yelp", rev_card2_p: "Lea opiniones y fotos de nuestros clientes en Yelp.", rev_card3_t: "Dígannos directamente", rev_card3_p: "¿Tiene comentarios o ideas? Llámenos al (859) 266-0538; queremos escucharle.", rev_go: "Ver más →", rev_go2: "Contáctenos →",
+    rev_eyebrow: "Reseñas", rev_title: "Cuéntenos cómo le fue", rev_p: "Sus comentarios nos ayudan a mantener cada platillo en su mejor punto. Lea lo que dicen otros o comparta su experiencia.", rev_google: "Leer o escribir reseñas en Google", rev_yelp: "Déjenos una reseña en Yelp", rev_card1_t: "Reseñas en Google", rev_card1_p: "Lea lo que dicen nuestros clientes en Google Maps y comparta su experiencia.", rev_card2_t: "Reseñas en Yelp", rev_card2_p: "Lea opiniones y fotos de nuestros clientes en Yelp.", rev_card3_t: "Dígannos directamente", rev_card3_p: "¿Tiene comentarios o ideas? Llámenos al (859) 266-0538; queremos escucharle.", rev_go: "Ver más →", rev_go2: "Contáctenos →",
     zod_eyebrow: "Zodiaco chino", zod_title: "Año del Caballo", zod_p: "2026 es el Año del Caballo. El Año Nuevo Lunar 2027 da inicio al Año de la Cabra.",
     tip_eyebrow: "Propina", tip_title: "Agradezca a su equipo", tip_p: "Elija un porcentaje e ingrese el subtotal para ver el monto.", tip_bill: "Subtotal (antes de impuestos)", tip_rec: "Recomendado", tip_amount: "Propina", tip_total: "Total", tip_note: "Agregue su propina en nuestra página segura de pedidos al pagar.",
     tip_custom: "Otro",
@@ -203,8 +200,7 @@ const I18N = {
     cart: "Panier", order_online: "Commander en ligne", kicker: "Lexington, Kentucky",
     hero_sub: "Cuisine chinoise traditionnelle, préparée à la commande dans notre cuisine ouverte. Styles Szechuan, Hunan, Mandarin et new-yorkais.",
     hero_order: "Commander à emporter ou en livraison", hero_menu: "Voir le menu",
-    open_now: "Ouvert maintenant · jusqu'à {t}", closed_today: "Fermé aujourd'hui · ouverture mardi à 11 h", closed_now: "Fermé maintenant · ouverture à 11 h", closed_sun: "Fermé maintenant · ouverture mardi à 11 h", combo: "Menu", size: "Taille", size_pt: "Pinte", size_qt: "Quart", size_sm: "Petit", size_lg: "Grand",
-    t_930: "21 h 30", t_10: "22 h",
+    open_now: "Ouvert maintenant · jusqu'à {t}", closed_today: "Fermé aujourd'hui · ouverture {d} à {t}", closed_now: "Fermé maintenant · ouverture à {t}", closed_next: "Fermé maintenant · ouverture {d} à {t}", combo: "Menu", size: "Taille", size_pt: "Pinte", size_qt: "Quart", size_sm: "Petit", size_lg: "Grand",
     about_eyebrow: "Notre histoire", about_title: "Des plats frais, préparés à la commande",
     about_p1: "Bienvenue chez Golden Wok, un restaurant chinois traditionnel à Lexington. Chaque plat est préparé à la commande dans notre cuisine ouverte et impeccable, avec des ingrédients des meilleures qualités et les plus frais.",
     about_p2: "Nous perpétuons les meilleures traditions culinaires ancestrales et proposons une alternative fraîche et savoureuse pour les gourmets d'aujourd'hui. Vous découvrirez toujours plus que vous n'espériez.",
@@ -256,7 +252,7 @@ const I18N = {
     copy_manual: "Copiez le résumé ci-dessous, puis ouvrez la page de commande pour payer.",
     err_name: "Veuillez saisir votre nom.", err_phone: "Veuillez saisir un numéro de téléphone valide.", err_addr: "Veuillez saisir une adresse de livraison.",
     err_min: "Le minimum pour la livraison est {min}. Ajoutez {more} de plus, ou choisissez le retrait.",
-    f_hrs: "Mar–Jeu et Dim 11 h–21 h 30 · Ven–Sam 11 h–22 h · Fermé lun", rev_eyebrow: "Avis", rev_title: "Dites-nous comment nous avons fait", rev_p: "Vos commentaires nous aident à garder chaque plat à son meilleur. Lisez ce que disent les autres ou partagez votre expérience.", rev_google: "Lire ou écrire des avis sur Google", rev_yelp: "Donnez-nous un avis sur Yelp", rev_card1_t: "Avis Google", rev_card1_p: "Lisez ce que disent nos clients sur Google Maps et partagez votre expérience.", rev_card2_t: "Avis Yelp", rev_card2_p: "Lisez les avis et parcourez les photos de nos clients sur Yelp.", rev_card3_t: "Dites-le-nous directement", rev_card3_p: "Une remarque ou une idée ? Appelez-nous au (859) 266-0538, nous vous écoutons.", rev_go: "En savoir plus →", rev_go2: "Contactez-nous →",
+    rev_eyebrow: "Avis", rev_title: "Dites-nous comment nous avons fait", rev_p: "Vos commentaires nous aident à garder chaque plat à son meilleur. Lisez ce que disent les autres ou partagez votre expérience.", rev_google: "Lire ou écrire des avis sur Google", rev_yelp: "Donnez-nous un avis sur Yelp", rev_card1_t: "Avis Google", rev_card1_p: "Lisez ce que disent nos clients sur Google Maps et partagez votre expérience.", rev_card2_t: "Avis Yelp", rev_card2_p: "Lisez les avis et parcourez les photos de nos clients sur Yelp.", rev_card3_t: "Dites-le-nous directement", rev_card3_p: "Une remarque ou une idée ? Appelez-nous au (859) 266-0538, nous vous écoutons.", rev_go: "En savoir plus →", rev_go2: "Contactez-nous →",
     zod_eyebrow: "Zodiaque chinois", zod_title: "Année du Cheval", zod_p: "2026 est l'Année du Cheval. Le Nouvel An lunaire 2027 ouvre l'Année de la Chèvre.",
     tip_eyebrow: "Pourboire", tip_title: "Remerciez votre équipe", tip_p: "Choisissez un pourcentage et saisissez le sous-total pour voir le montant.", tip_bill: "Sous-total (avant taxes)", tip_rec: "Recommandé", tip_amount: "Pourboire", tip_total: "Total", tip_note: "Ajoutez votre pourboire sur notre page de commande sécurisée lors du paiement.",
     tip_custom: "Autre",
@@ -268,6 +264,10 @@ const I18N = {
 
 // More phrases, one per line: [English, Chinese, Spanish, French]
 const MORE_TEXT = {
+  tomorrow: ["tomorrow", "明天", "mañana", "demain"],
+  days_short: ["Mon Tue Wed Thu Fri Sat Sun", "周一 周二 周三 周四 周五 周六 周日", "Lun Mar Mié Jue Vie Sáb Dom", "Lun Mar Mer Jeu Ven Sam Dim"],
+  closed_days: ["Closed\u00a0{d}", "{d}休息", "{d} cerrado", "Fermé {d}"],
+  hours_call: ["Call (859) 266-0538 for our hours", "营业时间请致电 (859) 266-0538", "Llame al (859) 266-0538 para saber el horario", "Appelez le (859) 266-0538 pour nos horaires"],
   nav_order: ["Order", "点餐", "Pedir", "Commander"],
   close: ["Close", "关闭", "Cerrar", "Fermer"],
   trust_1: ["Made fresh when you order it", "下单后现做", "Hecho al momento de pedir", "Préparé à la commande"],
@@ -928,36 +928,98 @@ function orderText() {
   return lines.join("\n");
 }
 
-// ================= Open-now badge & hours =================
-const HOURS = [
-  ["mon", null], ["tue", "11:00 AM – 9:30 PM"], ["wed", "11:00 AM – 9:30 PM"], ["thu", "11:00 AM – 9:30 PM"],
-  ["fri", "11:00 AM – 10:00 PM"], ["sat", "11:00 AM – 10:00 PM"], ["sun", "11:00 AM – 9:30 PM"]
-];
-const DAY_CODE = { Mon: "mon", Tue: "tue", Wed: "wed", Thu: "thu", Fri: "fri", Sat: "sat", Sun: "sun" };
-let OPEN_STATE = null;
-function computeOpen() {
-  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
-  const day = parts.find(p => p.type === "weekday").value;
-  const hour = Number(parts.find(p => p.type === "hour").value) % 24;
-  const minute = Number(parts.find(p => p.type === "minute").value);
-  const now = hour + minute / 60;
-  const close = { Tue: 21.5, Wed: 21.5, Thu: 21.5, Fri: 22, Sat: 22, Sun: 21.5 }[day];
-  const open = close !== undefined && now >= 11 && now < close;
-  OPEN_STATE = { open, day, close, sundayOver: day === "Sun" && now >= close };
+// ================= Opening hours =================
+// The hours themselves are in hours.js. Everything here is worked out from them.
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+// "9:30 PM" or "21:30" to minutes after midnight
+function minutes(text) {
+  const m = /^\s*(\d{1,2})(?::(\d\d))?\s*([ap])?\.?m?\.?\s*$/i.exec(text);
+  if (!m) return NaN;
+  const h = m[3] ? Number(m[1]) % 12 + (/p/i.test(m[3]) ? 12 : 0) : Number(m[1]);
+  return h > 24 || Number(m[2] || 0) > 59 ? NaN : h * 60 + Number(m[2] || 0);
+}
+// [opening, closing] for each day from Monday, or null when closed.
+// If hours.js has a mistake, WEEK is null and the site asks guests to call, so it never shows wrong hours.
+const WEEK = (() => {
+  try {
+    return DAYS.map(day => {
+      const h = HOURS[day];
+      if (h === null) return null;
+      const open = minutes(h[0]), close = minutes(h[1]);
+      if (isNaN(open) || isNaN(close) || open === close || h.length !== 2) throw new Error(day);
+      return [open, close > open ? close : close + 1440]; // closing after midnight
+    });
+  } catch (err) {
+    console.error("Check js/hours.js, there is a mistake in the hours:", err.message);
+    return null;
+  }
+})();
+// A time in the visitor's language. Short leaves out ":00" in English.
+function clock(mins, short) {
+  const h = Math.floor(mins / 60) % 24, m = String(mins % 60).padStart(2, "0");
+  if (LANG === "en") return `${h % 12 || 12}${short && m === "00" ? "" : ":" + m} ${h < 12 ? "AM" : "PM"}`;
+  return LANG === "fr" ? `${h} h${m === "00" ? "" : " " + m}` : `${h}:${m}`;
+}
+function lexingtonNow() {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+  const get = type => parts.find(p => p.type === type).value;
+  return { day: DAYS.indexOf(get("weekday")), mins: Number(get("hour")) * 60 + Number(get("minute")) };
+}
+function openStatus() {
+  const { day, mins } = lexingtonNow(), today = WEEK[day], before = WEEK[(day + 6) % 7];
+  if (before && mins < before[1] - 1440) return { open: true, text: T("open_now", { t: clock(before[1]) }) };
+  if (today && mins >= today[0] && mins < today[1]) return { open: true, text: T("open_now", { t: clock(today[1]) }) };
+  if (today && mins < today[0]) return { open: false, text: T("closed_now", { t: clock(today[0], true) }) };
+  let ahead = 1;
+  while (ahead < 8 && !WEEK[(day + ahead) % 7]) ahead++;
+  if (ahead === 8) return { open: false, text: T("closed") };
+  const next = (day + ahead) % 7, name = T("day_" + DAYS[next].slice(0, 3).toLowerCase());
+  const when = ahead === 1 ? T("tomorrow") : LANG === "es" ? "el " + name.toLowerCase() : LANG === "fr" ? name.toLowerCase() : name;
+  return { open: false, text: T(today ? "closed_next" : "closed_today", { d: when, t: clock(WEEK[next][0], true) }) };
 }
 function renderOpen() {
-  if (!OPEN_STATE) computeOpen();
-  const { open, day, close, sundayOver } = OPEN_STATE;
-  document.getElementById("open-pill").classList.toggle("closed", !open);
-  document.getElementById("open-text").textContent = open
-    ? T("open_now", { t: T(close === 22 ? "t_10" : "t_930") })
-    : T(day === "Mon" ? "closed_today" : day === "Sun" && sundayOver ? "closed_sun" : "closed_now");
+  const pill = document.getElementById("open-pill");
+  if (!pill) return;
+  pill.classList.toggle("hidden", !WEEK);
+  if (!WEEK) return;
+  const { open, text } = openStatus();
+  pill.classList.toggle("closed", !open);
+  document.getElementById("open-text").textContent = text;
+}
+// Days with the same hours, together: "Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon"
+function hoursLine() {
+  const short = T("days_short").split(" "), groups = new Map();
+  WEEK.forEach((h, i) => { const key = String(h); groups.set(key, [...(groups.get(key) || []), i]); });
+  const names = days => {
+    const runs = [];
+    days.forEach(d => { const run = runs[runs.length - 1]; if (run && run[1] === d - 1) run[1] = d; else runs.push([d, d]); });
+    const list = runs.map(([a, b]) => a === b ? short[a] : short[a] + (LANG === "zh" ? "至" : "–") + short[b]);
+    const and = { en: " & ", zh: "、", es: " y ", fr: " et " }[LANG], comma = LANG === "zh" ? "、" : ", ";
+    return list.length > 1 ? list.slice(0, -1).join(comma) + and + list[list.length - 1] : list[0];
+  };
+  const open = [...groups].filter(([key]) => key !== "null").map(([, days]) => `${names(days)} ${WEEK[days[0]].map(t => clock(t, true)).join("–")}`);
+  const closed = groups.get("null");
+  if (closed) open.push(T("closed_days", { d: LANG === "fr" ? names(closed).toLowerCase() : names(closed) }));
+  return open.join(" · ");
 }
 function renderHours() {
-  const today = DAY_CODE[new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date())];
-  if (document.getElementById("hours")) document.getElementById("hours").innerHTML = HOURS.map(([code, h]) =>
-    `<tr class="${code === today ? "today" : ""}"><td>${T("day_" + code)}</td><td>${h ? h : T("closed")}</td></tr>`).join("");
+  document.querySelectorAll("[data-hours]").forEach(el => { el.textContent = WEEK ? hoursLine() : T("hours_call"); });
+  const table = document.getElementById("hours");
+  if (!table) return;
+  const today = lexingtonNow().day;
+  table.innerHTML = WEEK ? WEEK.map((h, i) =>
+    `<tr class="${i === today ? "today" : ""}"><td>${T("day_" + DAYS[i].slice(0, 3).toLowerCase())}</td><td>${h ? h.map(t => clock(t)).join(" – ") : T("closed")}</td></tr>`).join("")
+    : `<tr><td>${T("hours_call")}</td></tr>`;
 }
+// Tell search engines the same hours
+(function () {
+  const tag = document.querySelector('script[type="application/ld+json"]');
+  if (!tag || !WEEK) return;
+  const time = m => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const data = JSON.parse(tag.textContent);
+  data.openingHoursSpecification = WEEK.flatMap((h, i) => h ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[i], opens: time(h[0]), closes: time(h[1]) }] : []);
+  tag.textContent = JSON.stringify(data, null, 2);
+})();
 
 // ================= Language switch =================
 function applyLang() {
@@ -1072,7 +1134,7 @@ if (document.getElementById("menu-grid")) document.getElementById("menu-grid").a
   if (!e.target.closest(".add-btn")) return;
   document.getElementById("cart-count").animate([{ transform: "scale(1)" }, { transform: "scale(1.6)" }, { transform: "scale(1)" }], { duration: 400, easing: "ease-out" });
 });
-setInterval(() => { computeOpen(); renderOpen(); }, 60000);
+setInterval(() => { renderOpen(); renderHours(); }, 60000);
 
 // Language strings only: the 3D/tilt and reveal effects are not touched here.
 applyLang();

@@ -75,7 +75,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 |:---|:---|
 | **Find us** | [3101 Richmond Road, Suite 302, Lexington, KY 40509](https://www.google.com/maps/search/?api=1&query=3101+Richmond+Road+Suite+302+Lexington+KY+40509) |
 | **Call** | (859) 266-0538 |
-| **Hours** | Tuesday to Thursday and Sunday, 11 AM to 9:30 PM<br>Friday and Saturday, 11 AM to 10 PM<br>Closed Monday |
+| **Hours** | [See this week's hours](https://achillesthe300.github.io/Golden-Wok-Website/visit.html) |
 | **Pickup** | About 20 minutes |
 | **Delivery** | About 45 minutes. $3 within 4 miles, with a $15 minimum |
 | **Cooking** | Szechuan, Hunan, Mandarin and New York style |
@@ -118,8 +118,18 @@ A `+` means the dish has a larger size too. Its price is in `LARGE_PRICE`, furth
 "Wonton Soup": 6.05, "Wonton Egg Drop Soup": 6.05,
 ```
 
+**To change the opening hours,** open [`js/hours.js`](js/hours.js). It is the only place they are kept:
+
+```js
+"Monday":    null,
+"Tuesday":   ["11:00 AM", "9:30 PM"],
+```
+
+`null` means closed. The hours table, the open or closed sign, the bottom of every page, Google and the chat assistant all follow this list. If there is a typing mistake, the site asks guests to call instead of showing wrong hours.
+
 | To change | Where |
 |:---|:---|
+| **Opening hours** | [`js/hours.js`](js/hours.js), and nowhere else |
 | **Dishes and prices** | `MENU` and `LARGE_PRICE` in [`js/site.js`](js/site.js). The four Popular cards have their own prices in [`menu.html`](menu.html) |
 | **Any wording** | `I18N` and `MORE_TEXT` in [`js/site.js`](js/site.js). Change all four languages |
 | **Dish names in other languages** | `NAME` (Chinese, Spanish) and `NAME_FR` (French) in [`js/site.js`](js/site.js) |
@@ -127,21 +137,6 @@ A `+` means the dish has a larger size too. Its price is in `LARGE_PRICE`, furth
 | **Gallery photos** | The four placeholder tiles in [`visit.html`](visit.html) |
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
 | **Glass and motion** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch the effect off, remove those two lines from each page |
-
-<details>
-<summary><b>Opening hours</b> are in five places, so change them all together</summary>
-
-<br>
-
-1. `HOURS` in `js/site.js`, the table on the Visit page
-2. `computeOpen()` in `js/site.js`, which decides open or closed. It uses 24-hour numbers, so 9:30 PM is `21.5`
-3. `f_hrs` in `I18N` in `js/site.js`, the line at the bottom of every page, in four languages
-4. `openingHoursSpecification` near the top of each `.html` page, which Google reads
-5. `SYSTEM` in `backend/chat-worker.js`, which the chat assistant reads. Paste the updated file into your Cloudflare Worker too, because it does not update by itself
-
-If the closed day changes, also update the messages that mention Tuesday: `closed_today` and `closed_sun` in `I18N`.
-
-</details>
 
 <details>
 <summary><b>Lunar New Year</b> mostly takes care of itself</summary>
@@ -182,7 +177,8 @@ Then open http://localhost:8000.
 │   ├── site.css             Layout, colors and type
 │   └── glass.css            Frosted-glass look and its motion
 ├── js/
-│   ├── site.js              Menu, languages, cart, checkout, hours and chat
+│   ├── hours.js             Opening hours
+│   ├── site.js              Menu, languages, cart, checkout and chat
 │   └── glass.js             Drifting pieces, moving light and card tilt
 ├── backend/chat-worker.js   Cloudflare Worker behind the chat assistant
 ├── images/                  Pictures for this page and for link previews
@@ -209,7 +205,7 @@ Then open http://localhost:8000.
 
 <br>
 
-The chat box talks to a small Cloudflare Worker, which holds the AI key so it never reaches the browser. The assistant answers questions only. It does not take orders.
+The chat box talks to a small Cloudflare Worker, which holds the AI key so it never reaches the browser. The assistant answers questions only. It does not take orders. It reads the opening hours from this website.
 
 ```mermaid
 flowchart LR

@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed (opening hours)
+- The opening hours are in one place, `js/hours.js`. They used to be repeated in about ten.
+- The hours table shows times the local way in Chinese, Spanish and French.
+- The open or closed sign says "opens tomorrow" when that is the next opening, and handles closing after midnight.
+- If there is a mistake in the hours file, the site asks guests to call instead of showing wrong hours.
+- The chat assistant reads the hours from the website. This needs the new `backend/chat-worker.js` in Cloudflare.
+
 ### Added (glass look)
 - Frosted-glass cards, header, buttons, cart and chat, with lanterns, coins and envelopes drifting behind them.
 - Light that follows the mouse, or the scroll on phones. Small cards tilt, and cards rise and shine as they come into view.

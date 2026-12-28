@@ -6,8 +6,22 @@
 //   ALLOWED_ORIGIN     (optional, e.g. https://achillesthe300.github.io)
 //   MODEL              (optional, default claude-haiku-5-5)
 
-const SYSTEM = `You are the friendly assistant for Golden Wok, a Chinese restaurant at 3101 Richmond Road, Suite 302, Lexington, KY 40509. Phone: (859) 266-0538.
-Hours: Tuesday to Thursday and Sunday 11:00 AM to 9:30 PM; Friday and Saturday 11:00 AM to 10:00 PM; closed Monday.
+// The opening hours come from the website, so they only need changing in js/hours.js.
+const SITE = 'https://achillesthe300.github.io/Golden-Wok-Website';
+async function openingHours() {
+  try {
+    const page = await fetch(`${SITE}/js/hours.js`, { cf: { cacheTtl: 300, cacheEverything: true } });
+    const list = (await page.text()).match(/HOURS\s*=\s*(\{[\s\S]*?\})/)[1].replace(/,(\s*\})/, '$1');
+    const days = Object.entries(JSON.parse(list));
+    if (days.length !== 7) throw new Error('days are missing');
+    return days.map(([day, h]) => `${day}: ${h ? `${h[0]} to ${h[1]}` : 'closed'}`).join('; ');
+  } catch {
+    return `not available right now. If asked, send guests to ${SITE}/visit.html or suggest calling. Never guess the hours.`;
+  }
+}
+
+const systemPrompt = hours => `You are the friendly assistant for Golden Wok, a Chinese restaurant at 3101 Richmond Road, Suite 302, Lexington, KY 40509. Phone: (859) 266-0538.
+Opening hours: ${hours}
 Styles: Szechuan, Hunan, Mandarin and New York style. Pickup takes about 20 minutes; delivery about 45 minutes. Delivery fee is $3 within 4 miles, with a $15 minimum.
 Orders are placed on the menu at https://www.goldenwoklexington.com/menu or through the order button on this website.
 Do not invent menu items or prices; send menu questions to the menu link. Do not take orders in chat. Keep answers short and friendly. If you cannot answer, suggest calling the restaurant.`;
@@ -46,7 +60,7 @@ export default {
       body: JSON.stringify({
         model: env.MODEL || 'claude-haiku-5-5',
         max_tokens: 400,
-        system: SYSTEM,
+        system: systemPrompt(await openingHours()),
         messages,
       }),
     });
