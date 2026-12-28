@@ -60,7 +60,7 @@ The four guest favorites, a picture for every section of the menu, all twelve zo
 
 <div align="center">
 
-<img src="images/readme/languages.webp" alt="A Popular dish with its 3D plate, in English, Chinese, Spanish and French" width="820">
+<img src="images/readme/languages.webp" alt="Popular dishes on their 3D plates, in English, Chinese, Spanish and French" width="820">
 
 </div>
 
