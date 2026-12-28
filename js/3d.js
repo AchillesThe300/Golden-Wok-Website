@@ -10,7 +10,11 @@
     tileZan: [20, 1, 3, 110, 110], dog: [22, 0, 3, 150, 156], bubble: [22, 0, 3, 170, 154], wok: [28, 0, 2.6, 220, 151], pig: [22, 0, 3, 150, 156], tileYan: [20, 1, 2.9, 110, 110],
     clock: [24, 0, 4, 170, 179], rat: [22, 0, 3, 150, 147], ox: [22, 0, 3, 150, 164], tiger: [22, 0, 3, 150, 142], tileHao: [20, 1, 2.8, 110, 110], chef: [24, 0, 3, 200, 225],
     eggroll: [22, 1, 2.9, 150, 126], soup: [22, 0, 3.2, 150, 122], chow: [24, 1, 3.4, 150, 102], eggfoo: [24, 1, 3.6, 150, 102], chicken: [22, 1, 3.1, 150, 144],
-    ribs: [22, 1, 3.3, 150, 136], beef: [24, 1, 3.5, 150, 102], shrimp: [22, 1, 3, 150, 139], rice: [24, 1, 3.4, 150, 102]
+    ribs: [22, 1, 3.3, 150, 136], beef: [24, 1, 3.5, 150, 102], shrimp: [22, 1, 3, 150, 139], rice: [24, 1, 3.4, 150, 102],
+    // large ones, for the dish window and the kitchen
+    eggrollL: [22, 1, 3.4, 320, 270], soupL: [22, 0, 3.8, 320, 260], chowL: [24, 1, 3.8, 320, 217], eggfooL: [24, 1, 3.8, 320, 217], chickenL: [22, 1, 3.6, 280, 269],
+    ribsL: [22, 1, 3.6, 320, 289], beefL: [24, 1, 3.8, 320, 217], shrimpL: [22, 1, 3.6, 300, 277], bowlL: [24, 0, 3, 300, 300], boxL: [22, 1, 3.4, 260, 302],
+    chefL: [24, 0, 3.2, 260, 293], wokL: [28, 0, 2.4, 470, 323], fire: [26, 0, 1.9, 420, 254]
   };
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, canSee = 'IntersectionObserver' in window;
   if (!canSee) return;
@@ -64,6 +68,8 @@
     near.observe(box);
     return box;
   }
+
+  window.film3d = function (box, name) { return FILMS[name] ? fill(box, name) : null; };   // for dish.js
 
   // ---------- Welcome ----------
   swap(document.querySelector('.hero .seal'), 'seal');
@@ -134,7 +140,11 @@
   add(document.getElementById('thanks'), 'box');
   var lines = document.getElementById('cart-lines');
   if (lines) {
-    var empty = add(lines.parentNode, 'box'), look = function () { empty.style.display = lines.children.length ? 'none' : ''; };
+    var empty = add(lines.parentNode, 'box'), look = function () {
+      empty.style.display = lines.children.length ? 'none' : '';
+      // A small still picture beside each dish: the first frame of its strip
+      all('.cart-pic', lines).forEach(function (b) { var f = FILMS[b.dataset.film]; b.style.cssText = 'aspect-ratio:' + f[3] + '/' + f[4] + ';background:url("images/3d/' + b.dataset.film + '.webp") 0 0/' + f[0] * 100 + '% 100% no-repeat'; });
+    };
     empty.id = 'cart-empty3d'; lines.before(empty); look(); new MutationObserver(look).observe(lines, { childList: true });
   }
   if (!calm) load('coinFu').then(function () { document.documentElement.classList.add('coin3d'); }, function () {});

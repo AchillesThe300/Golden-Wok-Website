@@ -299,7 +299,7 @@ const MORE_TEXT = {
   go_order: ["Continue to Order →", "继续：点餐 →", "Continuar a Pedir →", "Continuer vers Commander →"],
   go_home: ["Back to Home →", "返回首页 →", "Volver al inicio →", "Retour à l'accueil →"],
   fav_title: ["Start here", "从这里开始", "Empiece aquí", "Commencez ici"],
-  fav_lead: ["A few dishes guests come back for. Tap any card to see it on the menu.", "几道让客人一再光顾的菜。点击卡片即可在菜单中查看。", "Algunos platos por los que los clientes vuelven. Toque una tarjeta para verlo en el menú.", "Quelques plats pour lesquels on revient. Touchez une carte pour la voir au menu."],
+  fav_lead: ["A few dishes guests come back for. Tap one to choose a size and add it to your cart.", "几道让客人一再光顾的菜。点击即可选择份量并加入购物车。", "Algunos platos por los que los clientes vuelven. Toque uno para elegir el tamaño y agregarlo al carrito.", "Quelques plats pour lesquels on revient. Touchez-en un pour choisir la taille et l'ajouter au panier."],
   fav_badge: ["Popular", "人气", "Popular", "Populaire"],
   fav_from: ["from", "起价", "desde", "dès"],
   fav_1: ["Crispy chicken in a bright, tangy sauce.", "外酥鸡块，裹上酸甜开胃的酱汁。", "Pollo crujiente en una salsa viva y agridulce.", "Poulet croustillant dans une sauce vive et acidulée."],
@@ -340,6 +340,18 @@ const MORE_TEXT = {
   again_add: ["Add it all", "全部加入", "Agregar todo", "Tout ajouter"],
   and_more: ["and {n} more", "另外 {n} 样", "y {n} más", "et {n} de plus"],
   change: ["Change", "修改", "Cambiar", "Modifier"],
+  dish_see: ["See it on the menu", "在菜单中查看", "Ver en el menú", "Voir au menu"],
+  dish_note: ["Illustration, not a photo", "插图，非实物照片", "Ilustración, no es una foto", "Illustration, pas une photo"],
+  dish_alone: ["On its own", "单点", "Solo", "Seul"],
+  dish_combo: ["Combination platter", "套餐", "Combinado", "Plat combiné"],
+  added: ["{n} added to your cart", "{n} 已加入购物车", "{n} en su carrito", "{n} ajouté au panier"],
+  undo: ["Undo", "撤销", "Deshacer", "Annuler"],
+  view_cart: ["View cart", "查看购物车", "Ver carrito", "Voir le panier"],
+  ready_now: ["Order now and pick it up about {t}", "现在下单，约 {t} 可取", "Pida ahora y recójalo hacia las {t}", "Commandez maintenant, prêt vers {t}"],
+  ready_first: ["First pickup today at {t}", "今天最早 {t} 可取", "Primera recogida hoy a las {t}", "Premier retrait aujourd'hui à {t}"],
+  kit_t: ["Straight from the wok", "出锅就上桌", "Directo del wok", "Tout droit du wok"],
+  kit_p: ["Every dish is cooked to order in our open kitchen. Come and watch the wok at work.", "每道菜都在开放式厨房现点现做，欢迎来看大厨颠锅。", "Cada plato se cocina al momento en nuestra cocina abierta. Venga a ver el wok en acción.", "Chaque plat est préparé à la commande dans notre cuisine ouverte. Venez voir le wok à l'œuvre."],
+  kit_toss: ["Toss the wok", "颠一下锅", "Saltear el wok", "Faire sauter le wok"],
   zod_years: ["Years: ", "年份：", "Años: ", "Années : "]
 };
 Object.keys(MORE_TEXT).forEach(key => ["en", "zh", "es", "fr"].forEach((lang, i) => { I18N[lang][key] = MORE_TEXT[key][i]; }));
@@ -797,6 +809,14 @@ function lastOrder() {
     return Date.now() - saved.at > 182 * 86400 * 1000 ? [] : readItems(saved.items);
   } catch (_) { return []; }
 }
+// The 3D picture that suits a dish, from images/3d/. The first line that fits wins, and a takeout box is used when none does.
+const PICTURES = [
+  [/^(vegetable (?!egg)|plain|bean curd|broccoli spears|buddha|fresh mixed)/i, "box"], [/egg roll|spring roll/i, "eggroll"], [/egg foo/i, "eggfoo"], [/soup/i, "soup"],
+  [/fried rice/i, "rice"], [/lo mein/i, "wok"], [/chow mein/i, "chow"], [/mei fun/i, "bowl"], [/rib/i, "ribs"], [/rangoon|toast|satay|pupu/i, "box"],
+  [/family|combination|delight|dragon|chow shan/i, "chef"], [/shrimp|scallop|seafood/i, "shrimp"], [/beef|steak/i, "beef"], [/pork/i, "ribs"],
+  [/sweet & sour chicken/i, "dishSweet"], [/kung po/i, "dishKung"], [/general tso|sesame|orange|honey|bourbon/i, "dishTso"], [/chicken/i, "chicken"]
+];
+const pictureOf = name => (PICTURES.find(([words]) => words.test(name)) || [0, "box"])[1];
 const ITEMS = [];
 let LANG = (() => {
   let saved = null;
@@ -867,7 +887,7 @@ function renderMenu() {
       if (section.note) html += `<div class="note">${T(section.note)}</div>`;
       section.items.forEach(([name, price, desc]) => {
         const idx = ITEMS.push({ name, price: parseFloat(price), plus: String(price).includes("+"), combo: key === "combos" }) - 1;
-        html += `<div class="item" data-dish="${esc(name)}" data-find="${esc(searchWords(name, desc, section.title))}"><div class="name">${esc(N(name))}${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
+        html += `<div class="item" data-dish="${esc(name)}" data-find="${esc(searchWords(name, desc, section.title))}"><div class="name"><button class="dish-open" type="button">${esc(N(name))}</button>${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
           `<div class="price-wrap"><div class="price">$${price}</div>` +
           `<button class="add-btn" type="button" data-idx="${idx}" aria-label="${esc(T("add_label", { n: N(name) }))}">+</button></div></div>`;
       });
@@ -929,7 +949,7 @@ function renderPopular() {
   if (all) all.textContent = T("all_dishes", { n: Object.values(MENU).flat().reduce((n, sec) => n + sec.items.length, 0) });
 }
 
-// Popular cards: jump to the dish on the menu, show it for a moment, and focus its + button.
+// Jumps to a dish on the menu, shows it for a moment, and focuses its + button.
 function showDish(name) {
   document.getElementById("menu-search").value = "";
   if (CURRENT_TAB !== "all") { CURRENT_TAB = "all"; applyLang(); } else findDishes();
@@ -946,18 +966,19 @@ function showDish(name) {
   clearTimeout(showDish.timer);
   showDish.timer = setTimeout(() => item.classList.remove("found"), 2700);
 }
-document.querySelectorAll(".fav-card[data-dish]").forEach(card => card.addEventListener("click", e => {
-  e.preventDefault();
-  showDish(card.dataset.dish);
-}));
 
 // ================= Cart =================
-function addItem(it) {
-  const existing = CART.find(c => c.name === it.name && c.combo === it.combo && !c.large);
-  if (existing) existing.qty++;
-  else CART.push({ name: it.name, price: it.price, plus: it.plus, combo: it.combo, large: false, qty: 1 });
+function addItem(it, qty = 1, large = false) {
+  const same = CART.find(c => c.name === it.name && c.combo === it.combo && c.large === large);
+  if (same) same.qty += qty;
+  else CART.push({ name: it.name, price: it.price, plus: it.plus, combo: it.combo, large, qty });
   saveCart();
   updateCart();
+  document.dispatchEvent(new CustomEvent("cartadd", { detail: { name: it.name, combo: it.combo, large, qty } })); // dish.js shows a message
+}
+function takeBack({ name, combo, large, qty }) {
+  const i = CART.findIndex(c => c.name === name && c.combo === combo && c.large === large);
+  if (i > -1) changeQty(i, -qty);
 }
 function setSize(i, large) {
   const line = CART[i], same = CART.find(c => c !== line && c.name === line.name && c.combo === line.combo && c.large === large);
@@ -1040,6 +1061,7 @@ function updateCart() {
   goBtn.textContent = T("checkout");
   lines.innerHTML = CART.map((c, i) =>
     `<div class="cart-line">
+       <span class="cart-pic" data-film="${pictureOf(c.name)}" aria-hidden="true"></span>
        <div style="flex:1">${esc(N(c.name))}${c.combo ? ` (${T("combo")})` : ""}<br>${c.plus
          ? `<select class="size-pick" data-size="${i}" aria-label="${esc(T("size") + ": " + N(c.name))}"><option value="">${sizeName(c, false)} ${money(c.price)}</option><option value="1"${c.large ? " selected" : ""}>${sizeName(c, true)} ${money(LARGE_PRICE[c.name])}</option></select>`
          : `<small>${T("each", { p: money(c.price) })}</small>`}</div>
@@ -1168,7 +1190,14 @@ function openStatus() {
   const when = ahead === 1 ? T("tomorrow") : LANG === "es" ? "el " + name.toLowerCase() : LANG === "fr" ? name.toLowerCase() : name;
   return { open: false, text: T(today ? "closed_next" : "closed_today", { d: when, t: clock(WEEK[next][0], true) }) };
 }
+// "Order now and pick it up about 12:50 PM", or why it is not possible today
+function readyText() {
+  const plan = WEEK && orderTimes("pickup");
+  if (!WEEK) return "";
+  return !plan ? shutText("pickup") : plan.asap ? T("ready_now", { t: clock(plan.asap) }) : T("ready_first", { t: clock(plan.times[0]) });
+}
 function renderOpen() {
+  document.querySelectorAll("[data-ready]").forEach(el => { el.textContent = readyText(); });
   document.querySelectorAll("[data-status]").forEach(el => {
     el.textContent = WEEK ? openStatus().text : T("hours_call");
     el.classList.toggle("is-open", !!WEEK && openStatus().open);
@@ -1308,8 +1337,8 @@ if (document.getElementById("menu-search")) {
   box.addEventListener("keydown", e => { if (e.key === "Enter") box.blur(); });
   document.getElementById("find-clear").addEventListener("click", () => { box.value = ""; findDishes(); menuTop(); box.focus(); });
   // The home page links straight to a dish
-  const dish = new URLSearchParams(location.search).get("dish");
-  if (dish) window.addEventListener("load", () => setTimeout(() => showDish(dish), 250));
+  const link = new URLSearchParams(location.search), dish = link.get("dish") || link.get("show"); // ?dish= also opens its window
+  if (dish) window.addEventListener("load", () => setTimeout(() => { showDish(dish); if (link.has("dish") && window.openDish) setTimeout(openDish, 1500, dish); }, 250));
 }
 document.getElementById("cart-open").addEventListener("click", () => openModal("cart-modal"));
 document.getElementById("cart-lines").addEventListener("click", e => {
