@@ -27,10 +27,11 @@
   "acceptsReservations": false
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=6">
-<link rel="stylesheet" href="css/glass.css?v=6">
-<link rel="stylesheet" href="css/motion.css?v=6">
-<link rel="stylesheet" href="css/3d.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/glass.css?v=7">
+<link rel="stylesheet" href="css/motion.css?v=7">
+<link rel="stylesheet" href="css/3d.css?v=7">
+<link rel="stylesheet" href="css/dish.css?v=7">
 </head>
 <body>
 <div class="edge edge-l" aria-hidden="true">
@@ -76,13 +77,37 @@
 <section class="alt" id="favorites">
   <div class="wrap">
     <h2 class="section-title" data-i18n="fav_title">Start here</h2>
-    <p class="lead" data-i18n="fav_lead">A few dishes guests come back for. Tap any card to see it on the menu.</p>
+    <p class="lead" data-i18n="fav_lead">A few dishes guests come back for. Tap one to choose a size and add it to your cart.</p>
     <div data-again-box></div>
     <div class="fav-grid">
-      <a class="fav-card" href="#menu" data-dish="Sweet &amp; Sour Chicken"><span class="fav-badge" data-i18n="fav_badge">Popular</span><h3 data-dish-name="Sweet &amp; Sour Chicken">Sweet &amp; Sour Chicken</h3><p data-i18n="fav_1">Crispy chicken in a bright, tangy sauce.</p><span class="fav-price" data-price="Sweet &amp; Sour Chicken"></span></a>
-      <a class="fav-card" href="#menu" data-dish="General Tso's Chicken"><span class="fav-badge" data-i18n="fav_badge">Popular</span><h3 data-dish-name="General Tso's Chicken">General Tso's Chicken</h3><p data-i18n="fav_2">Crispy chicken with a lightly sweet, spicy glaze.</p><span class="fav-price" data-price="General Tso's Chicken"></span></a>
-      <a class="fav-card" href="#menu" data-dish="Kung Po Chicken"><span class="fav-badge" data-i18n="fav_badge">Popular</span><h3 data-dish-name="Kung Po Chicken">Kung Po Chicken</h3><p data-i18n="fav_3">Peanuts, chili and a little heat, stir-fried.</p><span class="fav-price" data-price="Kung Po Chicken"></span></a>
-      <a class="fav-card" href="#menu" data-dish="House Special Fried Rice"><span class="fav-badge" data-i18n="fav_badge">Popular</span><h3 data-dish-name="House Special Fried Rice">House Special Fried Rice</h3><p data-i18n="fav_4">A satisfying favorite for the whole table.</p><span class="fav-price" data-price="House Special Fried Rice"></span></a>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=Sweet%20%26%20Sour%20Chicken" data-dish-name="Sweet &amp; Sour Chicken">Sweet &amp; Sour Chicken</a></h3>
+        <p data-i18n="fav_1">Crispy chicken in a bright, tangy sauce.</p>
+        <span class="fav-price" data-price="Sweet &amp; Sour Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="Sweet &amp; Sour Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=General%20Tso's%20Chicken" data-dish-name="General Tso's Chicken">General Tso's Chicken</a></h3>
+        <p data-i18n="fav_2">Crispy chicken with a lightly sweet, spicy glaze.</p>
+        <span class="fav-price" data-price="General Tso's Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="General Tso's Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=Kung%20Po%20Chicken" data-dish-name="Kung Po Chicken">Kung Po Chicken</a></h3>
+        <p data-i18n="fav_3">Peanuts, chili and a little heat, stir-fried.</p>
+        <span class="fav-price" data-price="Kung Po Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="Kung Po Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=House%20Special%20Fried%20Rice" data-dish-name="House Special Fried Rice">House Special Fried Rice</a></h3>
+        <p data-i18n="fav_4">A satisfying favorite for the whole table.</p>
+        <span class="fav-price" data-price="House Special Fried Rice"></span>
+        <button class="btn fav-add" type="button" data-add="House Special Fried Rice" data-i18n="add_cart">Add to cart</button>
+      </div>
     </div>
   </div>
 </section>
@@ -228,9 +253,10 @@
 </div>
   
 <script src="js/hours.js"></script>
-<script src="js/site.js?v=6"></script>
-<script src="js/glass.js?v=6"></script>
-<script src="js/motion.js?v=6"></script>
-<script src="js/3d.js?v=6"></script>
+<script src="js/site.js?v=7"></script>
+<script src="js/glass.js?v=7"></script>
+<script src="js/motion.js?v=7"></script>
+<script src="js/3d.js?v=7"></script>
+<script src="js/dish.js?v=7"></script>
 </body>
 </html>

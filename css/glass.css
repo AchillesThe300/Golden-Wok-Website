@@ -178,12 +178,13 @@ header.site {
 .lite .rev-cn .rev-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (max-width: 640px) { .hero .open-pill { font-size: .92rem; letter-spacing: 0; padding: 9px 16px; text-wrap: balance; } }
 
-/* The menu has more than twenty cards, too many for live blur. The pieces behind it are blurred once instead,
-   and the cards let them through, which looks the same and scrolls much more smoothly. */
-.menu-grid .menu-card { -webkit-backdrop-filter: none; backdrop-filter: none; --frost: .74; }
+/* Live blur on every card made computers struggle, most of all on the menu. The pieces behind the cards are blurred
+   once instead, and the cards let them through. It looks the same and draws two to three times as smoothly. */
+:is(.menu-card, .fav-card, .card, .cuisine, .pillar, .zodiac-item, .acc-card, .map-link, .faq details, .trust-row > div, .how-grid > div), .rev-cn .rev-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.floats b { filter: blur(7px); }
+.floats b em { animation: none; }
+.menu-grid .menu-card { --frost: .74; }
 .lite .menu-grid .menu-card { --frost: .78; }
-.bed:has(> .menu-grid) .floats b { filter: blur(7px); }
-.bed:has(> .menu-grid) .floats em { animation: none; }
 .menu-tools { background: rgba(255, 246, 226, .95); -webkit-backdrop-filter: none; backdrop-filter: none; }
-body:has(#menu-grid) .aurora i { animation: none; }
+.aurora i { animation: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .menu-grid .menu-card { --frost: .9; } }

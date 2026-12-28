@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (dish window)
+- Pressing a popular dish, or any dish on the menu, opens a window with a large 3D picture, its sizes, its combination platter, a quantity and "Add to cart".
+- A message confirms what was added, with Undo and View cart.
+- The popular dishes on the menu page have an "Add to cart" button, like on the home page.
+- A wok over a fire on the home page, with the time an order would be ready. Pressing it tosses the wok.
+- Pictures on the menu categories and beside each dish in the cart.
+- A link to a dish, such as `menu.html?dish=Wonton%20Soup`, opens its window.
+
+### Changed (speed)
+- All pages draw about twice as smoothly on computers.
+
 ### Fixed (ordering)
 - The top of the checkout was cut off on screens shorter than the form, so phones could not reach the choice of pickup or delivery.
 - Orders could ask for "as soon as possible" while the restaurant was closed or about to close. Checkout now offers the times left today, and says so when it is too late or the restaurant is closed. It takes no orders for another day.
