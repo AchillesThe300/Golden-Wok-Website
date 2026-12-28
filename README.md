@@ -13,64 +13,78 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20%E4%B8%AD%E6%96%87%20%C2%B7%20ES%20%C2%B7%20FR-b3171c)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-b3171c)](LICENSE)
 
-[Features](#what-guests-can-do) &nbsp;·&nbsp; [Ordering](#how-ordering-works) &nbsp;·&nbsp; [The restaurant](#the-restaurant) &nbsp;·&nbsp; [Change something](#change-something) &nbsp;·&nbsp; [For developers](#for-developers) &nbsp;·&nbsp; [Changelog](docs/CHANGELOG.md)
+[Pick a dish](#dishes) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Ordering](#ordering) &nbsp;·&nbsp; [A little luck](#luck) &nbsp;·&nbsp; [Come see us](#visit) &nbsp;·&nbsp; [Change something](#change) &nbsp;·&nbsp; [For developers](#developers)
 
 <br>
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter among 3D lanterns, a fortune cookie breaks open, the plates turn under the mouse, the zodiac animals move, then a dish goes into the cart, two extras reach the delivery minimum, and checkout offers a time" width="820"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A tour in seven steps: a welcome with lanterns and fireworks, a fortune cookie that breaks open, plates that turn under the mouse, the twelve zodiac animals, finding a dish on the menu, filling the bar for delivery, and choosing a time today" width="846"></a>
 
 </div>
 
-## What guests can do
+<br>
+
+<a name="dishes"></a>
+
+<h2 align="center"><img src="images/readme/sign-dishes.svg" alt="Pick a dish" width="620"></h2>
 
 <div align="center">
 
-<img src="images/readme/browse.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="262">
-<img src="images/readme/sizes.svg" alt="Two sizes. 48 dishes come in a small and a large size, each with its price." width="262">
-<img src="images/readme/cart.svg" alt="A cart that waits. Remembered for 12 hours, even when you change pages." width="262">
-<img src="images/readme/open.svg" alt="Open right now? A live sign in Lexington time, plus hours, map and directions." width="262">
-<img src="images/readme/chat.svg" alt="Quick answers. A chat assistant for hours, delivery and ordering." width="262">
-<img src="images/readme/luck.svg" alt="A little luck. Fortune cookies, zodiac signs and a Lunar New Year countdown." width="262">
-<img src="images/readme/times.svg" alt="Times that fit. Pickup and delivery times that match the opening hours." width="262">
-<img src="images/readme/extras.svg" alt="Room for a little more? Small extras in the cart, and what is still missing for delivery." width="262">
-<img src="images/readme/again.svg" alt="Same as last time? Add the dishes of the last order again with one tap." width="262">
+Press a dish to find it on the live menu.
+
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Sweet%20%26%20Sour%20Chicken"><img src="images/readme/dish-sweet-sour.svg" alt="Sweet &amp; Sour Chicken, 糖醋鸡" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=General%20Tso%27s%20Chicken"><img src="images/readme/dish-general-tso.svg" alt="General Tso's Chicken, 左宗棠鸡" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Kung%20Po%20Chicken"><img src="images/readme/dish-kung-po.svg" alt="Kung Po Chicken, 宫保鸡丁" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=House%20Special%20Fried%20Rice"><img src="images/readme/dish-fried-rice.svg" alt="House Special Fried Rice, 招牌炒饭" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Pork%20Egg%20Roll%20%28each%29"><img src="images/readme/dish-egg-roll.svg" alt="Pork Egg Roll, 猪肉春卷" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Wonton%20Soup"><img src="images/readme/dish-wonton-soup.svg" alt="Wonton Soup, 云吞汤" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Chicken%20Chow%20Mein"><img src="images/readme/dish-chow-mein.svg" alt="Chicken Chow Mein, 鸡肉炒面" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=House%20Lo%20Mein"><img src="images/readme/dish-lo-mein.svg" alt="House Lo Mein, 招牌捞面" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Barbecue%20Spare%20Ribs"><img src="images/readme/dish-spare-ribs.svg" alt="Barbecue Spare Ribs, 叉烧排骨" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Beef%20with%20Broccoli"><img src="images/readme/dish-beef-broccoli.svg" alt="Beef with Broccoli, 西兰花牛肉" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Shrimp%20with%20Lobster%20Sauce"><img src="images/readme/dish-shrimp.svg" alt="Shrimp with Lobster Sauce, 龙虾酱虾仁" width="170"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html?dish=Chicken%20Wings%20%288%29"><img src="images/readme/dish-wings.svg" alt="Chicken Wings, 鸡翅" width="170"></a>
+
+<sub>The plates are 3D illustrations, not photos of the food.</sub>
+
+</div>
+
+<br>
+
+<a name="features"></a>
+
+<h2 align="center"><img src="images/readme/sign-features.svg" alt="What guests can do" width="620"></h2>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-search-phone.svg"><img src="images/readme/f-search.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="529"></picture>
+<img src="images/readme/f-open.svg" alt="Open right now? A live sign in Lexington time, with hours, map and directions." width="262">
+<img src="images/readme/f-times.svg" alt="Times that fit. Today's pickup and delivery times, until closing." width="262">
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-cart-phone.svg"><img src="images/readme/f-cart.svg" alt="A cart that helps. It waits for 12 hours, shows what is still missing for delivery and offers small extras." width="529"></picture>
+<img src="images/readme/f-sizes.svg" alt="Two sizes. 48 dishes come small or large, each with its price." width="262">
+<img src="images/readme/f-again.svg" alt="Same as last time? Add the dishes of the last order again with one tap." width="262">
+<img src="images/readme/f-chat.svg" alt="Quick answers. A chat assistant for hours, delivery and ordering." width="262">
 
 <br><br>
 
 <img src="images/readme/phones.webp" alt="Three phones showing the soup menu with its 3D wonton soup, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
 
-</div>
+<br><br>
 
-### In moving 3D
-
-<div align="center">
-
-<img src="images/readme/dishes-1.svg" alt="Sweet and Sour Chicken and General Tso's Chicken, as 3D plates that turn" width="405">
-<img src="images/readme/dishes-2.svg" alt="Kung Po Chicken and House Special Fried Rice, as 3D plates that turn" width="405">
-<img src="images/readme/zodiac-1.svg" alt="Zodiac animals as small 3D characters: Rat, Ox, Tiger, Rabbit, Dragon, Snake" width="405">
-<img src="images/readme/zodiac-2.svg" alt="Zodiac animals as small 3D characters: Horse, Goat, Monkey, Rooster, Dog, Pig" width="405">
-<img src="images/readme/menu-1.svg" alt="3D pictures from the menu: Appetizers, Soups, Chow Mein, Egg Foo Young" width="405">
-<img src="images/readme/menu-2.svg" alt="3D pictures from the menu: Chicken, Pork, Beef, Seafood" width="405">
-
-</div>
-
-The four guest favorites, a picture for every section of the menu, all twelve zodiac animals, the lanterns, the coins and the fortune cookie are 3D models. Move the mouse across a dish to turn its plate, or tap the cookie to break it open. The food pictures are illustrations, not photos of the food.
-
-### In English, Chinese, Spanish and French
-
-<div align="center">
+Everything is written in English, Chinese, Spanish and French.
 
 <img src="images/readme/languages.webp" alt="Popular dishes on their 3D plates, in English, Chinese, Spanish and French" width="820">
 
 </div>
 
-## How ordering works
+<br>
+
+<a name="ordering"></a>
+
+<h2 align="center"><img src="images/readme/sign-order.svg" alt="From menu to table" width="620"></h2>
 
 <div align="center">
 
-<img src="images/readme/step-1.svg" alt="1. Pick your dishes. Choose a size where there is one, and add it to the cart." width="262">
-<img src="images/readme/step-2.svg" alt="2. Check out. Pickup or delivery, a time, a note for the kitchen and a tip." width="262">
-<img src="images/readme/step-3.svg" alt="3. Place the order. Online or by phone. It is already written up and copied." width="262">
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/journey-phone.svg"><img src="images/readme/journey.svg" alt="An order in four steps. 1. Pick your dishes and choose a size. 2. Check out: pickup or delivery, and a time today. 3. Place the order on the ordering page or by phone. 4. It is cooked to order: pickup in about 20 minutes, delivery in about 45." width="846"></picture>
 
 <br><br>
 
@@ -85,7 +99,29 @@ The four guest favorites, a picture for every section of the menu, all twelve zo
 > [!IMPORTANT]
 > This website does not send orders to the kitchen. It writes the order up, and the guest places it on the restaurant's [ordering page](https://www.goldenwoklexington.com/menu) or by phone. It never asks for or stores card details.
 
-## The restaurant
+<br>
+
+<a name="luck"></a>
+
+<h2 align="center"><img src="images/readme/sign-luck.svg" alt="A little luck" width="620"></h2>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/fortune-phone.svg"><img src="images/readme/fortune.svg" alt="A fortune cookie breaks open. Inside: A good meal shared with good company is worth more than gold." width="820"></picture>
+<img src="images/readme/zodiac-1.svg" alt="Zodiac animals as small 3D characters: Rat, Ox, Tiger, Rabbit, Dragon, Snake" width="405">
+<img src="images/readme/zodiac-2.svg" alt="Zodiac animals as small 3D characters: Horse, Goat, Monkey, Rooster, Dog, Pig" width="405">
+
+The website has its own cookie to crack, a countdown to Lunar New Year, and the years and meaning of each sign.
+
+</div>
+
+<br>
+
+<a name="visit"></a>
+
+<h2 align="center"><img src="images/readme/sign-visit.svg" alt="Come see us" width="620"></h2>
+
+<div align="center">
 
 <table>
 <tr><td><b>Find us</b></td><td><a href="https://www.google.com/maps/search/?api=1&query=3101+Richmond+Road+Suite+302+Lexington+KY+40509">3101 Richmond Road, Suite 302, Lexington, KY 40509</a></td></tr>
@@ -96,7 +132,13 @@ The four guest favorites, a picture for every section of the menu, all twelve zo
 <tr><td><b>Cooking</b></td><td>Szechuan, Hunan, Mandarin and New York style</td></tr>
 </table>
 
-## Change something
+</div>
+
+<br>
+
+<a name="change"></a>
+
+<h2 align="center"><img src="images/readme/sign-change.svg" alt="Change something" width="620"></h2>
 
 Everything can be edited right here on GitHub, with nothing to install. Sign in, press a button, make the change, and click **Commit changes**. It is live in about a minute, though some visitors may see the old version for up to 10 minutes.
 
@@ -161,7 +203,19 @@ The countdown moves on to the next year by itself, with dates set through 2032 i
 
 </details>
 
-## For developers
+<br>
+
+<a name="developers"></a>
+
+<h2 align="center"><img src="images/readme/sign-dev.svg" alt="For developers" width="620"></h2>
+
+<div align="center">
+
+<img src="images/readme/film.svg" alt="A strip of small pictures of the 3D horse, each turned a little further, becomes one moving horse" width="846">
+
+</div>
+
+The 3D needs no 3D engine. Each model was turned a little at a time, photographed at every step, and saved as one long picture. The page slides that picture behind a small window, which the graphics chip does almost for free.
 
 Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step. To run it on your computer:
 
@@ -212,7 +266,6 @@ Then open http://localhost:8000.
 - The page measures its own frame rate after loading and while scrolling. If it struggles, it switches to a lighter version with no live blur.
 - Phones get fewer live blurs from the start, and only the pieces on screen move.
 - The menu has more than twenty cards, so nothing behind them is blurred live. The drifting pieces are blurred once instead.
-- Each 3D model was filmed frame by frame and saved as one picture, so visitors do not download a 3D engine.
 - Each 3D picture loads just before it scrolls into view, and only the ones on screen move. If one cannot load, the flat version stays.
 - Fireworks play only while the welcome is on screen, and not on devices that struggle.
 - Text contrast on the glass was measured while the pieces drift behind it.
@@ -262,6 +315,8 @@ Each pull request, and each push to `main`, runs a test build and a CodeQL secur
 </details>
 
 **Found a security problem?** Please don't open a public issue. Follow [the security policy](docs/SECURITY.md).
+
+<br>
 
 ## License
 
