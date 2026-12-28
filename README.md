@@ -132,6 +132,8 @@ A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same fil
 | **Dish names in other languages** | `NAME` (Chinese, Spanish) and `NAME_FR` (French) in [`js/site.js`](js/site.js) |
 | **Delivery fee and minimum** | `DELIVERY_FEE` and `DELIVERY_MIN` in [`js/site.js`](js/site.js), and the sentences that mention them in `I18N` |
 | **Gallery photos** | The four placeholder tiles in [`visit.html`](visit.html) |
+| **Pickup and delivery times** | `READY_IN` in [`js/site.js`](js/site.js): how many minutes each one takes. Checkout offers times that fit the opening hours |
+| **Extras offered in the cart** | `EXTRAS` in [`js/site.js`](js/site.js) |
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
 | **Glass look** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch it off, remove those two lines from each page |
 | **Fireworks and other motion** | [`css/motion.css`](css/motion.css) and [`js/motion.js`](js/motion.js). To switch it off, remove those two lines from each page |

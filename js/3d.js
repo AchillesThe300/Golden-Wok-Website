@@ -8,7 +8,9 @@
     pin: [24, 0, 2.6, 130, 186], dishTso: [24, 1, 3.4, 340, 231], horse: [22, 0, 3, 150, 167], rabbit: [22, 0, 3, 150, 186], coinFu: [24, 0, 4.4, 156, 156], goat: [22, 0, 3, 150, 178],
     coinJin: [24, 0, 5, 156, 156], coinLa: [24, 0, 4.6, 124, 124], monkey: [22, 0, 3, 150, 156], dragon: [26, 0, 3, 150, 163], rooster: [22, 0, 3, 150, 158], snake: [22, 0, 3, 150, 144],
     tileZan: [20, 1, 3, 110, 110], dog: [22, 0, 3, 150, 156], bubble: [22, 0, 3, 170, 154], wok: [28, 0, 2.6, 220, 151], pig: [22, 0, 3, 150, 156], tileYan: [20, 1, 2.9, 110, 110],
-    clock: [24, 0, 4, 170, 179], rat: [22, 0, 3, 150, 147], ox: [22, 0, 3, 150, 164], tiger: [22, 0, 3, 150, 142], tileHao: [20, 1, 2.8, 110, 110], chef: [24, 0, 3, 200, 225]
+    clock: [24, 0, 4, 170, 179], rat: [22, 0, 3, 150, 147], ox: [22, 0, 3, 150, 164], tiger: [22, 0, 3, 150, 142], tileHao: [20, 1, 2.8, 110, 110], chef: [24, 0, 3, 200, 225],
+    eggroll: [22, 1, 2.9, 150, 126], soup: [22, 0, 3.2, 150, 122], chow: [24, 1, 3.4, 150, 102], eggfoo: [24, 1, 3.6, 150, 102], chicken: [22, 1, 3.1, 150, 144],
+    ribs: [22, 1, 3.3, 150, 136], beef: [24, 1, 3.5, 150, 102], shrimp: [22, 1, 3, 150, 139], rice: [24, 1, 3.4, 150, 102]
   };
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, canSee = 'IntersectionObserver' in window;
   if (!canSee) return;
@@ -50,9 +52,14 @@
   // Adds a 3D picture at the top of a card
   function add(card, name, className) {
     if (!card) return null;
-    var box = document.createElement('span'), el = film(name);
-    box.className = className || 'pic3d'; box.setAttribute('aria-hidden', 'true'); box.append(el);
+    var box = document.createElement('span');
+    box.className = className || 'pic3d'; box.setAttribute('aria-hidden', 'true');
     card.prepend(box);
+    return fill(box, name);
+  }
+  function fill(box, name) {
+    var el = film(name);
+    box.append(el);
     box.start3d = function () { show(el, name).catch(function () { box.remove(); }); };
     near.observe(box);
     return box;
@@ -111,6 +118,17 @@
   swap(document.querySelector('.map-pin'), 'pin');
   var ANIMALS = { '鼠': 'rat', '牛': 'ox', '虎': 'tiger', '兔': 'rabbit', '龙': 'dragon', '蛇': 'snake', '马': 'horse', '羊': 'goat', '猴': 'monkey', '鸡': 'rooster', '狗': 'dog', '猪': 'pig' };
   all('.zodiac-item').forEach(function (z) { swap(z.querySelector('.zpic'), ANIMALS[z.querySelector('.cn').textContent]); });
+
+  // ---------- Menu sections (site.js draws the menu again for each category and language) ----------
+  var SECTIONS = { sec_appetizers: 'eggroll', sec_soups: 'soup', sec_fried: 'rice', sec_chow: 'chow', sec_lo: 'wok', sec_mei: 'bowl', sec_egg: 'eggfoo', sec_chicken: 'chicken',
+    sec_pork: 'ribs', sec_beef: 'beef', sec_seafood: 'shrimp', sec_chef: 'chef', sec_combo: 'box' };
+  var grid = document.getElementById('menu-grid');
+  if (grid) {
+    var sections = function () {
+      all('.sec3d:empty', grid).forEach(function (box) { var name = SECTIONS[box.dataset.section]; if (name) { box.classList.add('pic3d'); fill(box, name); } else box.remove(); });
+    };
+    sections(); new MutationObserver(sections).observe(grid, { childList: true });
+  }
 
   // ---------- Cart ----------
   add(document.getElementById('thanks'), 'box');

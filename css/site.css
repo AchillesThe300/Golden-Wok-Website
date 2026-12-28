@@ -709,7 +709,8 @@ body { background-color: #f8ecd6; background-image: url("data:image/svg+xml,%3Cs
   .tip-out strong { color: var(--red-dark); font-size: 1.15rem; }
   @media (max-width: 640px) { .tip-options { grid-template-columns: repeat(2, 1fr); } }
 
-#checkout-modal { align-items: center; }
+/* Centered with a margin, so a form taller than the screen can still be scrolled to its top */
+#checkout-modal .panel { margin: auto; }
   #checkout-modal .panel { max-width: 600px; text-align: center; padding: 34px 30px 28px; border-radius: 20px; background: linear-gradient(170deg, #fffdf7 0%, #fdf0d5 100%); border: 2px solid #e6b325; box-shadow: 0 0 0 6px rgba(230,179,37,.15), 0 24px 60px rgba(60,10,10,.35); overflow: hidden; }
   #checkout-modal .panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, #7d0f13, #e6b325, #b3171c, #e6b325, #7d0f13); }
   #checkout-modal .panel h2 { color: #7d0f13; font-size: 1.8rem; margin-bottom: 18px; }
@@ -1273,4 +1274,44 @@ section[id] { scroll-margin-top: 76px; }
   .mobile-bar { grid-template-columns: 1.2fr 1fr; padding-left: 62px; }
   .mobile-bar a { display: grid; place-items: center; min-height: 60px; padding: 0 4px; font-size: .82rem; letter-spacing: 0; line-height: 1.25; }
   .chat-fab, body:has(#menu-grid) .chat-fab { left: 9px; right: auto; bottom: 7px; width: 46px; height: 46px; box-shadow: none; border: 1px solid rgba(255, 226, 160, .6); }
+}
+
+/* ===== Ordering: the cart, checkout and order again ===== */
+@media (pointer: coarse) { html:has(.overlay.open) { overflow: hidden; } }
+.overlay { overscroll-behavior: contain; }
+/* How close the order is to the delivery minimum */
+.meter { margin: 16px 0 4px; }
+.meter p { margin: 0 0 7px; font: 700 .9rem "Trebuchet MS", Arial, sans-serif; color: #7d0f13; }
+.meter-bar { position: relative; height: 10px; margin-right: 12px; border-radius: 99px; background: rgba(125, 15, 19, .14); }
+.meter-bar::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, #b3171c, #e6b325); clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0 round 99px); transition: clip-path .6s cubic-bezier(.2, .7, .2, 1); }
+.meter-bar i { position: absolute; left: calc(var(--p) * 100%); top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff3c4, #e6b325 55%, #b8860b); box-shadow: 0 3px 8px rgba(90, 40, 0, .35); transition: left .6s cubic-bezier(.2, .7, .2, 1); }
+.meter.full p { color: #1d6b38; }
+.meter.full .meter-bar::before { background: linear-gradient(90deg, #2f9e55, #1d6b38); }
+.extras { margin-top: 18px; }
+.extras:empty { display: none; }
+.extras > strong { display: block; margin-bottom: 8px; font: 700 .9rem "Trebuchet MS", Arial, sans-serif; color: #7d0f13; }
+.extras > div:not(.again) { display: flex; flex-wrap: wrap; gap: 8px; }
+.extras [data-extra] { min-height: 40px; padding: 8px 14px; border: 1px solid #e6b325; border-radius: 99px; background: rgba(255, 255, 255, .75); color: #3a2418; font: .88rem "Trebuchet MS", Arial, sans-serif; cursor: pointer; transition: background .2s, transform .2s; }
+.extras [data-extra] b { color: #a3151a; white-space: nowrap; }
+.extras [data-extra]:hover { background: #fff3cf; }
+.extras [data-extra]:active { transform: scale(.96); }
+/* The same dishes as last time */
+.again { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid #e6b325; border-radius: 16px; background: linear-gradient(120deg, #fff6da, #fffdf7); text-align: left; }
+.again strong { display: block; color: #7d0f13; font-size: 1.02rem; }
+.again span { color: #45322a; font-size: .92rem; }
+.again .btn { flex: none; padding: 10px 18px; font-size: .9rem; }
+[data-again-box] .again { max-width: 640px; margin: 22px auto 0; box-shadow: 0 10px 26px rgba(125, 15, 19, .12); }
+@media (max-width: 480px) { .again { flex-direction: column; align-items: stretch; text-align: center; } }
+/* Checkout */
+.co-items { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: rgba(230, 179, 37, .16); color: #45322a; font-size: .95rem; }
+.co-items button { min-height: 28px; padding: 2px 6px; border: 0; background: none; color: #a3151a; font: 700 .9rem "Trebuchet MS", Arial, sans-serif; text-decoration: underline; cursor: pointer; }
+#time-note { margin: 6px 0 0; }
+#time-note.notice { padding: 9px 13px; border-radius: 10px; border: 1px solid rgba(179, 23, 28, .35); background: rgba(179, 23, 28, .07); color: #7d0f13; }
+/* Phones: two dishes side by side, so the page is shorter */
+@media (max-width: 640px) {
+  .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fav-card { display: flex; flex-direction: column; align-items: center; padding: 16px 10px; }
+  .fav-card h3 { font-size: 1rem; margin: 8px 0 4px; }
+  .fav-card p { font-size: .84rem; line-height: 1.4; }
+  .fav-card > :last-child { margin-top: auto; }
 }
