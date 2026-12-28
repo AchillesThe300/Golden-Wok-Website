@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (menu search, contact and home page)
+- A search box on the menu. It finds dishes by name or description in English, Chinese, Spanish and French.
+- A Contact section with the phone number, address, directions and chat. Every Contact link goes there.
+- The home page shows four guest favorites to add to the cart, today's hours, the address and the phone number.
+
+### Fixed (phones and tablets)
+- Tablets had no page links at all. Phones and tablets now have a menu button with the links and languages.
+- The phone header is one row, and slides away while scrolling down.
+- The chat button sits in the bottom bar on phones, so it no longer covers text and buttons.
+- The zodiac cards fit on phones. Tapping a sign shows its years and meaning.
+- Prices on the Popular cards come from the menu, so a price changes in one place.
+
 ### Changed (opening hours)
 - The opening hours are in one place, `js/hours.js`. They used to be repeated in about ten.
 - The hours table shows times the local way in Chinese, Spanish and French.

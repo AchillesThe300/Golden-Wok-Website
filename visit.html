@@ -27,8 +27,8 @@
   "acceptsReservations": false
 }
 </script>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/glass.css?v=2">
 </head>
 <body>
 <div class="edge edge-l" aria-hidden="true">
@@ -49,18 +49,21 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">GOLDEN <span>WOK</span></a>
+    <button class="nav-btn" id="nav-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-i18n-label="nav_links" aria-label="Page links and language"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
     <nav>
       <a href="about.html" data-i18n="nav_about">About</a>
       <a href="menu.html" data-i18n="nav_menu">Menu</a>
       <a href="order.html" data-i18n="nav_order">Order</a>
       <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
-      <a href="visit.html" data-i18n="nav_contact">Contact</a>
+      <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="zh">中文</button>
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="fr">FR</button>
+    </div>
     </div>
     <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
     <a class="btn" href="menu.html" data-i18n="order_online">Order Online</a>
@@ -137,12 +140,38 @@
         <p data-i18n="rev_card2_p">Read reviews and browse photos from our diners on Yelp.</p>
         <span class="go" data-i18n="rev_go">Read more →</span>
       </a>
-      <a class="rev-card" href="visit.html">
+      <a class="rev-card" href="#contact">
         <div class="glyph seal">言</div>
         <h3 data-i18n="rev_card3_t">Tell us directly</h3>
         <p data-i18n="rev_card3_p">Have feedback or an idea? Call us at (859) 266-0538 and we will listen.</p>
         <span class="go" data-i18n="rev_go2">Get in touch →</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="nav_contact">Contact</h2>
+    <div class="info-grid trio">
+      <div class="card">
+        <h3 data-i18n="call_us">Call us</h3>
+        <p class="big">(859) 266-0538</p>
+        <p data-status></p>
+        <a class="btn" href="tel:+18592660538" data-i18n="m_call">Call (859) 266-0538</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="loc_title">Find us</h3>
+        <p class="big">3101 Richmond Road, Suite 302</p>
+        <p>Lexington, KY 40509</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ask_t">Ask a question</h3>
+        <p class="big" data-i18n="chat_title">Golden Wok Assistant</p>
+        <p data-i18n="chat_hint">Ask about our menu, hours or delivery</p>
+        <button class="btn" type="button" data-open-chat data-i18n="chat_btn">Ask Golden Wok</button>
+      </div>
     </div>
   </div>
 </section>
@@ -230,7 +259,7 @@
       <div class="foot-col foot-links">
         <a href="menu.html" data-i18n="nav_menu">Menu</a>
         <a href="visit.html" data-i18n="f_hours">Hours</a>
-        <a href="visit.html" data-i18n="nav_contact">Contact</a>
+        <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="foot-col foot-links">
         <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
@@ -258,7 +287,7 @@
   </form>
 </div>
 <script src="js/hours.js"></script>
-<script src="js/site.js"></script>
-<script src="js/glass.js"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/glass.js?v=2"></script>
 </body>
 </html>

@@ -27,8 +27,8 @@
   "acceptsReservations": false
 }
 </script>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/glass.css?v=2">
 </head>
 <body class="about-page">
 <div class="edge edge-l" aria-hidden="true">
@@ -49,18 +49,21 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">GOLDEN <span>WOK</span></a>
+    <button class="nav-btn" id="nav-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-i18n-label="nav_links" aria-label="Page links and language"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
     <nav>
       <a href="about.html" data-i18n="nav_about">About</a>
       <a href="menu.html" data-i18n="nav_menu">Menu</a>
       <a href="order.html" data-i18n="nav_order">Order</a>
       <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
-      <a href="visit.html" data-i18n="nav_contact">Contact</a>
+      <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="zh">中文</button>
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="fr">FR</button>
+    </div>
     </div>
     <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
     <a class="btn" href="menu.html" data-i18n="order_online">Order Online</a>
@@ -199,7 +202,7 @@
       <div class="foot-col foot-links">
         <a href="menu.html" data-i18n="nav_menu">Menu</a>
         <a href="visit.html" data-i18n="f_hours">Hours</a>
-        <a href="visit.html" data-i18n="nav_contact">Contact</a>
+        <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="foot-col foot-links">
         <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
@@ -227,7 +230,7 @@
   </form>
 </div>
 <script src="js/hours.js"></script>
-<script src="js/site.js"></script>
-<script src="js/glass.js"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/glass.js?v=2"></script>
 </body>
 </html>

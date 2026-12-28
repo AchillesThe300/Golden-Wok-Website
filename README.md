@@ -25,7 +25,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <div align="center">
 
-<img src="images/readme/browse.svg" alt="The whole menu. 154 dishes with filters. Tap a Popular card to jump to the dish." width="262">
+<img src="images/readme/browse.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="262">
 <img src="images/readme/sizes.svg" alt="Two sizes. 48 dishes come in a small and a large size, each with its price." width="262">
 <img src="images/readme/cart.svg" alt="A cart that waits. Remembered for 12 hours, even when you change pages." width="262">
 <img src="images/readme/open.svg" alt="Open right now? A live sign in Lexington time, plus hours, map and directions." width="262">
@@ -114,7 +114,7 @@ A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same fil
 
 | To change | Where |
 |:---|:---|
-| **Dishes and prices** | `MENU` and `LARGE_PRICE` in [`js/site.js`](js/site.js). The four Popular cards have their own prices in [`menu.html`](menu.html) |
+| **Dishes and prices** | `MENU` and `LARGE_PRICE` in [`js/site.js`](js/site.js). The Popular cards follow by themselves |
 | **Any wording** | `I18N` and `MORE_TEXT` in [`js/site.js`](js/site.js). Change all four languages |
 | **Dish names in other languages** | `NAME` (Chinese, Spanish) and `NAME_FR` (French) in [`js/site.js`](js/site.js) |
 | **Delivery fee and minimum** | `DELIVERY_FEE` and `DELIVERY_MIN` in [`js/site.js`](js/site.js), and the sentences that mention them in `I18N` |
@@ -152,10 +152,10 @@ Then open http://localhost:8000.
 
 ```text
 .
-├── index.html               Home
+├── index.html               Home, guest favorites and how to visit
 ├── about.html               Story, cuisines and Chinese zodiac
 ├── menu.html                Popular dishes and the full menu
-├── visit.html               Hours, map, gallery, FAQ and reviews
+├── visit.html               Hours, map, gallery, FAQ, reviews and contact
 ├── order.html               How to order, and account links
 ├── css/
 │   ├── site.css             Layout, colors and type
