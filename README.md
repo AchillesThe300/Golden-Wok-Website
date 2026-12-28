@@ -17,7 +17,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br>
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter among 3D lanterns, a 3D fortune cookie breaks open, the plates turn under the mouse, the zodiac animals move, then a dish goes from its Popular card to the cart" width="820"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A short tour: the name lands letter by letter among 3D lanterns, a fortune cookie breaks open, the plates turn under the mouse, the zodiac animals move, then a dish goes into the cart, two extras reach the delivery minimum, and checkout offers a time" width="820"></a>
 
 </div>
 
@@ -31,10 +31,13 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 <img src="images/readme/open.svg" alt="Open right now? A live sign in Lexington time, plus hours, map and directions." width="262">
 <img src="images/readme/chat.svg" alt="Quick answers. A chat assistant for hours, delivery and ordering." width="262">
 <img src="images/readme/luck.svg" alt="A little luck. Fortune cookies, zodiac signs and a Lunar New Year countdown." width="262">
+<img src="images/readme/times.svg" alt="Times that fit. Pickup and delivery times that match the opening hours." width="262">
+<img src="images/readme/extras.svg" alt="Room for a little more? Small extras in the cart, and what is still missing for delivery." width="262">
+<img src="images/readme/again.svg" alt="Same as last time? Add the dishes of the last order again with one tap." width="262">
 
 <br><br>
 
-<img src="images/readme/phones.webp" alt="Three phones showing the soup menu, the home page with its 3D seal and lanterns, and a cart with a choice of size" width="820">
+<img src="images/readme/phones.webp" alt="Three phones showing the soup menu with its 3D wonton soup, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
 
 </div>
 
@@ -46,16 +49,18 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 <img src="images/readme/dishes-2.svg" alt="Kung Po Chicken and House Special Fried Rice, as 3D plates that turn" width="405">
 <img src="images/readme/zodiac-1.svg" alt="Zodiac animals as small 3D characters: Rat, Ox, Tiger, Rabbit, Dragon, Snake" width="405">
 <img src="images/readme/zodiac-2.svg" alt="Zodiac animals as small 3D characters: Horse, Goat, Monkey, Rooster, Dog, Pig" width="405">
+<img src="images/readme/menu-1.svg" alt="3D pictures from the menu: Appetizers, Soups, Chow Mein, Egg Foo Young" width="405">
+<img src="images/readme/menu-2.svg" alt="3D pictures from the menu: Chicken, Pork, Beef, Seafood" width="405">
 
 </div>
 
-The four guest favorites, all twelve zodiac animals, the lanterns, the coins and the fortune cookie are 3D models. Move the mouse across a dish to turn its plate, or tap the cookie to break it open. The dishes are illustrations, not photos of the food.
+The four guest favorites, a picture for every section of the menu, all twelve zodiac animals, the lanterns, the coins and the fortune cookie are 3D models. Move the mouse across a dish to turn its plate, or tap the cookie to break it open. The food pictures are illustrations, not photos of the food.
 
 ### In English, Chinese, Spanish and French
 
 <div align="center">
 
-<img src="images/readme/languages.webp" alt="A Popular dish with its 3D plate, in English, Chinese, Spanish and French" width="820">
+<img src="images/readme/languages.webp" alt="Popular dishes on their 3D plates, in English, Chinese, Spanish and French" width="820">
 
 </div>
 
@@ -69,7 +74,13 @@ The four guest favorites, all twelve zodiac animals, the lanterns, the coins and
 
 <br><br>
 
+<img src="images/readme/ordering.webp" alt="Three phones: an offer to order the same dishes as last time, a cart with a bar showing how much is missing for delivery, and a checkout with a pickup time" width="820">
+
 </div>
+
+- **Times follow the opening hours.** While the restaurant is open, checkout offers "as soon as possible" and every 15 minutes until closing. When it is closed or about to close, it says so and offers the next open day. The restaurant confirms the time.
+- **The cart shows the way to delivery.** A coin moves along a bar until the $15 minimum is reached, and small extras are one tap away.
+- **Ordering again takes one tap.** The site remembers only the dishes of the last order, on the guest's own device. It never keeps a name, phone number or address.
 
 > [!IMPORTANT]
 > This website does not send orders to the kitchen. It writes the order up, and the guest places it on the restaurant's [ordering page](https://www.goldenwoklexington.com/menu) or by phone. It never asks for or stores card details.
@@ -200,6 +211,7 @@ Then open http://localhost:8000.
 
 - The page measures its own frame rate after loading and while scrolling. If it struggles, it switches to a lighter version with no live blur.
 - Phones get fewer live blurs from the start, and only the pieces on screen move.
+- The menu has more than twenty cards, so nothing behind them is blurred live. The drifting pieces are blurred once instead.
 - Each 3D model was filmed frame by frame and saved as one picture, so visitors do not download a 3D engine.
 - Each 3D picture loads just before it scrolls into view, and only the ones on screen move. If one cannot load, the flat version stays.
 - Fireworks play only while the welcome is on screen, and not on devices that struggle.
