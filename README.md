@@ -67,11 +67,12 @@ The official website of **Golden Wok**, a Chinese restaurant in Lexington, Kentu
 | **Checkout** | Pickup or delivery, a tip of 10, 15, 20 or 25 percent (or a custom amount), and a clear total |
 | **Four languages** | English, 中文, Español and Français. The choice is remembered on the device |
 | **Live status** | Open or closed right now on the home page, based on Eastern Time, with the next opening time |
-| **Lunar New Year** | A live countdown to February 6, 2027, and a fortune cookie to crack |
+| **Lunar New Year** | A live countdown that moves on to the next new year by itself (dates set through 2032), and a fortune cookie to crack |
 | **Chinese zodiac** | All twelve signs, with the current year and the next year highlighted |
 | **Visit page** | Hours, a map, a gallery section, frequently asked questions and reviews |
 | **Chat assistant** | Answers questions about hours, the menu, delivery and ordering |
-| **Motion** | Sections fade in on scroll and adding an item sends a gold dot to the cart |
+| **Glass look** | Frosted cards with lanterns, gold coins and red envelopes drifting behind them. On slow devices the page switches to a lighter version by itself |
+| **Motion** | Light follows the mouse across the glass (or the scroll on phones), small cards tilt, and cards rise and shine as they come into view |
 | **Accessibility** | Keyboard-friendly dialogs, selected states announced to screen readers, and reduced motion respected |
 
 ---
@@ -150,9 +151,10 @@ Then open http://localhost:8000 in your browser.
 | Menu items and prices | The `MENU` object in `js/site.js`. For items marked `+`, set the larger size's price in `LARGE_PRICE` too. The four Popular cards have their own prices in `menu.html`. |
 | Delivery fee and minimum | `DELIVERY_FEE` and `DELIVERY_MIN` in `js/site.js`, and the sentences that mention them in `I18N` |
 | Item names in other languages | The `NAME` and `NAME_FR` objects in `js/site.js` |
-| Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`) |
+| Text in each language | The `I18N` object in `js/site.js` (`en`, `zh`, `es`, `fr`), and `MORE_TEXT` just below it, which has one line per phrase |
+| Glass look | `css/glass.css` and `js/glass.js`. To switch it off, remove those two lines from each page |
 | Opening hours | Change all of these together: the `HOURS` array and the closing times in `computeOpen()` in `js/site.js`, the footer hours (`f_hrs`) in `I18N`, the `openingHoursSpecification` block in each page's `<head>`, and the hours in the `SYSTEM` prompt in `backend/chat-worker.js` |
-| Lunar New Year date | The countdown target in `js/site.js` and the text in `index.html` |
+| Lunar New Year date | `NEW_YEARS` in `js/site.js`. The highlighted signs on the About page are set in `about.html` |
 | Gallery photos | The placeholder tiles on `visit.html` |
 | Page layout and colors | `css/site.css` and the page's `.html` file |
 | Motion | The "More motion" section and the phone rules at the end of `css/site.css`, and the last block of `js/site.js`. Visitors who ask for reduced motion see none of it. |
@@ -195,6 +197,8 @@ Then open http://localhost:8000 in your browser.
 ├── visit.html               Hours, location, gallery, FAQ, reviews
 ├── order.html               How to order and account links
 ├── css/site.css             Styles shared by all pages
+├── css/glass.css            Frosted-glass look
+├── js/glass.js              Drifting pieces, light and tilt for the glass look
 ├── js/site.js               Menu, language, cart, hours, checkout and chat
 ├── backend/chat-worker.js   Cloudflare Worker for the chat assistant
 ├── images/                  Preview images for this README and social sharing

@@ -527,7 +527,7 @@
 
 /* ===== Zodiac: years pop up on hover ===== */
   .zodiac-item::after {
-    content: "Years: " attr(data-years) "\A" attr(data-desc); white-space: pre-line; position: absolute; left: 50%; top: 100%; z-index: 5;
+    content: attr(data-label) attr(data-years) "\A" attr(data-desc); white-space: pre-line; position: absolute; left: 50%; top: 100%; z-index: 5;
     transform: translate(-50%, 4px); width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px;
     background: var(--red-dark); color: #fff7e6; font-family: "Trebuchet MS", Arial, sans-serif; font-size: .8rem; line-height: 1.4;
     box-shadow: 0 10px 24px rgba(60,10,10,.3); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
@@ -542,7 +542,7 @@
     .zodiac-grid { grid-template-columns: repeat(2, 1fr); }
     .zodiac-item { padding: 16px 12px 14px; text-align: center; }
     .zodiac-item::after, .zodiac-item:hover::after, .zodiac-item:focus-visible::after {
-      content: "Years: " attr(data-years) "\A" attr(data-desc); white-space: pre-line;
+      content: attr(data-label) attr(data-years) "\A" attr(data-desc); white-space: pre-line;
       position: static; display: block; transform: none; opacity: 1; width: auto; max-width: none;
       margin-top: 10px; padding: 0; background: none; box-shadow: none; border-radius: 0;
       color: var(--ink); font-family: "Trebuchet MS", Arial, sans-serif; font-size: .78rem; line-height: 1.45; text-align: left;
@@ -1176,3 +1176,5 @@ body:has(#menu-grid) :is(.chat-fab, .chat-panel) { right: auto; left: 20px; }
 .qty { flex: none; }
 .size-pick { display: block; }
 @media (max-width: 640px) { .cart-line { gap: 8px; } .cart-line > div:last-child { min-width: 58px !important; } .size-pick { width: 100%; padding: 8px 4px; font-size: .82rem; } }
+/* Longer languages: keep the header links on one line */
+@media (min-width: 1101px) and (max-width: 1340px) { header.site .wrap { gap: 14px; } header.site nav { white-space: nowrap; } header.site nav a { margin-left: 9px; font-size: .76rem; letter-spacing: .2px; } }

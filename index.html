@@ -32,6 +32,7 @@
 }
 </script>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/glass.css">
 </head>
 <body>
 <div class="edge edge-l" aria-hidden="true">
@@ -55,7 +56,7 @@
     <nav>
       <a href="about.html" data-i18n="nav_about">About</a>
       <a href="menu.html" data-i18n="nav_menu">Menu</a>
-      <a href="order.html">Order</a>
+      <a href="order.html" data-i18n="nav_order">Order</a>
       <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
       <a href="visit.html" data-i18n="nav_contact">Contact</a>
     </nav>
@@ -104,18 +105,18 @@
   <div class="lny-wrap" id="lny" aria-label="Lunar New Year" style="margin-top:48px">
     <div>
       <div class="lny-cn" aria-hidden="true">农历新年</div>
-      <div class="lny-text"><span id="lny-days">--</span>days until Lunar New Year 2027</div>
-      <div class="lny-sub">February 6, 2027 · Year of the Goat</div>
+      <div class="lny-text"><span id="lny-days">--</span><span id="lny-until">days until Lunar New Year 2027</span></div>
+      <div class="lny-sub" id="lny-date">February 6, 2027 · Year of the Goat</div>
     </div>
     <div>
       <div class="lny-cookie" id="lny-cookie">
-        <button class="cookie-btn" id="cookie" type="button" aria-label="Crack a fortune cookie">
+        <button class="cookie-btn" id="cookie" type="button" data-i18n-label="cookie_label" aria-label="Crack a fortune cookie">
           <svg viewBox="0 0 200 120" width="190" height="114" aria-hidden="true">
             <path class="half l" d="M100 14 C48 14 8 46 8 80 C8 102 42 110 100 110 Z" fill="#e6b325" stroke="#7d0f13" stroke-width="3"/>
             <path class="half r" d="M100 14 C152 14 192 46 192 80 C192 102 158 110 100 110 Z" fill="#f9de7a" stroke="#7d0f13" stroke-width="3"/>
             <path d="M52 64 Q100 42 148 64" fill="none" stroke="#b3171c" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/>
           </svg>
-          <span class="cookie-label">Tap to crack</span>
+          <span class="cookie-label" data-i18n="cookie_tap">Tap to crack</span>
         </button>
         <div class="paper"><p class="fortune-text" id="fortune-text" aria-live="polite"></p></div>
       </div>
@@ -124,9 +125,9 @@
 </div>
 
 <div class="trust-row">
-  <div><strong>Cooked to order</strong><span>Made fresh when you order it</span></div>
-  <div><strong>Open kitchen</strong><span>Watch the wok from the counter</span></div>
-  <div><strong>Pickup ~20 min</strong><span>Delivery about 45 minutes</span></div>
+  <div><strong data-i18n="p1_t">Cooked to order</strong><span data-i18n="trust_1">Made fresh when you order it</span></div>
+  <div><strong data-i18n="p2_t">Open kitchen</strong><span data-i18n="trust_2">Watch the wok from the counter</span></div>
+  <div><strong data-i18n="trust_3_t">Pickup ~20 min</strong><span data-i18n="trust_3">Delivery about 45 minutes</span></div>
 </div>
 
 <div class="cn-strip" aria-hidden="true"><span>金镬中餐</span><i>·</i><span>现点现做</span><i>·</i><span>四川</span><i>·</i><span>湖南</span><i>·</i><span>官府</span><i>·</i><span>纽约风味</span></div>
@@ -135,7 +136,7 @@
 </main>
 <div class="overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
   <div class="panel">
-    <button class="close" type="button" data-close="cart-modal" aria-label="Close">&times;</button>
+    <button class="close" type="button" data-close="cart-modal" data-i18n-label="close" aria-label="Close">&times;</button>
     <h2 id="cart-title" data-i18n="cart_title">Your order</h2>
     <div id="cart-lines"></div>
     <div class="totals" id="cart-totals"></div>
@@ -147,7 +148,7 @@
 <!-- Checkout -->
 <div class="overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
   <div class="panel">
-    <button class="close" type="button" data-close="checkout-modal" aria-label="Close">&times;</button>
+    <button class="close" type="button" data-close="checkout-modal" data-i18n-label="close" aria-label="Close">&times;</button>
     <div class="co-seal" aria-hidden="true">结</div>
     <h2 id="checkout-title" data-i18n="checkout">Checkout</h2>
     <form id="checkout-form" novalidate>
@@ -182,10 +183,10 @@
       </div>
       <div class="form-row hidden" id="tip-custom-row"><label for="tip-custom" data-i18n="tip_amount">Tip</label><input id="tip-custom" type="number" min="0" step="0.01" placeholder="0.00"></div>
       <div class="form-row payment-section">
-        <span class="label">Payment</span>
+        <span class="label" data-i18n="pay_title">Payment</span>
         <div class="radio-row pay-row">
-          <label><input type="radio" name="paym" value="online" checked><span>Pay online</span><small>Secure card checkout</small></label>
-          <label><input type="radio" name="paym" value="in-person"><span>Pay at pickup or delivery</span><small>Card or cash</small></label>
+          <label><input type="radio" name="paym" value="online" checked><span data-i18n="pay_online">Pay online</span><small data-i18n="pay_online_p">Secure card checkout</small></label>
+          <label><input type="radio" name="paym" value="in-person"><span data-i18n="pay_person">Pay at pickup or delivery</span><small data-i18n="pay_person_p">Card or cash</small></label>
         </div>
       </div>
       <div class="totals" id="checkout-totals"></div>
@@ -202,7 +203,7 @@
   </div>
 </div>
 
-<div class="continue-wrap"><a class="btn continue" href="about.html">Continue to About &rarr;</a></div>
+<div class="continue-wrap"><a class="btn continue" href="about.html" data-i18n="go_about">Continue to About &rarr;</a></div>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -233,15 +234,16 @@
   <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="m_order">Order online</a>
 </nav>
 
-<button class="chat-fab" id="chat-fab" type="button">Ask Golden Wok</button>
+<button class="chat-fab" id="chat-fab" type="button" data-i18n="chat_btn">Ask Golden Wok</button>
 <div class="chat-panel" id="chat-panel" hidden>
-  <div class="chat-head"><span>Golden Wok Assistant</span><button type="button" id="chat-close" aria-label="Close chat">&times;</button></div>
+  <div class="chat-head"><span data-i18n="chat_title">Golden Wok Assistant</span><button type="button" id="chat-close" data-i18n-label="close" aria-label="Close chat">&times;</button></div>
   <div class="chat-log" id="chat-log"></div>
   <form class="chat-form" id="chat-form">
-    <input id="chat-input" type="text" maxlength="500" placeholder="Ask about our menu, hours or delivery" autocomplete="off">
-    <button type="submit">Send</button>
+    <input id="chat-input" type="text" maxlength="500" data-i18n-hint="chat_hint" data-i18n-label="chat_hint" placeholder="Ask about our menu, hours or delivery" aria-label="Ask about our menu, hours or delivery" autocomplete="off">
+    <button type="submit" data-i18n="chat_send">Send</button>
   </form>
 </div>
 <script src="js/site.js"></script>
+<script src="js/glass.js"></script>
 </body>
 </html>

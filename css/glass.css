@@ -1,0 +1,180 @@
+/* Glass look: frosted cards with lanterns, coins and envelopes drifting behind them.
+   Works together with js/glass.js. To switch it off, remove both lines from the <head> and foot of each page. */
+
+@property --sheen { syntax: "<percentage>"; inherits: false; initial-value: -70%; }
+
+:root {
+  --glass: 255, 255, 255;
+  --frost: .56;
+  --rim: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 -14px 26px -14px rgba(255, 255, 255, .7);
+  --lift: 0 14px 34px rgba(110, 30, 10, .16);
+}
+
+/* ---------- Soft coloured light behind every page ---------- */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 74vmax; height: 74vmax; border-radius: 50%; animation: wander 34s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { left: -26vmax; top: -22vmax; background: radial-gradient(circle, rgba(240, 176, 38, .38), transparent 66%); }
+.aurora i:nth-child(2) { right: -30vmax; top: 4vmax; background: radial-gradient(circle, rgba(214, 48, 40, .27), transparent 66%); animation-duration: 43s; animation-delay: -12s; }
+.aurora i:nth-child(3) { left: 12vmax; bottom: -42vmax; background: radial-gradient(circle, rgba(244, 132, 52, .32), transparent 66%); animation-duration: 51s; animation-delay: -27s; }
+@keyframes wander { to { transform: translate(18vmax, 13vmax) scale(1.16); } }
+section.alt, .how { background: linear-gradient(180deg, rgba(255, 246, 222, .5), rgba(255, 238, 205, .3)); }
+.continue-wrap { background: none; }
+
+/* ---------- The glass ---------- */
+:is(.menu-card, .card, .cuisine, .pillar, .zodiac-item, .fav-card, .rev-card, .acc-card, .map-link, .faq details, .trust-row > div, .how-grid > div) {
+  --mx: 50%; --my: -40%;
+  background:
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--glass), .75), transparent 70%),
+    linear-gradient(112deg, transparent calc(var(--sheen) - 16%), rgba(var(--glass), .85) var(--sheen), transparent calc(var(--sheen) + 16%)),
+    linear-gradient(150deg, rgba(var(--glass), calc(var(--frost) + .16)), rgba(var(--glass), var(--frost)) 45%, rgba(var(--glass), calc(var(--frost) - .08)));
+  -webkit-backdrop-filter: blur(13px) saturate(1.7);
+  backdrop-filter: blur(13px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 20px;
+  box-shadow: var(--rim), var(--lift);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, --sheen 1.5s cubic-bezier(.3, .2, .2, 1) .25s;
+}
+.lit { --sheen: 170%; }
+.menu-card, .card { --frost: .66; }
+.fav-card, .faq details, .acc-card { --frost: .7; }
+.how-grid > div { --frost: .77; }
+.acc-card .fine a { color: #8e1015; }
+.how-grid > div { padding: 28px 22px; }
+.trust-row > div { --frost: .78; }
+
+/* Small text needs a little more weight on glass */
+:is(.menu-card .note, .item .desc, .cuisine p, .pillar p, .fav-card p, .acc-card p, .login-note, .faq details p, .how-grid p, .card .fine) { color: #45322a; }
+.item:hover { background: linear-gradient(90deg, rgba(230, 179, 37, .24), transparent); }
+.menu-card::before { height: 3px; opacity: .8; }
+
+/* Red glass */
+.acc-card.acc-new, .zodiac-item.current { --glass: 255, 190, 170; --frost: .02; background-color: rgba(140, 14, 20, .76); border-color: rgba(255, 214, 140, .65); }
+.acc-new p { color: #fff7e6; }
+.rev-cn .rev-card { --frost: .1; --rim: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .12); border-color: rgba(255, 226, 160, .5); color: #fff7e6;
+  background:
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 226, 160, .26), transparent 70%),
+    linear-gradient(112deg, transparent calc(var(--sheen) - 16%), rgba(255, 255, 255, .3) var(--sheen), transparent calc(var(--sheen) + 16%)),
+    linear-gradient(150deg, rgba(70, 6, 10, .46), rgba(70, 6, 10, .6)); }
+.rev-cn .rev-card p { color: #fdeedd; }
+.rev-cn .rev-card .go { color: #f9de7a; }
+.zodiac-item.next { border: 2px solid #e6b325; }
+
+/* Header, pills and bars */
+header.site {
+  background: linear-gradient(180deg, rgba(150, 22, 26, .74), rgba(112, 12, 16, .8));
+  -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 214, 120, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 30px rgba(80, 8, 10, .28);
+}
+.lang, .cart-btn { background: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.cart-btn { border-color: rgba(255, 255, 255, .7); }
+.menu-tabs button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .5)); border-color: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(110, 30, 10, .12);
+}
+.menu-tabs button:hover { background: linear-gradient(180deg, #d43a3a, #a8151b); border-color: rgba(255, 255, 255, .5); }
+.menu-tabs button.active { background: var(--gold-grad); border-color: rgba(255, 255, 255, .75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 8px 18px rgba(230, 179, 37, .4); }
+.btn { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .65), inset 0 -8px 14px -8px rgba(140, 80, 0, .45), 0 8px 20px rgba(200, 140, 20, .32); }
+.btn.ghost, .hero .actions .btn.ghost { background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -10px 18px -10px rgba(255, 255, 255, .35), 0 10px 26px rgba(60, 0, 0, .25); }
+.chat-fab { background: linear-gradient(160deg, rgba(196, 34, 38, .86), rgba(112, 12, 16, .88)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 214, 120, .55), 0 12px 28px rgba(60, 10, 10, .35); }
+
+/* Home hero */
+.hero .lny-wrap {
+  --mx: 50%; --my: -30%;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 226, 160, .2), transparent 70%), linear-gradient(150deg, rgba(110, 10, 14, .42), rgba(80, 4, 8, .5) 55%, rgba(120, 20, 20, .42));
+  -webkit-backdrop-filter: blur(9px) saturate(1.5); backdrop-filter: blur(9px) saturate(1.5);
+  border: 1px solid rgba(255, 236, 190, .55); border-radius: 30px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -22px 40px -22px rgba(255, 220, 150, .35), 0 26px 60px rgba(40, 0, 0, .4);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+.hero .open-pill { background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(60, 0, 0, .3)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 8px 22px rgba(60, 0, 0, .25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* Cart, checkout and chat windows */
+.overlay { background: rgba(58, 8, 10, .46); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.panel, #checkout-modal .panel, .chat-panel {
+  background: linear-gradient(150deg, rgba(255, 253, 248, .9), rgba(255, 246, 230, .78));
+  -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, .85); border-radius: 24px;
+  box-shadow: inset 0 1px 0 #fff, 0 30px 70px rgba(50, 6, 8, .42);
+}
+.chat-log { background: none; }
+.chat-form { background: rgba(255, 255, 255, .5); }
+@media (max-width: 640px) {
+  .mobile-bar { background: linear-gradient(180deg, rgba(140, 18, 22, .84), rgba(100, 10, 14, .9)); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 -8px 24px rgba(60, 0, 0, .25); }
+  .menu-tabs { background: rgba(255, 246, 226, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 0 0 18px 18px; }
+  .menu-tabs button { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- Things that float behind the glass (added by glass.js) ---------- */
+.bed { position: relative; width: 100%; }
+.bed > :not(.floats) { position: relative; z-index: 1; }
+.floats { position: absolute; inset: -14px -34px; z-index: 0; pointer-events: none; }
+.floats b, .hero > .afloat { position: absolute; display: grid; place-items: center; animation: roam var(--t, 20s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); animation-play-state: paused; }
+.floats.live b, .hero > .afloat { animation-play-state: running; }
+@keyframes roam {
+  0% { transform: translate(0, 0) rotate(-14deg); }
+  35% { transform: translate(calc(var(--x) * .7), calc(var(--y) * -.6)) rotate(10deg); }
+  70% { transform: translate(calc(var(--x) * -.35), var(--y)) rotate(-6deg); }
+  100% { transform: translate(var(--x), calc(var(--y) * .3)) rotate(16deg); }
+}
+.f-lantern { width: 74px; height: 92px; border-radius: 50% / 44%; background: radial-gradient(circle at 36% 30%, #ffe08a 0%, #f04b32 42%, #c01a1f 80%); box-shadow: 0 0 40px rgba(255, 170, 70, .6); }
+.f-lantern::before, .f-lantern::after { content: ""; position: absolute; left: 50%; width: 26px; margin-left: -13px; height: 8px; border-radius: 3px; background: #e6b325; }
+.f-lantern::before { top: -5px; } .f-lantern::after { bottom: -5px; }
+.f-coin { width: 78px; height: 78px; border-radius: 50%; font: 700 2rem/1 "Noto Sans SC", "PingFang SC", sans-serif; color: #7d0f13; background: radial-gradient(circle at 30% 30%, #fff3c4, #e6b325 55%, #c08a10); box-shadow: inset 0 0 0 4px rgba(125, 15, 19, .3), 0 0 30px rgba(249, 222, 122, .7); }
+.f-envelope { width: 58px; height: 82px; border-radius: 8px; background: linear-gradient(160deg, #e2363a, #9a1216 75%); box-shadow: inset 0 0 0 2px #e6b325, 0 10px 22px rgba(90, 0, 0, .25); }
+.f-envelope::after { content: ""; width: 22px; height: 22px; border-radius: 50%; background: #f3c94a; }
+.hero > .afloat { z-index: 0; }
+
+/* The falling envelopes used to be cut off at the edge of their column */
+.edge { overflow: visible; }
+
+/* ---------- Motion ---------- */
+/* Cards wait until they are on screen, then rise and catch the light */
+.glass-on :is(.menu-card, .cuisine, .pillar, .zodiac-item, .card, .rev-card):not(.lit) { opacity: 0; animation: none; }
+:is(.menu-card, .cuisine, .zodiac-item, .card, .rev-card) { animation-fill-mode: backwards; }
+.pillar, .pillar:nth-child(odd) { animation: riseIn .8s cubic-bezier(.2, .7, .2, 1) backwards, cardFloat 6s ease-in-out infinite; }
+.pillar:nth-child(2) { animation-delay: .12s, -2s; }
+.pillar:nth-child(3) { animation-delay: .24s, -4s; }
+.about-page .pillars { max-width: none; }
+.about-page .about-grid { max-width: 1000px; }
+.about-page .pillars { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+@media (hover: hover) {
+  :is(.cuisine, .pillar, .zodiac-item, .fav-card, .rev-card, .acc-card, .how-grid > div, .trust-row > div):hover {
+    transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    box-shadow: var(--rim), 0 26px 50px rgba(110, 30, 10, .26);
+  }
+  :is(.menu-card, .card, .map-link, .faq details):hover { transform: translateY(-3px); box-shadow: var(--rim), 0 22px 44px rgba(110, 30, 10, .22); }
+  .hero .lny-wrap:hover { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+}
+@media (max-width: 640px) {
+  /* Phones: fewer live blurs, so scrolling stays smooth. The floating pieces are softened once instead. */
+  .menu-card { -webkit-backdrop-filter: none; backdrop-filter: none; --frost: .74; }
+  .menu-grid ~ .floats b, .bed:has(> .menu-grid) .floats b { filter: blur(7px); }
+}
+
+/* Slow devices: glass.js measures how smoothly the page draws and adds .lite when it struggles.
+   Cards stay see-through, but nothing is blurred live and the background light holds still. */
+.lite *, .lite .rev-cn .rev-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .aurora i { display: none; }
+.lite .aurora { background: radial-gradient(90vmax circle at 0 0, rgba(240, 176, 38, .28), transparent 70%), radial-gradient(90vmax circle at 100% 40%, rgba(214, 48, 40, .16), transparent 70%); }
+.lite :is(.menu-card, .card, .cuisine, .pillar, .fav-card, .map-link, .faq details, .how-grid > div) { --frost: .78; }
+.lite .floats b, .lite .hero > .afloat { filter: blur(6px); }
+.lite .edge::before { animation: none; }
+.lite header.site { background: linear-gradient(180deg, #8e1418, #74100f); }
+.lite .panel { background: #fffaf2; }
+
+/* ---------- Choices people make on their device ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --frost: .86; } .menu-card, .card, .fav-card, .faq details, .how-grid > div { --frost: .9; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(.menu-card, .card, .cuisine, .pillar, .zodiac-item:not(.current), .fav-card, .acc-card:not(.acc-new), .map-link, .faq details, .trust-row > div, .how-grid > div, .panel, .chat-panel) { background: #fffdf8 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  header.site { background: #7d0f13; } .floats, .aurora { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .lny-wrap, :is(.cuisine, .pillar, .zodiac-item, .fav-card, .rev-card, .acc-card, .how-grid > div, .trust-row > div, .menu-card, .card, .map-link, .faq details):hover { transform: none; }
+}
+.rev-cn .rev-card { -webkit-backdrop-filter: blur(13px) saturate(1.2); backdrop-filter: blur(13px) saturate(1.2); }
+.lite .rev-cn .rev-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 640px) { .hero .open-pill { font-size: .92rem; letter-spacing: 0; padding: 9px 16px; text-wrap: balance; } }
