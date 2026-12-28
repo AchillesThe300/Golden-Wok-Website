@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 - The open or closed sign says "opens tomorrow" when that is the next opening, and handles closing after midnight.
 - If there is a mistake in the hours file, the site asks guests to call instead of showing wrong hours.
 - The chat assistant reads the hours from the website. This needs the new `backend/chat-worker.js` in Cloudflare.
+- The chat assistant has more room to answer, so replies are not cut short or left empty.
 
 ### Added (glass look)
 - Frosted-glass cards, header, buttons, cart and chat, with lanterns, coins and envelopes drifting behind them.

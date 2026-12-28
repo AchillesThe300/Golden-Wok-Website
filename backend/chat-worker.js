@@ -59,7 +59,7 @@ export default {
       },
       body: JSON.stringify({
         model: env.MODEL || 'claude-haiku-5-5',
-        max_tokens: 400,
+        max_tokens: 2000, // room for the model's thinking as well as the answer
         system: systemPrompt(await openingHours()),
         messages,
       }),
