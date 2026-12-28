@@ -210,8 +210,7 @@ flowchart LR
 
 After any change to `backend/chat-worker.js`, paste the new file into Cloudflare and click **Deploy**. It does not update by itself.
 
-> [!CAUTION]
-> Never put an API key in this repository.
+**Never put an API key in this repository.**
 
 </details>
 
