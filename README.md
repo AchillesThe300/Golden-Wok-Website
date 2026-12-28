@@ -17,7 +17,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br>
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A tour in seven steps: a welcome with lanterns and fireworks, a fortune cookie that breaks open, plates that turn under the mouse, the twelve zodiac animals, finding a dish on the menu, filling the bar for delivery, and choosing a time today" width="846"></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A tour in eight steps: a welcome with lanterns and fireworks, a fortune cookie that breaks open, plates that turn under the mouse, a wok to toss over a fire, the twelve zodiac animals, opening a dish to pick its size, filling the bar for delivery, and choosing a time today" width="846"></a>
 
 </div>
 
@@ -46,6 +46,12 @@ Press a dish to open it on the live menu, choose a size and add it to a cart.
 
 <sub>The plates are 3D illustrations, not photos of the food.</sub>
 
+<br><br>
+
+<img src="images/readme/window.webp" alt="The window of a dish on a computer and on a phone, with a large 3D plate, its name in Chinese, its sizes, a quantity and an Add to cart button" width="820">
+
+All 154 dishes open like this. The + buttons on the menu add a dish right away.
+
 </div>
 
 <br>
@@ -56,17 +62,23 @@ Press a dish to open it on the live menu, choose a size and add it to a cart.
 
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-search-phone.svg"><img src="images/readme/f-search.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="529"></picture>
-<img src="images/readme/f-open.svg" alt="Open right now? A live sign in Lexington time, with hours, map and directions." width="262">
-<img src="images/readme/f-times.svg" alt="Times that fit. Today's pickup and delivery times, until closing." width="262">
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-cart-phone.svg"><img src="images/readme/f-cart.svg" alt="A cart that helps. It waits for 12 hours, shows what is still missing for delivery and offers small extras." width="529"></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-dish-phone.svg"><img src="images/readme/f-dish.svg" alt="Open a dish. Choose on its own or as a combination platter, choose how many, and add it to the cart." width="529"></picture>
 <img src="images/readme/f-sizes.svg" alt="Two sizes. 48 dishes come small or large, each with its price." width="262">
+<img src="images/readme/f-open.svg" alt="Open right now? A live sign in Lexington time, with hours, map and directions." width="262">
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-search-phone.svg"><img src="images/readme/f-search.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="529"></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-cart-phone.svg"><img src="images/readme/f-cart.svg" alt="A cart that helps. It waits for 12 hours, shows what is still missing for delivery and offers small extras." width="529"></picture>
+<img src="images/readme/f-times.svg" alt="Times that fit. Today's pickup and delivery times, until closing." width="262">
 <img src="images/readme/f-again.svg" alt="Same as last time? Add the dishes of the last order again with one tap." width="262">
+<img src="images/readme/f-undo.svg" alt="Easy to undo. A message shows what was added, with Undo and View cart." width="262">
 <img src="images/readme/f-chat.svg" alt="Quick answers. A chat assistant for hours, delivery and ordering." width="262">
 
 <br><br>
 
-<img src="images/readme/phones.webp" alt="Three phones showing the soup menu with its 3D wonton soup, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/kitchen-phone.svg"><img src="images/readme/kitchen.svg" alt="Straight from the wok. A 3D wok tosses noodles over a fire. The home page has a wok to toss. Press it and it goes faster, over a bigger fire. Beside it is the time an order would be ready." width="846"></picture>
+
+<br><br>
+
+<img src="images/readme/phones.webp" alt="Three phones showing the menu with pictures on its categories, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
 
 <br><br>
 
@@ -190,6 +202,7 @@ A `+` means there is a larger size too. Search for `LARGE_PRICE` in the same fil
 | **Main colors** | The first lines of [`css/site.css`](css/site.css) |
 | **Glass look** | [`css/glass.css`](css/glass.css) and [`js/glass.js`](js/glass.js). To switch it off, remove those two lines from each page |
 | **Fireworks and other motion** | [`css/motion.css`](css/motion.css) and [`js/motion.js`](js/motion.js). To switch it off, remove those two lines from each page |
+| **Link to one dish** | `menu.html?dish=Wonton%20Soup` opens that dish. Handy for posts and messages |
 | **Which picture a dish has** | `PICTURES` in [`js/site.js`](js/site.js) |
 | **3D pictures** | [`css/3d.css`](css/3d.css) and [`js/3d.js`](js/3d.js), with the pictures in [`images/3d/`](images/3d). To switch them off, remove those two lines from each page and the flat versions come back |
 
