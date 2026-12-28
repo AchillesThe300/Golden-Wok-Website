@@ -27,8 +27,8 @@
   "acceptsReservations": false
 }
 </script>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/glass.css?v=2">
 </head>
 <body>
 <div class="edge edge-l" aria-hidden="true">
@@ -49,18 +49,21 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">GOLDEN <span>WOK</span></a>
+    <button class="nav-btn" id="nav-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-i18n-label="nav_links" aria-label="Page links and language"><span></span></button>
+    <div class="nav-panel" id="nav-panel">
     <nav>
       <a href="about.html" data-i18n="nav_about">About</a>
       <a href="menu.html" data-i18n="nav_menu">Menu</a>
       <a href="order.html" data-i18n="nav_order">Order</a>
       <a href="visit.html" data-i18n="nav_hours">Hours &amp; Location</a>
-      <a href="visit.html" data-i18n="nav_contact">Contact</a>
+      <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="zh">中文</button>
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="fr">FR</button>
+    </div>
     </div>
     <button class="cart-btn" id="cart-open" type="button"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cart-count">0</span></button>
     <a class="btn" href="menu.html" data-i18n="order_online">Order Online</a>
@@ -127,6 +130,70 @@
 </div>
 
 <div class="cn-strip" aria-hidden="true"><span>金镬中餐</span><i>·</i><span>现点现做</span><i>·</i><span>四川</span><i>·</i><span>湖南</span><i>·</i><span>官府</span><i>·</i><span>纽约风味</span></div>
+
+<section class="alt" id="favorites">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="home_fav">Guest favorites</h2>
+    <p class="lead" data-i18n="home_fav_p">Four dishes guests come back for. Add one now, or see everything we cook.</p>
+    <div class="fav-grid">
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=Sweet%20%26%20Sour%20Chicken" data-dish-name="Sweet &amp; Sour Chicken">Sweet &amp; Sour Chicken</a></h3>
+        <p data-i18n="fav_1">Crispy chicken in a bright, tangy sauce.</p>
+        <span class="fav-price" data-price="Sweet &amp; Sour Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="Sweet &amp; Sour Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=General%20Tso's%20Chicken" data-dish-name="General Tso's Chicken">General Tso's Chicken</a></h3>
+        <p data-i18n="fav_2">Crispy chicken with a lightly sweet, spicy glaze.</p>
+        <span class="fav-price" data-price="General Tso's Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="General Tso's Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=Kung%20Po%20Chicken" data-dish-name="Kung Po Chicken">Kung Po Chicken</a></h3>
+        <p data-i18n="fav_3">Peanuts, chili and a little heat, stir-fried.</p>
+        <span class="fav-price" data-price="Kung Po Chicken"></span>
+        <button class="btn fav-add" type="button" data-add="Kung Po Chicken" data-i18n="add_cart">Add to cart</button>
+      </div>
+      <div class="fav-card fav-buy">
+        <span class="fav-badge" data-i18n="fav_badge">Popular</span>
+        <h3><a href="menu.html?dish=House%20Special%20Fried%20Rice" data-dish-name="House Special Fried Rice">House Special Fried Rice</a></h3>
+        <p data-i18n="fav_4">A satisfying favorite for the whole table.</p>
+        <span class="fav-price" data-price="House Special Fried Rice"></span>
+        <button class="btn fav-add" type="button" data-add="House Special Fried Rice" data-i18n="add_cart">Add to cart</button>
+      </div>
+    </div>
+    <p class="more"><a class="btn" href="menu.html" data-all-dishes>See the whole menu</a></p>
+  </div>
+</section>
+
+<section id="come-by">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="come_title">Come see us</h2>
+    <div class="info-grid trio">
+      <div class="card">
+        <h3 data-i18n="hours_title">Hours</h3>
+        <p class="big" data-status></p>
+        <p data-today></p>
+        <a class="btn" href="visit.html" data-i18n="all_hours">See all hours</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="loc_title">Find us</h3>
+        <p class="big">3101 Richmond Road, Suite 302</p>
+        <p>Lexington, KY 40509</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=3101+Richmond+Road+Suite+302+Lexington+KY+40509" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="con_title">Ready to order?</h3>
+        <p class="big">(859) 266-0538</p>
+        <p data-i18n="how_2">Pickup takes about 20 minutes. Delivery takes about 45 minutes.</p>
+        <a class="btn" href="tel:+18592660538" data-i18n="call_us">Call us</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 </main>
@@ -212,7 +279,7 @@
       <div class="foot-col foot-links">
         <a href="menu.html" data-i18n="nav_menu">Menu</a>
         <a href="visit.html" data-i18n="f_hours">Hours</a>
-        <a href="visit.html" data-i18n="nav_contact">Contact</a>
+        <a href="visit.html#contact" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="foot-col foot-links">
         <a href="https://www.goldenwoklexington.com/menu" target="_blank" rel="noopener" data-i18n="con_order">Order Online</a>
@@ -240,7 +307,7 @@
   </form>
 </div>
 <script src="js/hours.js"></script>
-<script src="js/site.js"></script>
-<script src="js/glass.js"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/glass.js?v=2"></script>
 </body>
 </html>

@@ -63,7 +63,7 @@ const I18N = {
     tip_custom: "Custom",
     acc_eyebrow: "Your account", acc_title: "Log in or create an account", acc_p: "Save your details for faster ordering.", acc_login_t: "Returning customer?", acc_login_p: "Log in to see your saved details.", acc_login_btn: "Log in", acc_new_t: "First time here?", acc_b1: "Save your addresses for faster checkout", acc_b2: "See your past orders", acc_b3: "Get exclusive deals and coupons", acc_btn: "Create account",
     login_eyebrow: "Member login", login_title: "Login", login_p: "Sign in to save your details and see past orders.", login_note: "You'll sign in securely on our account page.", login_btn: "Sign in", login_forgot: "Forgot password?",
-    rights: "All rights reserved.", m_call: "Call (859) 266-0538", m_order: "Order online",
+    rights: "All rights reserved.", m_call: "Call (859)\u00a0266\u20110538", m_order: "Order online",
   },
   zh: {
     nav_about: "关于我们", nav_menu: "菜单", nav_hours: "营业时间", nav_contact: "联系我们", f_hours: "营业时间",
@@ -128,7 +128,7 @@ const I18N = {
     tip_custom: "自定义",
     acc_eyebrow: "我的账户", acc_title: "登录或创建账户", acc_p: "保存您的信息，下单更快捷。", acc_login_t: "老顾客？", acc_login_p: "登录以查看已保存的信息。", acc_login_btn: "登录", acc_new_t: "首次光临？", acc_b1: "保存地址，结账更快", acc_b2: "查看历史订单", acc_b3: "获取专属优惠与优惠券", acc_btn: "创建账户",
     login_eyebrow: "会员登录", login_title: "登录", login_p: "登录以保存您的信息并查看历史订单。", login_note: "将在我们的安全账户页面完成登录。", login_btn: "登录", login_forgot: "忘记密码？",
-    rights: "版权所有。", m_call: "致电 (859) 266-0538", m_order: "网上点餐",
+    rights: "版权所有。", m_call: "致电 (859)\u00a0266\u20110538", m_order: "网上点餐",
   },
   es: {
     nav_about: "Nosotros", nav_menu: "Menú", nav_hours: "Horario y ubicación", nav_contact: "Contacto", f_hours: "Horario",
@@ -193,7 +193,7 @@ const I18N = {
     tip_custom: "Otro",
     acc_eyebrow: "Su cuenta", acc_title: "Inicie sesión o cree una cuenta", acc_p: "Guarde sus datos para pedir más rápido.", acc_login_t: "¿Ya es cliente?", acc_login_p: "Inicie sesión para ver sus datos guardados.", acc_login_btn: "Iniciar sesión", acc_new_t: "¿Primera vez aquí?", acc_b1: "Guarde sus direcciones para pagar más rápido", acc_b2: "Vea sus pedidos anteriores", acc_b3: "Reciba ofertas y cupones exclusivos", acc_btn: "Crear cuenta",
     login_eyebrow: "Inicio de sesión", login_title: "Iniciar sesión", login_p: "Inicie sesión para guardar sus datos y ver pedidos anteriores.", login_note: "Iniciará sesión de forma segura en nuestra página de cuenta.", login_btn: "Iniciar sesión", login_forgot: "¿Olvidó su contraseña?",
-    rights: "Todos los derechos reservados.", m_call: "Llamar al (859) 266-0538", m_order: "Pedir en línea",
+    rights: "Todos los derechos reservados.", m_call: "Llamar al (859)\u00a0266\u20110538", m_order: "Pedir en línea",
   },
   fr: {
     nav_about: "À propos", nav_menu: "Menu", nav_hours: "Horaires et adresse", nav_contact: "Contact", f_hours: "Horaires",
@@ -258,7 +258,7 @@ const I18N = {
     tip_custom: "Autre",
     acc_eyebrow: "Votre compte", acc_title: "Connectez-vous ou créez un compte", acc_p: "Enregistrez vos informations pour commander plus vite.", acc_login_t: "Déjà client ?", acc_login_p: "Connectez-vous pour voir vos informations enregistrées.", acc_login_btn: "Se connecter", acc_new_t: "Première visite ?", acc_b1: "Enregistrez vos adresses pour payer plus vite", acc_b2: "Consultez vos commandes passées", acc_b3: "Recevez des offres et coupons exclusifs", acc_btn: "Créer un compte",
     login_eyebrow: "Connexion membre", login_title: "Connexion", login_p: "Connectez-vous pour enregistrer vos informations et voir vos commandes passées.", login_note: "Vous vous connecterez de façon sécurisée sur notre page de compte.", login_btn: "Se connecter", login_forgot: "Mot de passe oublié ?",
-    rights: "Tous droits réservés.", m_call: "Appeler le (859) 266-0538", m_order: "Commander en ligne",
+    rights: "Tous droits réservés.", m_call: "Appeler le (859)\u00a0266\u20110538", m_order: "Commander en ligne",
   }
 };
 
@@ -268,6 +268,20 @@ const MORE_TEXT = {
   days_short: ["Mon Tue Wed Thu Fri Sat Sun", "周一 周二 周三 周四 周五 周六 周日", "Lun Mar Mié Jue Vie Sáb Dom", "Lun Mar Mer Jeu Ven Sam Dim"],
   closed_days: ["Closed\u00a0{d}", "{d}休息", "{d} cerrado", "Fermé {d}"],
   hours_call: ["Call (859) 266-0538 for our hours", "营业时间请致电 (859) 266-0538", "Llame al (859) 266-0538 para saber el horario", "Appelez le (859) 266-0538 pour nos horaires"],
+  nav_links: ["Page links and language", "页面导航与语言", "Enlaces e idioma", "Liens et langue"],
+  home_fav: ["Guest favorites", "人气菜品", "Los favoritos", "Les favoris"],
+  home_fav_p: ["Four dishes guests come back for. Add one now, or see everything we cook.", "四道让客人一再光顾的菜。现在就加入购物车，或查看完整菜单。", "Cuatro platos por los que los clientes vuelven. Agregue uno ahora o vea todo el menú.", "Quatre plats pour lesquels on revient. Ajoutez-en un maintenant ou voyez tout le menu."],
+  add_cart: ["Add to cart", "加入购物车", "Agregar al carrito", "Ajouter au panier"],
+  all_dishes: ["See all {n} dishes", "查看全部 {n} 道菜", "Ver los {n} platos", "Voir les {n} plats"],
+  come_title: ["Come see us", "欢迎光临", "Visítenos", "Venez nous voir"],
+  today_hours: ["Today: {h}", "今天：{h}", "Hoy: {h}", "Aujourd'hui : {h}"],
+  all_hours: ["See all hours", "查看全部营业时间", "Ver todo el horario", "Voir tous les horaires"],
+  call_us: ["Call us", "致电我们", "Llámenos", "Appelez-nous"],
+  ask_t: ["Ask a question", "在线咨询", "Haga una pregunta", "Posez une question"],
+  find_hint: ["Search the menu", "搜索菜单", "Buscar en el menú", "Chercher dans le menu"],
+  find_clear: ["Clear the search", "清除搜索", "Borrar la búsqueda", "Effacer la recherche"],
+  find_count: ["Dishes found: {n}", "找到 {n} 道菜", "Platos encontrados: {n}", "Plats trouvés : {n}"],
+  find_none: ["No dish matches “{q}”. Try another word, or call us and ask.", "没有找到“{q}”。请换个词试试，或致电咨询。", "Ningún plato coincide con «{q}». Pruebe otra palabra o llámenos.", "Aucun plat ne correspond à « {q} ». Essayez un autre mot ou appelez-nous."],
   nav_order: ["Order", "点餐", "Pedir", "Commander"],
   close: ["Close", "关闭", "Cerrar", "Fermer"],
   trust_1: ["Made fresh when you order it", "下单后现做", "Hecho al momento de pedir", "Préparé à la commande"],
@@ -777,7 +791,7 @@ const field = id => document.getElementById(id).value.trim();
 
 function T(key, vars) {
   let s = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
-  if (vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", vars[k]); });
+  if (vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", () => vars[k]); });
   return s;
 }
 function N(name) {
@@ -817,7 +831,7 @@ function renderMenu() {
       if (section.note) html += `<div class="note">${T(section.note)}</div>`;
       section.items.forEach(([name, price, desc]) => {
         const idx = ITEMS.push({ name, price: parseFloat(price), plus: String(price).includes("+"), combo: key === "combos" }) - 1;
-        html += `<div class="item" data-dish="${esc(name)}"><div class="name">${esc(N(name))}${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
+        html += `<div class="item" data-dish="${esc(name)}" data-find="${esc(searchWords(name, desc, section.title))}"><div class="name">${esc(N(name))}${desc ? `<span class="desc">${esc(N(desc))}</span>` : ""}</div>` +
           `<div class="price-wrap"><div class="price">$${price}</div>` +
           `<button class="add-btn" type="button" data-idx="${idx}" aria-label="${esc(T("add_label", { n: N(name) }))}">+</button></div></div>`;
       });
@@ -825,11 +839,65 @@ function renderMenu() {
       grid.appendChild(card);
     });
   });
+  findDishes();
+}
+
+// Search: a dish can be found by its name in any of the four languages, its description or its section.
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^\p{L}\p{N}]+/gu, " ");
+const SAME_WORD = { pao: "po", veggie: "vegetable", veggies: "vegetable" };
+function searchWords(name, desc, title) {
+  const all = [name, ...(NAME[name] || []), NAME_FR[name], desc, ...["en", "zh", "es", "fr"].map(l => I18N[l][title])];
+  return [...new Set(plain(all.filter(Boolean).join(" ")).trim().split(" "))].join(" ");
+}
+// Words match from their start, and a plural finds the singular: "camarones" finds "camarón".
+// Chinese has no spaces, so it matches anywhere in the name.
+function wordFits(w, words) {
+  return /[a-z0-9]/.test(w) ? words.some(t => t.startsWith(w) || (t.length > 2 && w.startsWith(t) && w.length - t.length < 3)) : words.some(t => t.includes(w));
+}
+function findDishes() {
+  const box = document.getElementById("menu-search");
+  if (!box) return;
+  const words = plain(box.value).trim().split(" ").filter(Boolean).map(w => SAME_WORD[w] || w);
+  let found = 0;
+  document.querySelectorAll("#menu-grid .menu-card").forEach(card => {
+    let any = false;
+    card.querySelectorAll(".item").forEach(item => {
+      const has = item.dataset.find.split(" "), hit = words.every(w => wordFits(w, has));
+      item.classList.toggle("hidden", !hit);
+      if (hit) { any = true; found++; }
+    });
+    card.classList.toggle("hidden", !any);
+  });
+  document.getElementById("find-clear").classList.toggle("hidden", !box.value);
+  document.getElementById("find-note").textContent = !words.length ? "" : found ? T("find_count", { n: found }) : T("find_none", { q: box.value.trim() });
+}
+// After choosing a category or searching, start at the top of the results
+function menuTop() {
+  const tools = document.getElementById("menu-tools"), grid = document.getElementById("menu-grid");
+  const under = tools.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
+  if (under > 60) window.scrollBy({ top: -under - 16, behavior: "instant" });
+}
+
+// Popular dishes take their price from MENU, so a price only changes in one place.
+function dishByName(name) {
+  const hit = Object.keys(MENU).filter(k => k !== "combos").flatMap(k => MENU[k]).flatMap(sec => sec.items).find(i => i[0] === name);
+  return hit && { name, price: parseFloat(hit[1]), plus: String(hit[1]).includes("+"), combo: false };
+}
+function renderPopular() {
+  document.querySelectorAll("[data-price]").forEach(el => {
+    const it = dishByName(el.dataset.price);
+    if (it) el.textContent = (it.plus ? T("fav_from") + " " : "") + money(it.price);
+  });
+  document.querySelectorAll("[data-add]").forEach(b => b.setAttribute("aria-label", `${T("add_cart")}: ${N(b.dataset.add)}`));
+  const all = document.querySelector("[data-all-dishes]");
+  if (all) all.textContent = T("all_dishes", { n: Object.values(MENU).flat().reduce((n, sec) => n + sec.items.length, 0) });
 }
 
 // Popular cards: jump to the dish on the menu, show it for a moment, and focus its + button.
 function showDish(name) {
-  if (CURRENT_TAB !== "all") { CURRENT_TAB = "all"; applyLang(); }
+  document.getElementById("menu-search").value = "";
+  CURRENT_TAB = "all";
+  applyLang();
   const item = [...document.querySelectorAll(".item")].find(i => i.dataset.dish === name);
   if (!item) return;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -841,14 +909,13 @@ function showDish(name) {
   clearTimeout(showDish.timer);
   showDish.timer = setTimeout(() => item.classList.remove("found"), 2700);
 }
-document.querySelectorAll(".fav-card").forEach(card => card.addEventListener("click", e => {
+document.querySelectorAll(".fav-card[data-dish]").forEach(card => card.addEventListener("click", e => {
   e.preventDefault();
   showDish(card.dataset.dish);
 }));
 
 // ================= Cart =================
-function addItem(idx) {
-  const it = ITEMS[idx];
+function addItem(it) {
   const existing = CART.find(c => c.name === it.name && c.combo === it.combo && !c.large);
   if (existing) existing.qty++;
   else CART.push({ name: it.name, price: it.price, plus: it.plus, combo: it.combo, large: false, qty: 1 });
@@ -873,10 +940,16 @@ function totalsHTML(sub, fee) {
     `<div class="grand"><span>${T("est_total")}</span><span>${money(sub + fee)}</span></div>`;
 }
 function updateCart() {
-  document.getElementById("cart-count").textContent = itemCount();
+  const badge = document.getElementById("cart-count"), more = itemCount() > Number(badge.textContent);
+  badge.textContent = itemCount();
+  if (more) { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
   // Each + button shows how many of that dish are in the cart
   document.querySelectorAll(".add-btn").forEach(b => {
     const it = ITEMS[b.dataset.idx], q = CART.filter(c => c.name === it.name && c.combo === it.combo).reduce((s, c) => s + c.qty, 0);
+    if (q) b.dataset.qty = q; else delete b.dataset.qty;
+  });
+  document.querySelectorAll("[data-add]").forEach(b => {
+    const q = CART.filter(c => c.name === b.dataset.add && !c.combo).reduce((s, c) => s + c.qty, 0);
     if (q) b.dataset.qty = q; else delete b.dataset.qty;
   });
   // On phones the bottom bar turns into the cart once something is in it
@@ -978,6 +1051,10 @@ function openStatus() {
   return { open: false, text: T(today ? "closed_next" : "closed_today", { d: when, t: clock(WEEK[next][0], true) }) };
 }
 function renderOpen() {
+  document.querySelectorAll("[data-status]").forEach(el => {
+    el.textContent = WEEK ? openStatus().text : T("hours_call");
+    el.classList.toggle("is-open", !!WEEK && openStatus().open);
+  });
   const pill = document.getElementById("open-pill");
   if (!pill) return;
   pill.classList.toggle("hidden", !WEEK);
@@ -1004,6 +1081,10 @@ function hoursLine() {
 }
 function renderHours() {
   document.querySelectorAll("[data-hours]").forEach(el => { el.textContent = WEEK ? hoursLine() : T("hours_call"); });
+  document.querySelectorAll("[data-today]").forEach(el => {
+    const h = WEEK && WEEK[lexingtonNow().day];
+    el.textContent = !WEEK ? "" : T("today_hours", { h: h ? h.map(t => clock(t)).join(" – ") : T("closed") });
+  });
   const table = document.getElementById("hours");
   if (!table) return;
   const today = lexingtonNow().day;
@@ -1043,11 +1124,43 @@ function applyLang() {
     document.title = LANG === "zh" ? "金镬中餐 Golden Wok | 列克星敦" : LANG === "es" ? "Golden Wok | Restaurante chino | Lexington, KY" : "Golden Wok | Chinese Restaurant | Lexington, KY";
   }
   // Each renderer only applies on the pages that contain its section.
-  [renderMenu, renderHours, renderOpen, updateCart].forEach(fn => { try { fn(); } catch (err) { /* section not on this page */ } });
+  [renderMenu, renderPopular, renderHours, renderOpen, updateCart].forEach(fn => { try { fn(); } catch (err) { /* section not on this page */ } });
   const cm = document.getElementById("checkout-modal");
   if (cm && cm.classList.contains("open")) updateCheckoutTotals();
   document.dispatchEvent(new Event("langchange"));
 }
+// ================= Header: page links on phones and tablets =================
+(function () {
+  const root = document.documentElement, btn = document.getElementById("nav-btn"), panel = document.getElementById("nav-panel");
+  const show = open => { root.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  const isOpen = () => root.classList.contains("nav-open");
+  btn.addEventListener("click", () => show(!isOpen()));
+  panel.addEventListener("click", e => { if (e.target.closest("a")) show(false); });
+  document.addEventListener("click", e => { if (isOpen() && !e.target.closest("#nav-panel, #nav-btn")) show(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) { show(false); btn.focus(); } });
+
+  // Mark the page being viewed. Contact is a part of the Visit page.
+  const mark = () => {
+    const page = location.pathname.split("/").pop() || "index.html", links = [...document.querySelectorAll("header.site nav a")];
+    const here = links.find(a => a.getAttribute("href") === page + location.hash) || links.find(a => a.getAttribute("href") === page);
+    links.forEach(a => { if (a === here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  };
+  mark();
+  window.addEventListener("hashchange", mark);
+  // Arriving from another page lands on the right section at once. Links within a page still glide.
+  window.addEventListener("load", () => setTimeout(() => root.classList.add("glide"), 300));
+
+  // On phones the header slides away while scrolling down and comes back on the way up
+  const phone = window.matchMedia("(max-width: 640px)");
+  let last = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - last) < 8) return;
+    root.classList.toggle("head-away", phone.matches && y > last && y > 140 && !isOpen());
+    last = y;
+  }, { passive: true });
+})();
+
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.lang;
   try { localStorage.setItem("gw_lang", LANG); } catch (_) { /* storage is blocked */ }
@@ -1058,13 +1171,28 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 document.querySelectorAll(".menu-tabs button").forEach(btn => {
   btn.addEventListener("click", () => {
     CURRENT_TAB = btn.dataset.tab;
+    document.getElementById("menu-search").value = "";
     applyLang();
+    menuTop();
   });
 });
 if (document.getElementById("menu-grid")) document.getElementById("menu-grid").addEventListener("click", e => {
   const btn = e.target.closest(".add-btn");
-  if (btn) addItem(Number(btn.dataset.idx));
+  if (btn) addItem(ITEMS[btn.dataset.idx]);
 });
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => addItem(dishByName(b.dataset.add))));
+if (document.getElementById("menu-search")) {
+  const box = document.getElementById("menu-search");
+  box.addEventListener("input", () => {
+    if (CURRENT_TAB !== "all") { CURRENT_TAB = "all"; applyLang(); } else findDishes();
+    menuTop();
+  });
+  box.addEventListener("keydown", e => { if (e.key === "Enter") box.blur(); });
+  document.getElementById("find-clear").addEventListener("click", () => { box.value = ""; findDishes(); menuTop(); box.focus(); });
+  // The home page links straight to a dish
+  const dish = new URLSearchParams(location.search).get("dish");
+  if (dish) window.addEventListener("load", () => setTimeout(() => showDish(dish), 250));
+}
 document.getElementById("cart-open").addEventListener("click", () => openModal("cart-modal"));
 document.getElementById("cart-lines").addEventListener("click", e => {
   const btn = e.target.closest("[data-qty]");
@@ -1273,7 +1401,24 @@ document.addEventListener('click', function (e) {
     "Pig": ["慷慨真诚，最爱满桌佳肴。", "Generoso y sincero. Ama la mesa llena.", "Généreux et sincère. Aime les tables bien garnies."]
   };
   var signs = document.querySelectorAll('.zodiac-item');
-  signs.forEach(function (el) { el.dataset.sign = el.querySelector('.en').textContent.trim(); el.setAttribute('tabindex', '0'); });
+  if (!signs.length) return;
+  var chosen = document.querySelector('.zodiac-item.current') || signs[0];
+  var detail = document.createElement('div');
+  detail.className = 'zodiac-detail card';
+  detail.setAttribute('aria-live', 'polite');
+  chosen.parentNode.after(detail);
+  function choose(el) {
+    chosen = el;
+    signs.forEach(function (x) { x.classList.toggle('chosen', x === el); });
+    detail.innerHTML = '<h3></h3><p></p><p></p>';
+    detail.children[0].textContent = el.querySelector('.cn').textContent + ' ' + el.querySelector('.en').textContent;
+    detail.children[1].textContent = el.dataset.desc;
+    detail.children[2].textContent = el.dataset.label + el.dataset.years;
+  }
+  signs.forEach(function (el) {
+    el.dataset.sign = el.querySelector('.en').textContent.trim(); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', function () { choose(el); });
+  });
   function render() {
     var i = ['zh', 'es', 'fr'].indexOf(LANG);
     signs.forEach(function (el) {
@@ -1281,6 +1426,7 @@ document.addEventListener('click', function (e) {
       el.querySelector('.en').textContent = i < 0 ? k : NAMES[k][i];
       el.dataset.label = T('zod_years'); el.dataset.years = YEARS[k]; el.dataset.desc = i < 0 ? DESC[k] : TRAITS[k][i];
     });
+    choose(chosen);
   }
   render();
   document.addEventListener('langchange', render);
@@ -1313,6 +1459,7 @@ document.addEventListener('click', function (e) {
     input.focus();
   }
   fab.addEventListener('click', function () { panel.hidden ? open() : (panel.hidden = true); });
+  document.querySelectorAll('[data-open-chat]').forEach(function (b) { b.addEventListener('click', open); });
   document.getElementById('chat-close').addEventListener('click', function () { panel.hidden = true; });
 
   form.addEventListener('submit', function (e) {
@@ -1448,8 +1595,9 @@ document.addEventListener('click', function (e) {
 
   // 2. Adding an item sends a gold dot from the + button toward the cart.
   document.addEventListener('click', function (e) {
-    var add = e.target.closest && e.target.closest('.add-btn');
+    var add = e.target.closest && e.target.closest('.add-btn, .fav-add');
     var cartBtn = document.getElementById('cart-open');
+    if (cartBtn && document.documentElement.classList.contains('head-away')) cartBtn = document.querySelector('.mobile-bar a + a');
     if (!add || !cartBtn) return;
     var from = add.getBoundingClientRect(), to = cartBtn.getBoundingClientRect();
     var fx = from.left + from.width / 2, fy = from.top + from.height / 2;
