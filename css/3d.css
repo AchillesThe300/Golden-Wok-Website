@@ -44,6 +44,7 @@
 .dish3d i:nth-of-type(3) { margin-left: -42px; animation-delay: -1.1s; }
 .dish3d i:nth-of-type(4) { margin-left: 16px; animation-delay: -2.2s; }
 @keyframes steam3d { 0% { opacity: 0; transform: translateY(18px) scaleX(.7); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px) translateX(8px) scaleX(1.7); } }
+@media (max-width: 640px) { .dish3d i:nth-of-type(n+3) { display: none; } }   /* one wisp of steam on phones */
 @media (prefers-reduced-motion: reduce) { .dish3d i:not(.d3) { display: none; } }
 
 /* ---------- Small pictures above a heading ----------
@@ -55,6 +56,9 @@
 .pillar .pic3d { --w: 148px; --h: 96px; }
 .how-grid .pic3d { --w: 132px; --h: 104px; margin-bottom: 14px; }
 .trio .pic3d { --w: 108px; --h: 100px; }
+/* Beside the heading of each menu section. site.js makes the empty box, so its space is there from the start. */
+.menu-card h3:has(.sec3d) { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.menu-card .sec3d { --w: 84px; --h: 58px; flex: none; min-width: 48px; height: var(--h); margin: -6px 0 0; }
 #thanks .pic3d, #cart-empty3d { --w: 128px; --h: 140px; }
 #cart-empty3d { margin: 6px auto 14px; }
 .cuisine .glyph[data-has3d] { --w: 78px; width: 78px; height: 78px; animation: none; display: grid; place-items: center; }
@@ -64,8 +68,11 @@
 @media (max-width: 640px) {
   .hero .cookie-btn { --w: 206px; }
   .zodiac-item .zpic[data-has3d] { --w: 74px; --h: 72px; }
-  .dish3d { width: 190px; }
+  .dish3d { width: 150px; }
 }
+
+/* The coin on the delivery meter in the cart */
+.coin3d .meter-bar i { background: url("../images/3d/coinFu.webp") 0 0 / 2400% 100% no-repeat; box-shadow: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; }
 
 /* Adding a dish: the coin that flies to the cart spins */
 .coin3d .fly-dot { background: url("../images/3d/coinFu.webp") 0 0 / 2400% 100% no-repeat; box-shadow: none; width: 38px; height: 38px; margin: -19px 0 0 -19px; }

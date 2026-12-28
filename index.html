@@ -27,10 +27,10 @@
   "acceptsReservations": false
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=4">
-<link rel="stylesheet" href="css/glass.css?v=4">
-<link rel="stylesheet" href="css/motion.css?v=4">
-<link rel="stylesheet" href="css/3d.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/glass.css?v=5">
+<link rel="stylesheet" href="css/motion.css?v=5">
+<link rel="stylesheet" href="css/3d.css?v=5">
 <script>document.documentElement.classList.add("entering"); setTimeout(function () { document.documentElement.classList.remove("entering"); }, 2000);</script>
 </head>
 <body>
@@ -138,6 +138,7 @@
   <div class="wrap">
     <h2 class="section-title" data-i18n="home_fav">Guest favorites</h2>
     <p class="lead" data-i18n="home_fav_p">Four dishes guests come back for. Add one now, or see everything we cook.</p>
+    <div data-again-box></div>
     <div class="fav-grid">
       <div class="fav-card fav-buy">
         <span class="fav-badge" data-i18n="fav_badge">Popular</span>
@@ -207,6 +208,8 @@
     <div id="cart-lines"></div>
     <div class="totals" id="cart-totals"></div>
     <p class="fine" id="cart-empty-note"></p>
+    <div class="meter hidden" id="cart-meter"><p role="status"></p><div class="meter-bar" aria-hidden="true"><i></i></div></div>
+    <div class="extras" id="cart-extras"></div>
     <p style="margin-top:16px"><button class="btn" id="go-checkout" type="button" data-i18n="checkout">Checkout</button></p>
   </div>
 </div>
@@ -218,6 +221,7 @@
     <div class="co-seal" aria-hidden="true">结</div>
     <h2 id="checkout-title" data-i18n="checkout">Checkout</h2>
     <form id="checkout-form" novalidate>
+      <p class="co-items"><span id="co-items"></span> <button type="button" id="co-change" data-i18n="change">Change</button></p>
       <div class="form-row">
         <span class="label" data-i18n="how">How would you like it?</span>
         <div class="radio-row">
@@ -235,6 +239,7 @@
           <option value="30" data-i18n="when_30">In 30 minutes</option>
           <option value="60" data-i18n="when_60">In 1 hour</option>
         </select>
+        <p class="fine" id="time-note" role="status"></p>
       </div>
       <div class="form-row"><label for="f-notes" data-i18n="f_notes">Special instructions (optional)</label><textarea id="f-notes" rows="2" maxlength="100"></textarea></div>
       <div class="form-row">
@@ -310,9 +315,9 @@
   </form>
 </div>
 <script src="js/hours.js"></script>
-<script src="js/site.js?v=4"></script>
-<script src="js/glass.js?v=4"></script>
-<script src="js/motion.js?v=4"></script>
-<script src="js/3d.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
+<script src="js/glass.js?v=5"></script>
+<script src="js/motion.js?v=5"></script>
+<script src="js/3d.js?v=5"></script>
 </body>
 </html>

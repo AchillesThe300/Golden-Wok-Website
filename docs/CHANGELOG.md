@@ -4,6 +4,21 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed (ordering)
+- The top of the checkout was cut off on screens shorter than the form, so phones could not reach the choice of pickup or delivery.
+- Orders could ask for "as soon as possible" while the restaurant was closed or about to close. Checkout now offers times from the opening hours, or from the next open day.
+- The Tab key no longer leaves an open cart or checkout window.
+
+### Added (ordering)
+- The cart shows how much is missing for delivery, and offers three small extras.
+- "Same as last time?" adds the dishes of the last order again. Only the dishes are kept, on the guest's own device.
+- Checkout lists what is being ordered, with a link to change it.
+
+### Changed (menu)
+- Every section of the menu has a moving 3D picture.
+- The menu page draws about three times as many frames a second on a computer.
+- Popular dishes sit side by side on phones, so the page is shorter.
+
 ### Added (3D pictures)
 - Moving 3D models: the seal, lanterns and coins, a fortune cookie that breaks open, the four guest favorites on steaming plates, all twelve zodiac animals, and small pictures on the cards.
 - Moving the mouse across a dish turns the plate.

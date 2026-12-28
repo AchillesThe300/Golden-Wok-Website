@@ -325,6 +325,19 @@ const MORE_TEXT = {
   chat_hi: ["Hi! Ask me about our menu, hours, delivery, or how to order. For anything else, call (859) 266-0538.", "您好！欢迎咨询菜单、营业时间、外送或点餐方式。其他问题请致电 (859) 266-0538。", "¡Hola! Pregunte por el menú, el horario, la entrega o cómo pedir. Para lo demás, llame al (859) 266-0538.", "Bonjour ! Posez vos questions sur le menu, les horaires, la livraison ou la commande. Sinon, appelez le (859) 266-0538."],
   chat_no_answer: ["Sorry, I could not answer that. Please call (859) 266-0538.", "抱歉，我无法回答这个问题。请致电 (859) 266-0538。", "Lo siento, no pude responder. Llame al (859) 266-0538.", "Désolé, je n'ai pas pu répondre. Appelez le (859) 266-0538."],
   chat_down: ["Sorry, the assistant is unavailable right now. Please call (859) 266-0538.", "抱歉，助手暂时无法使用。请致电 (859) 266-0538。", "Lo siento, el asistente no está disponible. Llame al (859) 266-0538.", "Désolé, l'assistant est indisponible. Appelez le (859) 266-0538."],
+  today: ["Today", "今天", "Hoy", "Aujourd'hui"],
+  when_about: ["about {t}", "约 {t}", "aprox. {t}", "vers {t}"],
+  when_ok: ["The restaurant confirms the time.", "时间以餐厅确认为准。", "El restaurante confirma la hora.", "Le restaurant confirme l'heure."],
+  when_closed: ["We are closed right now, so these times are for when we open next. The restaurant has to confirm the time.", "现在已打烊，以下是下次营业的时间，需由餐厅确认。", "Ahora estamos cerrados, así que estas horas son para cuando abramos. El restaurante debe confirmar la hora.", "Nous sommes fermés en ce moment : ces heures sont celles de la prochaine ouverture. Le restaurant doit confirmer l'heure."],
+  when_late: ["It is too close to closing time today, so these times are for the next day we are open. The restaurant has to confirm the time.", "今天即将打烊，以下是下一个营业日的时间，需由餐厅确认。", "Hoy falta muy poco para cerrar, así que estas horas son para el próximo día que abrimos. El restaurante debe confirmar la hora.", "Il est trop tard pour aujourd'hui : ces heures sont celles du prochain jour d'ouverture. Le restaurant doit confirmer l'heure."],
+  err_time: ["That time has just passed. Please check the new one.", "该时间刚刚已过，请查看新的时间。", "Esa hora acaba de pasar. Revise la nueva.", "Cette heure vient de passer. Vérifiez la nouvelle."],
+  min_more: ["Add {more} more for delivery", "再加 {more} 即可外送", "Agregue {more} más para la entrega", "Encore {more} pour la livraison"],
+  min_ok: ["Enough for delivery ({fee})", "已满足外送条件（外送费 {fee}）", "Suficiente para la entrega ({fee})", "Suffisant pour la livraison ({fee})"],
+  extras_t: ["Add a little extra?", "再加一点？", "¿Algo más?", "Un petit plus ?"],
+  again_t: ["Same as last time?", "和上次一样？", "¿Lo mismo que la última vez?", "Comme la dernière fois ?"],
+  again_add: ["Add it all", "全部加入", "Agregar todo", "Tout ajouter"],
+  and_more: ["and {n} more", "另外 {n} 样", "y {n} más", "et {n} de plus"],
+  change: ["Change", "修改", "Cambiar", "Modifier"],
   zod_years: ["Years: ", "年份：", "Años: ", "Années : "]
 };
 Object.keys(MORE_TEXT).forEach(key => ["en", "zh", "es", "fr"].forEach((lang, i) => { I18N[lang][key] = MORE_TEXT[key][i]; }));
@@ -758,16 +771,29 @@ const CART = loadCart();
 function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem("gw_cart"));
-    if (Date.now() - saved.at > 12 * 3600 * 1000) return [];
-    return saved.items.flatMap(s => {
-      const groups = Object.keys(MENU).filter(k => (k === "combos") === !!s.combo);
-      const hit = groups.flatMap(k => MENU[k]).flatMap(sec => sec.items).find(i => i[0] === s.name);
-      return hit && s.qty > 0 ? [{ name: hit[0], price: parseFloat(hit[1]), plus: String(hit[1]).includes("+"), combo: !!s.combo, large: !!s.large && hit[0] in LARGE_PRICE && !s.combo, qty: Math.min(99, Math.floor(s.qty)) }] : [];
-    });
+    return Date.now() - saved.at > 12 * 3600 * 1000 ? [] : readItems(saved.items);
   } catch (_) { return []; }
 }
+function readItems(items) {
+  return items.flatMap(s => {
+    const groups = Object.keys(MENU).filter(k => (k === "combos") === !!s.combo);
+    const hit = groups.flatMap(k => MENU[k]).flatMap(sec => sec.items).find(i => i[0] === s.name);
+    return hit && s.qty > 0 ? [{ name: hit[0], price: parseFloat(hit[1]), plus: String(hit[1]).includes("+"), combo: !!s.combo, large: !!s.large && hit[0] in LARGE_PRICE && !s.combo, qty: Math.min(99, Math.floor(s.qty)) }] : [];
+  });
+}
+const packItems = () => ({ at: Date.now(), items: CART.map(c => ({ name: c.name, combo: c.combo, large: c.large, qty: c.qty })) });
 function saveCart() {
-  try { localStorage.setItem("gw_cart", JSON.stringify({ at: Date.now(), items: CART.map(c => ({ name: c.name, combo: c.combo, large: c.large, qty: c.qty })) })); } catch (_) { /* private browsing */ }
+  try { localStorage.setItem("gw_cart", JSON.stringify(packItems())); } catch (_) { /* private browsing */ }
+}
+// The dishes of the last finished order stay on this device for half a year, to order them again. Never a name, phone or address.
+function saveLast() {
+  try { localStorage.setItem("gw_last", JSON.stringify(packItems())); } catch (_) { /* private browsing */ }
+}
+function lastOrder() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("gw_last"));
+    return Date.now() - saved.at > 182 * 86400 * 1000 ? [] : readItems(saved.items);
+  } catch (_) { return []; }
 }
 const ITEMS = [];
 let LANG = (() => {
@@ -809,6 +835,14 @@ function openModal(id) {
   const first = m.querySelector("button, input, select, textarea");
   if (first) first.focus();
 }
+// The Tab key stays inside an open window
+document.addEventListener("keydown", e => {
+  const box = e.key === "Tab" && document.querySelector(".overlay.open .panel");
+  if (!box) return;
+  const all = [...box.querySelectorAll("a[href], button, input, select, textarea")].filter(el => !el.disabled && el.offsetParent !== null);
+  const first = all[0], last = all[all.length - 1], here = document.activeElement;
+  if (!box.contains(here) || here === (e.shiftKey ? first : last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+});
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
   if (MODAL_OPENER && document.contains(MODAL_OPENER) && MODAL_OPENER.offsetParent !== null) MODAL_OPENER.focus();
@@ -827,7 +861,7 @@ function renderMenu() {
     }).forEach(section => {
       const card = document.createElement("div");
       card.className = "menu-card";
-      let html = `<h3>${T(section.title)}</h3>`;
+      let html = `<h3><span class="sec3d" data-section="${section.title}" aria-hidden="true"></span>${T(section.title)}</h3>`; // 3d.js fills in the picture
       if (section.note) html += `<div class="note">${T(section.note)}</div>`;
       section.items.forEach(([name, price, desc]) => {
         const idx = ITEMS.push({ name, price: parseFloat(price), plus: String(price).includes("+"), combo: key === "combos" }) - 1;
@@ -935,6 +969,39 @@ function changeQty(i, delta) {
   saveCart();
   updateCart();
 }
+// Small dishes offered in the cart, in this order, unless they are already in it
+const EXTRAS = ["Crab Rangoon (8)", "Pork Egg Roll (each)", "Wonton Soup", "Vegetable Egg Roll (each)", "Steamed Dumplings (8)"];
+const listItems = (items, max) => items.slice(0, max).map(c => `${c.qty} × ${N(c.name)}${c.combo ? ` (${T("combo")})` : ""}`).join(", ") +
+  (items.length > max ? " " + T("and_more", { n: items.length - max }) : "");
+function againHTML() {
+  const last = CART.length ? [] : lastOrder();
+  return last.length ? `<div class="again"><div><strong>${T("again_t")}</strong><span>${esc(listItems(last, 3))}</span></div><button class="btn" type="button" data-again>${T("again_add")}</button></div>` : "";
+}
+function renderExtras() {
+  const sub = subtotal(), meter = document.getElementById("cart-meter"), enough = sub >= DELIVERY_MIN;
+  if (!meter) return; // a page saved in the browser before this was added
+  meter.classList.toggle("hidden", !CART.length);
+  meter.classList.toggle("full", enough);
+  meter.style.setProperty("--p", Math.min(1, sub / DELIVERY_MIN).toFixed(3));
+  meter.querySelector("p").textContent = enough ? T("min_ok", { fee: money(DELIVERY_FEE) }) : T("min_more", { more: money(DELIVERY_MIN - sub) });
+  const offer = CART.length ? EXTRAS.filter(n => !CART.some(c => c.name === n)).slice(0, 3).map(dishByName).filter(Boolean) : [];
+  document.getElementById("cart-extras").innerHTML = againHTML() + (offer.length ? `<strong>${T("extras_t")}</strong><div>${offer.map(it =>
+    `<button type="button" data-extra="${esc(it.name)}" aria-label="${esc(T("add_label", { n: N(it.name) }))}">+ ${esc(N(it.name))} <b>${money(it.price)}</b></button>`).join("")}</div>` : "");
+  document.querySelectorAll("[data-again-box]").forEach(el => { el.innerHTML = againHTML(); });
+}
+document.addEventListener("click", e => {
+  const extra = e.target.closest("[data-extra]");
+  if (extra) {
+    addItem(dishByName(extra.dataset.extra));
+    (document.querySelector("#cart-extras button") || document.getElementById("go-checkout")).focus(); // the button that was pressed is gone
+  }
+  if (e.target.closest("[data-again]")) {
+    lastOrder().forEach(it => CART.push(it));
+    saveCart();
+    updateCart();
+    if (!document.getElementById("cart-modal").classList.contains("open")) openModal("cart-modal");
+  }
+});
 function totalsHTML(sub, fee) {
   return `<div><span>${T("subtotal")}</span><span>${money(sub)}</span></div>` +
     (fee ? `<div><span>${T("delivery_fee")}</span><span>${money(fee)}</span></div>` : "") +
@@ -959,6 +1026,7 @@ function updateCart() {
   const totals = document.getElementById("cart-totals");
   const note = document.getElementById("cart-empty-note");
   const goBtn = document.getElementById("go-checkout");
+  renderExtras();
   if (!CART.length) {
     lines.innerHTML = "";
     totals.innerHTML = "";
@@ -986,13 +1054,50 @@ function updateCheckoutTotals() {
   document.getElementById("checkout-totals").innerHTML = totalsHTML(subtotal(), delivery ? DELIVERY_FEE : 0);
 }
 
+// ================= When the order should be ready =================
+const READY_IN = { pickup: 20, delivery: 45 }, TIME_STEP = 15; // minutes
+// The times that fit the opening hours: from now until closing, or on the next day we are open
+function orderTimes() {
+  const now = lexingtonNow(), wait = READY_IN[fulfilment()], eve = (now.day + 6) % 7;
+  const plan = (ahead, day, from, asap) => {
+    const times = [];
+    for (let m = Math.ceil((from + (asap ? 1 : 0)) / TIME_STEP) * TIME_STEP; m <= WEEK[day][1]; m += TIME_STEP) times.push(m);
+    return { ahead, day, asap: asap ? from : null, times };
+  };
+  // After midnight, still open from the evening before
+  if (WEEK[eve] && now.mins + 1440 + wait <= WEEK[eve][1]) return plan(0, eve, now.mins + 1440 + wait, true);
+  for (let ahead = 0; ahead < 8; ahead++) {
+    const day = (now.day + ahead) % 7, open = !ahead && WEEK[day] && now.mins >= WEEK[day][0];
+    const from = WEEK[day] && (open ? now.mins : WEEK[day][0]) + wait;
+    if (WEEK[day] && from <= WEEK[day][1]) return plan(ahead, day, from, open);
+  }
+  return null;
+}
+function renderTimes() {
+  const box = document.getElementById("f-time"), note = document.getElementById("time-note"), plan = WEEK && note && orderTimes();
+  if (!plan) return; // a mistake in hours.js: keep the three simple choices
+  const was = box.value, first = !box.selectedIndex, name = T("day_" + DAYS[plan.day].slice(0, 3).toLowerCase());
+  const label = plan.ahead === 0 ? T("today") : plan.ahead === 1 ? `${name} (${T("tomorrow")})` : name;
+  box.innerHTML = (plan.asap ? `<option value="asap" data-about="${plan.asap}">${T("when_asap")} (${T("when_about", { t: clock(plan.asap) })})</option>` : "") +
+    `<optgroup label="${label}">${plan.times.map(m => `<option value="${plan.day}-${m}">${plan.ahead ? name + " · " : ""}${clock(m)}</option>`).join("")}</optgroup>`;
+  // Keep a time the guest picked. Otherwise offer the first one.
+  if (!first && [...box.options].some(o => o.value === was)) box.value = was;
+  note.textContent = T(plan.asap ? "when_ok" : openStatus().open ? "when_late" : "when_closed");
+  note.classList.toggle("notice", !plan.asap);
+}
+// For the kitchen, always in English: "Tuesday 5:15 PM"
+function whenText() {
+  const box = document.getElementById("f-time"), pick = box.options[box.selectedIndex], [day, m] = box.value.split("-").map(Number);
+  if (box.value === "asap") return "As soon as possible" + (pick.dataset.about ? ` (about ${clock(Number(pick.dataset.about), false, "en")})` : "");
+  return box.value.includes("-") ? `${DAYS[(day + (m >= 1440 ? 1 : 0)) % 7]} ${clock(m, false, "en")}` : { "30": "In 30 minutes", "60": "In 1 hour" }[box.value];
+}
+
 // Order summary is written in English so the restaurant staff reads it the same way every time.
 function orderText() {
   const delivery = fulfilment() === "delivery";
-  const timeSel = document.getElementById("f-time");
   const lines = ["GOLDEN WOK ORDER", `Type: ${delivery ? "Delivery" : "Pickup"}`, `Name: ${field("f-name")}`, `Phone: ${field("f-phone")}`];
   if (delivery) lines.push(`Address: ${field("f-addr")}`);
-  lines.push(`When: ${({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value]}`, "", "Items:");
+  lines.push(`When: ${whenText()}`, "", "Items:");
   CART.forEach(c => lines.push(`- ${c.qty} x ${lineText(c)} @ ${money(unit(c))} = ${money(unit(c) * c.qty)}`));
   lines.push("", `Subtotal: ${money(subtotal())}`);
   if (delivery) lines.push(`Delivery fee: ${money(DELIVERY_FEE)}`);
@@ -1029,10 +1134,10 @@ const WEEK = (() => {
   }
 })();
 // A time in the visitor's language. Short leaves out ":00" in English.
-function clock(mins, short) {
+function clock(mins, short, lang = LANG) {
   const h = Math.floor(mins / 60) % 24, m = String(mins % 60).padStart(2, "0");
-  if (LANG === "en") return `${h % 12 || 12}${short && m === "00" ? "" : ":" + m} ${h < 12 ? "AM" : "PM"}`;
-  return LANG === "fr" ? `${h} h${m === "00" ? "" : " " + m}` : `${h}:${m}`;
+  if (lang === "en") return `${h % 12 || 12}${short && m === "00" ? "" : ":" + m} ${h < 12 ? "AM" : "PM"}`;
+  return lang === "fr" ? `${h} h${m === "00" ? "" : " " + m}` : `${h}:${m}`;
 }
 function lexingtonNow() {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
@@ -1127,7 +1232,7 @@ function applyLang() {
   // Each renderer only applies on the pages that contain its section.
   [renderMenu, renderPopular, renderHours, renderOpen, updateCart].forEach(fn => { try { fn(); } catch (err) { /* section not on this page */ } });
   const cm = document.getElementById("checkout-modal");
-  if (cm && cm.classList.contains("open")) updateCheckoutTotals();
+  if (cm && cm.classList.contains("open")) renderCheckout();
   document.dispatchEvent(new Event("langchange"));
 }
 // ================= Header: page links on phones and tablets =================
@@ -1215,13 +1320,24 @@ document.getElementById("go-checkout").addEventListener("click", () => {
     if (menu) menu.scrollIntoView({ behavior: "smooth" }); else location.href = "menu.html";
     return;
   }
+  openCheckout();
+});
+function openCheckout() {
   document.getElementById("checkout-form").hidden = false;
   document.getElementById("thanks").classList.add("hidden");
   document.getElementById("form-error").style.display = "none";
-  updateCheckoutTotals();
+  renderCheckout();
   openModal("checkout-modal");
-});
-document.querySelectorAll('input[name="fulfil"]').forEach(r => r.addEventListener("change", updateCheckoutTotals));
+  document.getElementById("checkout-modal").scrollTop = 0;
+}
+function renderCheckout() {
+  const items = document.getElementById("co-items");
+  if (items) items.textContent = listItems(CART, 3);
+  renderTimes();
+  updateCheckoutTotals();
+}
+document.addEventListener("click", e => { if (e.target.id === "co-change") { closeModal("checkout-modal"); openModal("cart-modal"); } });
+document.querySelectorAll('input[name="fulfil"]').forEach(r => r.addEventListener("change", () => { renderTimes(); updateCheckoutTotals(); }));
 document.getElementById("checkout-form").addEventListener("submit", async e => {
   e.preventDefault();
   const err = document.getElementById("form-error");
@@ -1231,9 +1347,15 @@ document.getElementById("checkout-form").addEventListener("submit", async e => {
   else if (!/^[\d\s()+-]{7,}$/.test(field("f-phone"))) msg = T("err_phone");
   else if (delivery && !field("f-addr")) msg = T("err_addr");
   else if (delivery && subtotal() < DELIVERY_MIN) msg = T("err_min", { min: money(DELIVERY_MIN), more: money(DELIVERY_MIN - subtotal()) });
+  else {
+    const when = document.getElementById("f-time"), was = when.value;
+    renderTimes(); // the form may have been open for a while
+    if (when.value !== was) msg = T("err_time");
+  }
   if (msg) { err.textContent = msg; err.style.display = "block"; return; }
   err.style.display = "none";
   const text = orderText();
+  saveLast();
   document.getElementById("order-text").value = text;
   document.getElementById("checkout-form").hidden = true;
   document.getElementById("thanks").classList.remove("hidden");
@@ -1287,11 +1409,10 @@ applyLang();
   };
   orderText = function () {
     var delivery = fulfilment() === "delivery";
-    var timeSel = document.getElementById("f-time");
     var sub = subtotal(), fee = delivery ? DELIVERY_FEE : 0, tip = currentTip();
     var lines = ["GOLDEN WOK ORDER", "Type: " + (delivery ? "Delivery" : "Pickup"), "Name: " + field("f-name"), "Phone: " + field("f-phone")];
     if (delivery) lines.push("Address: " + field("f-addr"));
-    lines.push("When: " + ({ asap: "As soon as possible", "30": "In 30 minutes", "60": "In 1 hour" })[timeSel.value], "", "Items:");
+    lines.push("When: " + whenText(), "", "Items:");
     CART.forEach(function (c) { lines.push("- " + c.qty + " x " + lineText(c) + " @ " + money(unit(c)) + " = " + money(unit(c) * c.qty)); });
     lines.push("", "Subtotal: " + money(sub));
     if (delivery) lines.push("Delivery fee: " + money(DELIVERY_FEE));
@@ -1317,8 +1438,7 @@ applyLang();
   function orderNow(e) {
     if (e) e.preventDefault();
     if (CART.length) {
-      openModal('checkout-modal');
-      updateCheckoutTotals();
+      openCheckout();
     } else {
       var mm = document.getElementById('menu'); if (mm) mm.scrollIntoView({ behavior: 'smooth' }); else location.href = 'menu.html';
     }

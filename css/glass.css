@@ -151,11 +151,6 @@ header.site {
   :is(.menu-card, .card, .map-link, .faq details):hover { transform: translateY(-3px); box-shadow: var(--rim), 0 22px 44px rgba(110, 30, 10, .22); }
   .hero .lny-wrap:hover { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 }
-@media (max-width: 640px) {
-  /* Phones: fewer live blurs, so scrolling stays smooth. The floating pieces are softened once instead. */
-  .menu-card { -webkit-backdrop-filter: none; backdrop-filter: none; --frost: .74; }
-  .menu-grid ~ .floats b, .bed:has(> .menu-grid) .floats b { filter: blur(7px); }
-}
 
 /* Slow devices: glass.js measures how smoothly the page draws and adds .lite when it struggles.
    Cards stay see-through, but nothing is blurred live and the background light holds still. */
@@ -182,3 +177,13 @@ header.site {
 .rev-cn .rev-card { -webkit-backdrop-filter: blur(13px) saturate(1.2); backdrop-filter: blur(13px) saturate(1.2); }
 .lite .rev-cn .rev-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (max-width: 640px) { .hero .open-pill { font-size: .92rem; letter-spacing: 0; padding: 9px 16px; text-wrap: balance; } }
+
+/* The menu has more than twenty cards, too many for live blur. The pieces behind it are blurred once instead,
+   and the cards let them through, which looks the same and scrolls much more smoothly. */
+.menu-grid .menu-card { -webkit-backdrop-filter: none; backdrop-filter: none; --frost: .74; }
+.lite .menu-grid .menu-card { --frost: .78; }
+.bed:has(> .menu-grid) .floats b { filter: blur(7px); }
+.bed:has(> .menu-grid) .floats em { animation: none; }
+.menu-tools { background: rgba(255, 246, 226, .95); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(#menu-grid) .aurora i { animation: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .menu-grid .menu-card { --frost: .9; } }
