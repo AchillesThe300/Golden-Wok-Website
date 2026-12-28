@@ -78,7 +78,7 @@ The four guest favorites, a picture for every section of the menu, all twelve zo
 
 </div>
 
-- **Times follow the opening hours.** While the restaurant is open, checkout offers "as soon as possible" and every 15 minutes until closing. When it is closed or about to close, it says so and offers the next open day. The restaurant confirms the time.
+- **Times follow the opening hours.** While the restaurant is open, checkout offers "as soon as possible" and every 15 minutes until closing. The restaurant takes orders for the same day only, so when it is closed or about to close, checkout says so instead of taking the order.
 - **The cart shows the way to delivery.** A coin moves along a bar until the $15 minimum is reached, and small extras are one tap away.
 - **Ordering again takes one tap.** The site remembers only the dishes of the last order, on the guest's own device. It never keeps a name, phone number or address.
 
