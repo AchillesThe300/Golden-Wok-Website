@@ -24,10 +24,6 @@
   "telephone": "+1-859-266-0538",
   "address": { "@type": "PostalAddress", "streetAddress": "3101 Richmond Road, Suite 302", "addressLocality": "Lexington", "addressRegion": "KY", "postalCode": "40509", "addressCountry": "US" },
   "hasMenu": "https://www.goldenwoklexington.com/menu",
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "11:00", "closes": "21:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "22:00" }
-  ],
   "acceptsReservations": false
 }
 </script>
@@ -179,7 +175,7 @@
         <div class="brand">GOLDEN <span>WOK</span></div>
         <div>3101 Richmond Road, Suite 302<br>Lexington, KY 40509</div>
         <div><a href="tel:+18592660538">(859) 266-0538</a></div>
-         <div class="foot-hours" data-i18n="f_hrs">Tue–Thu & Sun 11 AM–9:30 PM · Fri–Sat 11 AM–10 PM · Closed Mon</div>
+        <div class="foot-hours" data-hours></div>
       </div>
       <div class="foot-col foot-links">
         <a href="menu.html" data-i18n="nav_menu">Menu</a>
@@ -212,6 +208,7 @@
   </form>
 </div>
   
+<script src="js/hours.js"></script>
 <script src="js/site.js"></script>
 <script src="js/glass.js"></script>
 </body>
