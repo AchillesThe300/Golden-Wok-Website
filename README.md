@@ -17,6 +17,12 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <br>
 
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html"><img src="images/readme/front-1.svg" alt="Menu: a wok over the fire behind a window. Opens the menu." width="20%"></a><a href="https://achillesthe300.github.io/Golden-Wok-Website/order.html"><img src="images/readme/front-2.svg" alt="Order: a takeout box and a phone on the counter. Opens how to order." width="20%"></a><a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/readme/front-3.svg" alt="Come in: the doors of the restaurant open. Opens the website." width="20%"></a><a href="https://achillesthe300.github.io/Golden-Wok-Website/about.html"><img src="images/readme/front-4.svg" alt="Story: a horse and a dragon in the window. Opens the story and the zodiac." width="20%"></a><a href="https://achillesthe300.github.io/Golden-Wok-Website/visit.html"><img src="images/readme/front-5.svg" alt="Visit: a clock and a map pin in the window. Opens hours, map and contact." width="20%"></a>
+
+Press any part of the restaurant to go there.
+
+<br>
+
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/demo.webp" alt="A tour in eight steps: a welcome with lanterns and fireworks, a fortune cookie that breaks open, plates that turn under the mouse, a wok to toss over a fire, the twelve zodiac animals, opening a dish to pick its size, filling the bar for delivery, and choosing a time today" width="846"></a>
 
 </div>
@@ -74,19 +80,28 @@ All 154 dishes open like this. The + buttons on the menu add a dish right away.
 
 <br><br>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/kitchen-phone.svg"><img src="images/readme/kitchen.svg" alt="Straight from the wok. A 3D wok tosses noodles over a fire. The home page has a wok to toss. Press it and it goes faster, over a bigger fire. Beside it is the time an order would be ready." width="846"></picture>
-
-<br><br>
-
-<img src="images/readme/phones.webp" alt="Three phones showing the menu with pictures on its categories, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
-
-<br><br>
-
 Everything is written in English, Chinese, Spanish and French.
 
 <img src="images/readme/languages.webp" alt="Popular dishes on their 3D plates, in English, Chinese, Spanish and French" width="820">
 
 </div>
+
+<details>
+<summary><b>More photos</b></summary>
+
+<br>
+
+<div align="center">
+
+<img src="images/readme/phones.webp" alt="Three phones showing the menu with pictures on its categories, the home page with its 3D seal and lanterns, and the 3D zodiac animals" width="820">
+
+<br><br>
+
+<img src="images/readme/ordering.webp" alt="Three phones: an offer to order the same dishes as last time, a cart with a bar showing how much is missing for delivery, and a checkout with a pickup time" width="820">
+
+</div>
+
+</details>
 
 <br>
 
@@ -97,10 +112,6 @@ Everything is written in English, Chinese, Spanish and French.
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/journey-phone.svg"><img src="images/readme/journey.svg" alt="An order in four steps. 1. Pick your dishes and choose a size. 2. Check out: pickup or delivery, and a time today. 3. Place the order on the ordering page or by phone. 4. It is cooked to order: pickup in about 20 minutes, delivery in about 45." width="846"></picture>
-
-<br><br>
-
-<img src="images/readme/ordering.webp" alt="Three phones: an offer to order the same dishes as last time, a cart with a bar showing how much is missing for delivery, and a checkout with a pickup time" width="820">
 
 </div>
 
