@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (side orders)
+- A Side Orders section on the menu, with its own button: boiled rice in two sizes, crispy noodles, fortune cookies, Yum Yum sauce and soda. Names and prices are as on the restaurant's online menu.
+
 ### Added (automatic check)
 - After every change GitHub checks the opening hours, the menu, the wording in all four languages, and every link and picture. It says in plain words what is wrong, in which file and on which line. It replaces the Jekyll test build, which only copied the files and could not find mistakes.
 

@@ -56,7 +56,7 @@ Press a dish to open it on the live menu, choose a size and add it to a cart.
 
 <img src="images/readme/window.webp" alt="The window of a dish on a computer and on a phone, with a large 3D plate, its name in Chinese, its sizes, a quantity and an Add to cart button" width="820">
 
-All 154 dishes open like this. The + buttons on the menu add a dish right away.
+All 160 dishes open like this. The + buttons on the menu add a dish right away.
 
 </div>
 
@@ -69,9 +69,9 @@ All 154 dishes open like this. The + buttons on the menu add a dish right away.
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-dish-phone.svg"><img src="images/readme/f-dish.svg" alt="Open a dish. Choose on its own or as a combination platter, choose how many, and add it to the cart." width="529"></picture>
-<img src="images/readme/f-sizes.svg" alt="Two sizes. 48 dishes come small or large, each with its price." width="262">
+<img src="images/readme/f-sizes.svg" alt="Two sizes. 49 dishes come small or large, each with its price." width="262">
 <img src="images/readme/f-open.svg" alt="Open right now? A live sign in Lexington time, with hours, map and directions." width="262">
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-search-phone.svg"><img src="images/readme/f-search.svg" alt="The whole menu. Search 154 dishes in any of the four languages." width="529"></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-search-phone.svg"><img src="images/readme/f-search.svg" alt="The whole menu. Search 160 dishes in any of the four languages." width="529"></picture>
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/Golden-Wok-Website/main/images/readme/f-cart-phone.svg"><img src="images/readme/f-cart.svg" alt="A cart that helps. It waits for 12 hours, shows what is still missing for delivery and offers small extras." width="529"></picture>
 <img src="images/readme/f-times.svg" alt="Times that fit. Today's pickup and delivery times, until closing." width="262">
 <img src="images/readme/f-again.svg" alt="Same as last time? Add the dishes of the last order again with one tap." width="262">

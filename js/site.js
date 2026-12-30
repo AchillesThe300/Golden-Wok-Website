@@ -20,10 +20,10 @@ const I18N = {
     cu4_t: "New York Style", cu4_p: "Crowd favorites: egg rolls, lo mein and sweet and sour.",
     menu_eyebrow: "Menu", menu_title: "Our Menu",
     menu_lead: "Prices are as listed on our online menu. Items marked (+) come in two sizes, and the price shown is for the smaller one. Pick the larger one in your cart. The restaurant confirms the final total.",
-    tab_all: "All", tab_starters: "Appetizers & Soups", tab_rice: "Rice & Noodles", tab_entrees: "Entrées", tab_specialties: "Chef's Specialties", tab_combos: "Combinations",
+    tab_all: "All", tab_starters: "Appetizers & Soups", tab_rice: "Rice & Noodles", tab_entrees: "Entrées", tab_specialties: "Chef's Specialties", tab_combos: "Combinations", tab_sides: "Sides",
     menu_foot: "Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.",
     sec_appetizers: "Appetizers", sec_soups: "Soups", sec_fried: "Fried Rice", sec_chow: "Chow Mein", sec_lo: "Lo Mein", sec_mei: "Chow Mei Fun", sec_egg: "Egg Foo Young",
-    sec_chicken: "Chicken", sec_pork: "Pork", sec_beef: "Beef", sec_seafood: "Seafood", sec_chef: "Chef's Specialties", sec_combo: "Combination Platters",
+    sec_chicken: "Chicken", sec_pork: "Pork", sec_beef: "Beef", sec_seafood: "Seafood", sec_chef: "Chef's Specialties", sec_combo: "Combination Platters", sec_sides: "Side Orders",
     note_soups: "Soups with noodles are available.", note_chow: "Served with dry noodles and white rice.", note_lo: "Soft noodles.",
     note_rice: "Served with white rice.", note_combo: "Served with egg roll and fried rice.",
     visit_eyebrow: "Visit Us", visit_title: "Hours", hours_title: "Hours",
@@ -85,10 +85,10 @@ const I18N = {
     cu4_t: "纽约风味", cu4_p: "人气之选：春卷、捞面与糖醋菜。",
     menu_eyebrow: "菜单", menu_title: "我们的菜单",
     menu_lead: "价格以网上菜单为准。标有 (+) 的菜品有两种份量，所示为小份价格，可在购物车中选择大份，最终价格以餐厅确认为准。",
-    tab_all: "全部", tab_starters: "开胃菜与汤", tab_rice: "炒饭与面", tab_entrees: "主菜", tab_specialties: "招牌菜", tab_combos: "套餐",
+    tab_all: "全部", tab_starters: "开胃菜与汤", tab_rice: "炒饭与面", tab_entrees: "主菜", tab_specialties: "招牌菜", tab_combos: "套餐", tab_sides: "配菜",
     menu_foot: "自取约 20 分钟，外送约 45 分钟。外送费 $3（4 英里内），最低消费 $15。",
     sec_appetizers: "开胃菜", sec_soups: "汤", sec_fried: "炒饭", sec_chow: "炒面", sec_lo: "捞面", sec_mei: "炒米粉", sec_egg: "芙蓉蛋",
-    sec_chicken: "鸡", sec_pork: "猪肉", sec_beef: "牛肉", sec_seafood: "海鲜", sec_chef: "招牌菜", sec_combo: "套餐",
+    sec_chicken: "鸡", sec_pork: "猪肉", sec_beef: "牛肉", sec_seafood: "海鲜", sec_chef: "招牌菜", sec_combo: "套餐", sec_sides: "配菜与饮料",
     note_soups: "可加面条。", note_chow: "配干面与白饭。", note_lo: "软面。",
     note_rice: "配白饭。", note_combo: "配春卷与炒饭。",
     visit_eyebrow: "欢迎光临", visit_title: "营业时间与位置", hours_title: "营业时间",
@@ -150,10 +150,10 @@ const I18N = {
     cu4_t: "Estilo Nueva York", cu4_p: "Favoritos: rollitos de primavera, lo mein y agridulce.",
     menu_eyebrow: "Menú", menu_title: "Nuestro menú",
     menu_lead: "Los precios son los del menú en línea. Los platos marcados (+) vienen en dos tamaños; el precio es el del más pequeño. Elija el grande en su carrito. El restaurante confirma el total final.",
-    tab_all: "Todo", tab_starters: "Entradas y sopas", tab_rice: "Arroces y fideos", tab_entrees: "Platos fuertes", tab_specialties: "Especialidades del chef", tab_combos: "Combinaciones",
+    tab_all: "Todo", tab_starters: "Entradas y sopas", tab_rice: "Arroces y fideos", tab_entrees: "Platos fuertes", tab_specialties: "Especialidades del chef", tab_combos: "Combinaciones", tab_sides: "Extras",
     menu_foot: "Recogida: unos 20 minutos. Entrega: unos 45 minutos. Cargo de entrega $3 dentro de 4 millas, pedido mínimo $15.",
     sec_appetizers: "Entradas", sec_soups: "Sopas", sec_fried: "Arroz frito", sec_chow: "Chow mein", sec_lo: "Lo mein", sec_mei: "Chow mei fun", sec_egg: "Egg foo young",
-    sec_chicken: "Pollo", sec_pork: "Cerdo", sec_beef: "Res", sec_seafood: "Mariscos", sec_chef: "Especialidades del chef", sec_combo: "Combinados",
+    sec_chicken: "Pollo", sec_pork: "Cerdo", sec_beef: "Res", sec_seafood: "Mariscos", sec_chef: "Especialidades del chef", sec_combo: "Combinados", sec_sides: "Acompañamientos",
     note_soups: "Se pueden pedir con fideos.", note_chow: "Servido con fideos secos y arroz blanco.", note_lo: "Fideos suaves.",
     note_rice: "Servido con arroz blanco.", note_combo: "Servido con rollito de primavera y arroz frito.",
     visit_eyebrow: "Visítenos", visit_title: "Horario y ubicación", hours_title: "Horario",
@@ -215,10 +215,10 @@ const I18N = {
     cu4_t: "Style new-yorkais", cu4_p: "Les favoris : rouleaux de printemps, lo mein et aigre-doux.",
     menu_eyebrow: "Menu", menu_title: "Notre menu",
     menu_lead: "Les prix sont ceux de notre menu en ligne. Les plats marqués (+) existent en deux tailles ; le prix indiqué est celui de la plus petite. Choisissez la grande dans votre panier. Le restaurant confirme le total final.",
-    tab_all: "Tout", tab_starters: "Entrées et soupes", tab_rice: "Riz et nouilles", tab_entrees: "Plats principaux", tab_specialties: "Spécialités du chef", tab_combos: "Combinaisons",
+    tab_all: "Tout", tab_starters: "Entrées et soupes", tab_rice: "Riz et nouilles", tab_entrees: "Plats principaux", tab_specialties: "Spécialités du chef", tab_combos: "Combinaisons", tab_sides: "Extras",
     menu_foot: "À emporter : environ 20 minutes. Livraison : environ 45 minutes. Frais de livraison 3 $ dans un rayon de 4 milles, commande minimum 15 $.",
     sec_appetizers: "Entrées", sec_soups: "Soupes", sec_fried: "Riz frit", sec_chow: "Chow mein", sec_lo: "Lo mein", sec_mei: "Mei fun sauté", sec_egg: "Omelette foo young",
-    sec_chicken: "Poulet", sec_pork: "Porc", sec_beef: "Bœuf", sec_seafood: "Fruits de mer", sec_chef: "Spécialités du chef", sec_combo: "Plats combinés",
+    sec_chicken: "Poulet", sec_pork: "Porc", sec_beef: "Bœuf", sec_seafood: "Fruits de mer", sec_chef: "Spécialités du chef", sec_combo: "Plats combinés", sec_sides: "Accompagnements",
     note_soups: "Servies avec des nouilles sur demande.", note_chow: "Servi avec des nouilles sèches et du riz blanc.", note_lo: "Nouilles molles.",
     note_rice: "Servi avec du riz blanc.", note_combo: "Servi avec un rouleau de printemps et du riz frit.",
     visit_eyebrow: "Visitez-nous", visit_title: "Horaires et adresse", hours_title: "Horaires",
@@ -748,6 +748,12 @@ const MENU = {
       ["Hunan Beef", "10.55"], ["Da Chian Chicken", "10.55"], ["Mongolian Beef", "10.55"],
       ["Vegetable Lo Mein", "10.55"], ["House Special Lo Mein", "10.55"], ["Boneless Spare Ribs", "10.75"]
     ]}
+  ],
+  sides: [
+    { title: "sec_sides", items: [
+      ["Boiled Rice", "3.05+"], ["Crispy Noodle (Bag)", "0.85"], ["Fortune Cookies (3)", "1.50"],
+      ["Yum Yum Sauce", "1.00"], ["Soda (Can)", "1.55"], ["Soda (2L)", "4.99"]
+    ]}
   ]
 };
 
@@ -758,6 +764,7 @@ const LARGE_PRICE = {
   "Egg Drop Soup": 5.15,
   "Chicken Noodle Soup": 5.55, "Chicken Rice Soup": 5.55,
   "Hot & Sour Soup": 6.35,
+  "Boiled Rice": 4.05,
   "Plain Fried Rice": 7.95,
   "Roast Pork Fried Rice": 9.55, "Vegetable Fried Rice": 9.55, "Chicken Fried Rice": 9.55,
   "Fresh Shrimp Fried Rice": 10.05, "Beef Fried Rice": 10.05, "House Special Fried Rice": 10.05,
@@ -774,8 +781,8 @@ const LARGE_PRICE = {
 };
 
 const TABS = {
-  all: ["starters", "rice", "entrees", "specialties", "combos"],
-  starters: ["starters"], rice: ["rice"], entrees: ["entrees"], specialties: ["specialties"], combos: ["combos"]
+  all: ["starters", "rice", "entrees", "specialties", "combos", "sides"],
+  starters: ["starters"], rice: ["rice"], entrees: ["entrees"], specialties: ["specialties"], combos: ["combos"], sides: ["sides"]
 };
 
 // ================= State & helpers =================
@@ -814,7 +821,7 @@ const PICTURES = [
   [/^(vegetable (?!egg)|plain|bean curd|broccoli spears|buddha|fresh mixed)/i, "box"], [/egg roll|spring roll/i, "eggroll"], [/egg foo/i, "eggfoo"], [/soup/i, "soup"],
   [/fried rice/i, "rice"], [/lo mein/i, "wok"], [/chow mein/i, "chow"], [/mei fun/i, "bowl"], [/rib/i, "ribs"], [/rangoon|toast|satay|pupu/i, "box"],
   [/family|combination|delight|dragon|chow shan/i, "chef"], [/shrimp|scallop|seafood/i, "shrimp"], [/beef|steak/i, "beef"], [/pork/i, "ribs"],
-  [/sweet & sour chicken/i, "dishSweet"], [/kung po/i, "dishKung"], [/general tso|sesame|orange|honey|bourbon/i, "dishTso"], [/chicken/i, "chicken"]
+  [/sweet & sour chicken/i, "dishSweet"], [/kung po/i, "dishKung"], [/general tso|sesame|orange|honey|bourbon/i, "dishTso"], [/chicken/i, "chicken"], [/fortune cookie/i, "cookie"]
 ];
 const pictureOf = name => (PICTURES.find(([words]) => words.test(name)) || [0, "box"])[1];
 const ITEMS = [];
