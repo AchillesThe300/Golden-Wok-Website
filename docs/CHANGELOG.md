@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added (automatic check)
+- After every change GitHub checks the opening hours, the menu, the wording in all four languages, and every link and picture. It says in plain words what is wrong, in which file and on which line. It replaces the Jekyll test build, which only copied the files and could not find mistakes.
+
 ### Added (dish window)
 - Pressing a popular dish, or any dish on the menu, opens a window with a large 3D picture, its sizes, its combination platter, a quantity and "Add to cart".
 - A message confirms what was added, with Undo and View cart.

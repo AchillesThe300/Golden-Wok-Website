@@ -7,7 +7,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="images/readme/btn-visit.svg" alt="Visit the live site" height="50"></a> <a href="https://achillesthe300.github.io/Golden-Wok-Website/menu.html"><img src="images/readme/btn-menu.svg" alt="See the menu" height="50"></a>
 
-[![Build](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/jekyll-docker.yml)
+[![Check the website](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/check.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/check.yml)
 [![CodeQL](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/codeql.yml/badge.svg)](https://github.com/AchillesThe300/Golden-Wok-Website/actions/workflows/codeql.yml)
 ![No build step](https://img.shields.io/badge/build%20step-none-b3171c)
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20%E4%B8%AD%E6%96%87%20%C2%B7%20ES%20%C2%B7%20FR-b3171c)
@@ -165,6 +165,8 @@ The website has its own cookie to crack, a countdown to Lunar New Year, and the 
 
 Everything can be edited right here on GitHub, with nothing to install. Sign in, press a button, make the change, and click **Commit changes**. It is live in about a minute, though some visitors may see the old version for up to 10 minutes.
 
+After every change GitHub checks the hours, the menu, the wording and all links. If something is off, the "Check the website" badge at the top turns red, and its page says in plain words what to fix and on which line, such as *the price of "Bourbon Chicken" should look like "12.85"*.
+
 <div align="center">
 
 <a href="https://github.com/AchillesThe300/Golden-Wok-Website/edit/main/js/hours.js"><img src="images/readme/btn-hours.svg" alt="Edit the hours" height="50"></a> <a href="https://github.com/AchillesThe300/Golden-Wok-Website/edit/main/js/site.js"><img src="images/readme/btn-prices.svg" alt="Edit dishes and prices" height="50"></a>
@@ -278,9 +280,10 @@ Then open http://localhost:8000.
 │   ├── 3d.js                3D dishes, cookie, coins, lanterns and zodiac animals
 │   └── dish.js              Dish window, cart message and the kitchen
 ├── backend/chat-worker.js   Cloudflare Worker behind the chat assistant
+├── checks/check.mjs         Looks for mistakes in the hours, menu, wording and links
 ├── images/                  Pictures for this page and for link previews, and the 3D pictures
 ├── docs/                    Changelog and security policy
-└── .github/                 Build check, CodeQL and Dependabot
+└── .github/                 Runs that check after every change, plus CodeQL and Dependabot
 ```
 
 </details>
@@ -337,7 +340,13 @@ After any change to `backend/chat-worker.js`, paste the new file into Cloudflare
 
 Every push to `main` goes live on GitHub Pages by itself. Other branches go live once they are merged into `main`.
 
-Each pull request, and each push to `main`, runs a test build and a CodeQL security scan. CodeQL also runs every week, and Dependabot keeps the GitHub Actions up to date.
+Each pull request, and each push to `main`, runs `checks/check.mjs` and a CodeQL security scan. The check warns, but it does not hold back a change made directly on `main`. To run it on your computer, with nothing to install but Node.js:
+
+```bash
+node checks/check.mjs
+```
+
+CodeQL also runs every week, and Dependabot keeps the GitHub Actions up to date.
 
 </details>
 
