@@ -18,7 +18,7 @@ const I18N = {
     cu2_t: "Hunan", cu2_p: "Fiery, savory dishes with a smoky edge.",
     cu3_t: "Mandarin", cu3_p: "Delicate sauces and balanced, classic cooking.",
     cu4_t: "New York Style", cu4_p: "Crowd favorites: egg rolls, lo mein and sweet and sour.",
-    menu_title: "Our Menu",
+    menu_eyebrow: "Menu", menu_title: "Our Menu",
     menu_lead: "Prices are as listed on our online menu. Items marked (+) come in two sizes, and the price shown is for the smaller one. Pick the larger one in your cart. The restaurant confirms the final total.",
     tab_all: "All", tab_starters: "Appetizers & Soups", tab_rice: "Rice & Noodles", tab_entrees: "Entrées", tab_specialties: "Chef's Specialties", tab_combos: "Combinations",
     menu_foot: "Pickup estimate: about 20 minutes. Delivery: about 45 minutes. Delivery fee $3 within 4 miles, $15 minimum.",
