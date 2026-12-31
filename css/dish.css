@@ -78,8 +78,12 @@
 .menu-tabs [data-tab=specialties]::before { width: 28px !important; background-image: url("../images/3d/chef.webp") !important; }
 .menu-tabs [data-tab=combos] { --f: 22; --ph: 175; }
 .menu-tabs [data-tab=combos]::before { width: 27px !important; background-image: url("../images/3d/box.webp") !important; }
+.menu-tabs [data-tab=sides] { --f: 26; --ph: 103; }
+.menu-tabs [data-tab=sides]::before { width: 30px !important; background-image: url("../images/3d/cookie.webp") !important; }
 
-@media (min-width: 1100px) { .menu-tools .menu-tabs { gap: 6px; } .menu-tabs button[data-tab] { padding-left: 11px !important; padding-right: 11px !important; white-space: nowrap; } .menu-tabs button[data-tab=all] { padding-left: 16px !important; padding-right: 16px !important; } .menu-tabs button[data-tab]:not([data-tab=all])::before { width: 32px; } }
+@media (min-width: 1100px) { .menu-tools .menu-tabs { gap: 6px; } .menu-tabs button[data-tab] { padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; } .menu-tabs button[data-tab=all] { padding-left: 16px !important; padding-right: 16px !important; } .menu-tabs button[data-tab]:not([data-tab=all])::before { width: 32px; } }
+/* Spanish and French names are longer, so all seven buttons still fit on one row */
+@media (min-width: 1100px) { .menu-tools .menu-tabs:is(:lang(es), :lang(fr)) { gap: 4px; } .menu-tabs:is(:lang(es), :lang(fr)) button { font-size: .86rem; } .menu-tabs:is(:lang(es), :lang(fr)) button[data-tab]:not([data-tab=all]) { gap: 5px; padding-left: 8px !important; padding-right: 8px !important; } .menu-tabs:is(:lang(es), :lang(fr)) button[data-tab]:not([data-tab=all])::before { width: 27px; } }
 
 /* ---------- The kitchen ---------- */
 .kitchen { position: relative; overflow: hidden; padding: 0; background: radial-gradient(ellipse at 72% 78%, #e8622f, #b3171c 38%, #6d0b10 74%, #430609); color: #fff3dc; }

@@ -127,7 +127,7 @@
 
   // ---------- Menu sections (site.js draws the menu again for each category and language) ----------
   var SECTIONS = { sec_appetizers: 'eggroll', sec_soups: 'soup', sec_fried: 'rice', sec_chow: 'chow', sec_lo: 'wok', sec_mei: 'bowl', sec_egg: 'eggfoo', sec_chicken: 'chicken',
-    sec_pork: 'ribs', sec_beef: 'beef', sec_seafood: 'shrimp', sec_chef: 'chef', sec_combo: 'box' };
+    sec_pork: 'ribs', sec_beef: 'beef', sec_seafood: 'shrimp', sec_chef: 'chef', sec_combo: 'box', sec_sides: 'cookie' };
   var grid = document.getElementById('menu-grid');
   if (grid) {
     var sections = function () {

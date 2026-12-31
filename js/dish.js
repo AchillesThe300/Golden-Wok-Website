@@ -3,7 +3,7 @@
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FAV_TEXT = { "Sweet & Sour Chicken": "fav_1", "General Tso's Chicken": "fav_2", "Kung Po Chicken": "fav_3", "House Special Fried Rice": "fav_4" };
-  const LARGE = { rice: "dishRice" }; // the other small pictures have a large one with an L at the end of the name
+  const LARGE = { rice: "dishRice", cookie: "cookie" }; // the other small pictures have a large one with an L at the end of the name
 
   // ---------- The window ----------
   const box = document.createElement("div");
